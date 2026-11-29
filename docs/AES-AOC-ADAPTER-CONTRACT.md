@@ -178,7 +178,7 @@ The local MCP server is a coordination interface, not an authentication boundary
 
 ## 10. Six-harness configuration reference
 
-Vendor-specific MCP stdio configuration examples and the maturity matrix for Antigravity, OpenCode, Claude Code, Codex, Hermes Agent, and GitHub Copilot CLI are maintained in [AES-AOC-SIX-HARNESS-INTEGRATION.md](AES-AOC-SIX-HARNESS-INTEGRATION.md).
+Vendor-specific MCP stdio configuration examples and the maturity matrix for Antigravity, Claude Code, Codex, Hermes Agent, Gemini CLI, GitHub Copilot CLI, and the existing OpenCode configuration are maintained in [AES-AOC-SIX-HARNESS-INTEGRATION.md](AES-AOC-SIX-HARNESS-INTEGRATION.md).
 
 The examples configure MCP tool access only. They do not claim native lifecycle delivery, event injection, tool interception, workspace isolation, or conformance. Each harness/version/OS tuple must pass the conformance suite before it is treated as an adapter.
 
