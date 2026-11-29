@@ -599,3 +599,11 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - Opened PR #22: https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/pull/22
 - CI run 46275497748: repository hygiene failed only at the required continuity-update gate; test checker and resource discovery compilation passed. Secret history run 46275497773 passed. Coordination test run 46275497605 and CodeQL run 46275497669 were still in progress when inspected.
 - No live harness runtime was available; no claim of runtime connectivity or lifecycle conformance is made.
+
+
+### 2026-11-29 — Central Hub architecture reconciliation
+
+- Reviewed all-my-repositories control-plane model, security and threat model, agent policy, phase 4/5 task orchestration, phase 8 provider integration, current project status, and next-agent plan.
+- Identified an architectural overlap: DEVKIT AOC local task state must not become a second global task/authorization system. Hub project documentation already records competing task stores and incomplete grant/task/audit consolidation.
+- Added `docs/AES-AOC-CENTRAL-HUB-INTEGRATION.md` and aligned `AES-AOC-SPECIFICATION.md` with the intended authority split.
+- No Hub files were changed. The Hub requires main-only changes, and its task/security source-of-truth decision is a prerequisite for a safe adapter.
