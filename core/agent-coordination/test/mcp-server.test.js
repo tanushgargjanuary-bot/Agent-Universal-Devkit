@@ -18,25 +18,31 @@ test("MCP stdio server exposes tools and binds calls to configured repository/ag
       AOC_HARNESS: "antigravity",
       AOC_SESSION_ID: "mcp-test-session",
       AOC_REPOSITORY_ID: "github:owner/repo",
-      AOC_CAPABILITIES: '["read_files","edit_files","run_tests"]'
+      AOC_CAPABILITIES: "read_files,edit_files,run_tests"
     },
     stdio: ["pipe", "pipe", "pipe"]
   });
   const lines = createInterface({ input: child.stdout, crlfDelay: Infinity });
   const pending = [];
-  const queued = [];
+  let stderr = "";
+  child.stderr.setEncoding("utf8");
+  child.stderr.on("data", chunk => { stderr += chunk; });
+  child.on("exit", code => {
+    if (code !== 0) while (pending.length) pending.shift().reject(new Error("MCP server exited " + code + ": " + stderr));
+  });
   lines.on("line", line => {
     const message = JSON.parse(line);
     const waiter = pending.shift();
-    if (waiter) waiter(message);
-    else queued.push(message);
+    if (waiter) waiter.resolve(message);
   });
   let nextId = 1;
-  const request = (method, params = {}) => new Promise(resolve => {
+  const request = (method, params = {}) => new Promise((resolve, reject) => {
     const id = nextId++;
-    const index = queued.findIndex(item => item.id === id);
-    if (index >= 0) return resolve(queued.splice(index, 1)[0]);
-    pending.push(resolve);
+    const timeout = setTimeout(() => reject(new Error("MCP response timeout; stderr: " + stderr)), 5000);
+    pending.push({
+      resolve: message => { clearTimeout(timeout); resolve(message); },
+      reject: error => { clearTimeout(timeout); reject(error); }
+    });
     child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id, method, params }) + "\n");
   });
   try {
@@ -73,7 +79,7 @@ test("MCP stdio server exposes tools and binds calls to configured repository/ag
     assert.match(outOfScope.result.content[0].text, /PATH_OUTSIDE_TASK_SCOPE/);
   } finally {
     child.stdin.end();
-    await new Promise(resolve => child.once("exit", resolve));
+    if (child.exitCode === null) await new Promise(resolve => child.once("exit", resolve));
     lines.close();
     await rm(directory, { recursive: true, force: true });
   }
