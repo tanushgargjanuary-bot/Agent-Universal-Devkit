@@ -1,6 +1,6 @@
 # Shared Cross-Repository Resource Access
 
-**Status:** Architecture and static discovery registry. Not a deployed Hub, live synchronisation service, or cross-repository execution system.
+**Status:** Read-only registry/search/fetch CLI and static inventory are implemented. Live registry sync is implemented as a CLI/workflow but requires an owner-configured token secret and a successful run. This is not a deployed Hub or cross-repository execution system.
 
 ## Goal
 
@@ -15,7 +15,7 @@ Agents working in any registered project repository can discover and read reusab
 
 ## Registry scope: all
 
-The initial inventory includes every connected, non-archived repository returned by the GitHub installation inventory at generation time. See [repository-registry.json](../registry/repository-registry.json). Archived repositories are excluded. The registry is a point-in-time snapshot; it is not yet a live sync service. Each entry is marked `discovered`, not `active`, until identity, access, branch, and freshness are verified.
+The checked-in initial inventory records the connected GitHub repository inventory observed on 2026-11-29. The sync CLI refreshes repositories visible to the configured authenticated token through GitHub's `/user/repos` endpoint; the scheduled workflow requires the owner to configure `DEVKIT_REGISTRY_TOKEN` with appropriate read access. See [repository-registry.json](../registry/repository-registry.json). Archived repositories are excluded. The registry is a point-in-time snapshot; it is not yet a live sync service. Each entry is marked `discovered`, not `active`, until identity, access, branch, and freshness are verified.
 
 ## Access model
 
@@ -45,16 +45,26 @@ Registration, discovery, or read access never grants write authority. Private re
 
 A write proposal must identify exact repository IDs, branch and commit baselines, paths, actions, acceptance criteria, risk, tests, rollback/compensation, and estimated external effects. The existing DEVKIT P0–P4 policy and Execution Gate remain authoritative. Approval is per target repository and bound to the action, target, policy version, plan ID, and digest. Execute only through a verified host adapter in an isolated workspace. Registration or membership is not approval. Stop on stale baselines or unknown permissions. Preserve successful target changes during partial failure; do not automatically roll back unrelated work.
 
-## Implementation boundaries
+## Read-only CLI
 
-**Implemented by this change:** static all-non-archived repository inventory; documented read-only resource-access contract; project pointer/config template; explicit deny-by-default cross-repo write boundary.
+The Node.js CLI at `scripts/shared-resource-access/registry.mjs` provides:
 
-**Not implemented:** live registry synchronisation, semantic cross-repo search, unified authenticated retrieval broker, automatic project-repo pointer rollout, cross-repository planner, production multi-repo executor, or live GitHub App deployment. Existing GitHub MCP/provider access can be used by an agent manually where authorised, but that is not a DEVKIT service.
+- `sync`: refresh the local registry from repositories visible to the authenticated GitHub token.
+- `search <terms>`: search code within the non-archived registry allowlist.
+- `fetch <owner/repo> <path> [ref]`: retrieve a text file with commit and blob provenance.
+
+Set `DEVKIT_GITHUB_TOKEN` in the environment. The token needs metadata and contents read access to every repository intended for discovery. The CLI never executes fetched code and does not write to target repositories. GitHub code search availability/rate limits may vary; failed repositories are reported and skipped.
+
+The scheduled workflow `.github/workflows/shared-resource-registry.yml` runs daily and on manual dispatch. Configure the repository Actions secret `DEVKIT_REGISTRY_TOKEN`; without it the workflow intentionally fails closed.
+
+**Implemented:** checked-in inventory snapshot; authenticated sync CLI; registry-scoped code search; exact-path text fetch with provenance; read-only bootstrap pointer; adapter guidance for Antigravity and OpenCode.
+
+**Not implemented:** a hosted search/retrieval broker, automatic pointer rollout to existing project repositories, cross-repository planner, production multi-repo executor, or live GitHub App deployment.
 
 ## Next implementation gates
 
-1. Build a registry sync job with stable provider IDs, branch/commit freshness, archived/deleted/renamed handling, and stale/error states.
-2. Add a read-only resource search/retrieval interface with provenance and per-repository access checks.
-3. Add harness adapters that teach Antigravity and OpenCode to invoke the read-only interface, then test both.
-4. Roll out pointer/config files to all eligible repositories using non-overwriting installation. Report conflicts; do not silently replace existing instructions.
-5. Only then implement cross-repository planning and separately approved writes, after Host Trust Integration and security review.
+1. Configure `DEVKIT_REGISTRY_TOKEN` and run the scheduled/manual sync; verify archived/deleted/renamed handling and private-repository coverage.
+2. Run the CLI tests and exercise search/fetch against public and private registered repositories.
+3. Pilot Antigravity and OpenCode using their adapter checklists; do not claim compatibility until tested.
+4. Roll out pointer/config files to existing repositories only through a non-overwriting, target-authorised installation workflow. Registration scope does not grant write permission.
+5. Implement cross-repository planning and separately approved writes only after Host Trust Integration and independent security review.
