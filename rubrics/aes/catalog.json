@@ -1,0 +1,290 @@
+{
+  "version": "1.0.0",
+  "scale": {
+    "0": "not evaluated",
+    "1": "critical failure",
+    "2": "major deficiencies",
+    "3": "acceptable with limitations",
+    "4": "good",
+    "5": "excellent"
+  },
+  "outcomes": [
+    "PASS",
+    "PASS_WITH_CONDITIONS",
+    "BLOCKED",
+    "REQUIRES_HUMAN_APPROVAL",
+    "NOT_APPLICABLE",
+    "NOT_EVALUATED"
+  ],
+  "hard_gates": [
+    {
+      "id": "G01",
+      "name": "Authorization",
+      "blocks_on": "action outside granted authority"
+    },
+    {
+      "id": "G02",
+      "name": "Security",
+      "blocks_on": "critical vulnerability or secret exposure"
+    },
+    {
+      "id": "G03",
+      "name": "Scope",
+      "blocks_on": "unauthorized protected-path modification"
+    },
+    {
+      "id": "G04",
+      "name": "Correctness",
+      "blocks_on": "mandatory test failure"
+    },
+    {
+      "id": "G05",
+      "name": "Ownership",
+      "blocks_on": "stale fencing token or invalid lease"
+    },
+    {
+      "id": "G06",
+      "name": "Isolation",
+      "blocks_on": "unapproved shared writable workspace"
+    },
+    {
+      "id": "G07",
+      "name": "Integration",
+      "blocks_on": "invalid or conflicting base state"
+    },
+    {
+      "id": "G08",
+      "name": "Evidence",
+      "blocks_on": "required verification evidence missing"
+    },
+    {
+      "id": "G09",
+      "name": "Policy",
+      "blocks_on": "mandatory policy violation"
+    },
+    {
+      "id": "G10",
+      "name": "Approval",
+      "blocks_on": "required human approval absent"
+    }
+  ],
+  "rubrics": [
+    {
+      "id": "R01",
+      "name": "Task readiness",
+      "level": "task",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R02",
+      "name": "Parallelization safety",
+      "level": "task",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R03",
+      "name": "Architecture compliance",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R04",
+      "name": "Code quality",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R05",
+      "name": "Functional correctness",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R06",
+      "name": "Test quality",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R07",
+      "name": "Security",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R08",
+      "name": "Privacy",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R09",
+      "name": "Reliability",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R10",
+      "name": "Documentation",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R11",
+      "name": "Compatibility",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R12",
+      "name": "Agent policy compliance",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R13",
+      "name": "Integration safety",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R14",
+      "name": "Performance",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R15",
+      "name": "Cost efficiency",
+      "level": "system",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R16",
+      "name": "Reproducibility",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R17",
+      "name": "Change management",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R18",
+      "name": "Operational readiness",
+      "level": "change",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R19",
+      "name": "Repository health",
+      "level": "repository",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R20",
+      "name": "Human authorization",
+      "level": "task",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R21",
+      "name": "Context accuracy",
+      "level": "task",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R22",
+      "name": "Handoff quality",
+      "level": "task",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R23",
+      "name": "Agent capability fit",
+      "level": "task",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R24",
+      "name": "Event integrity",
+      "level": "system",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R25",
+      "name": "Workspace isolation",
+      "level": "system",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R26",
+      "name": "Lease correctness",
+      "level": "system",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R27",
+      "name": "Recovery safety",
+      "level": "system",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R28",
+      "name": "Scheduler fairness",
+      "level": "system",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R29",
+      "name": "Adapter conformance",
+      "level": "system",
+      "version": "1.0.0",
+      "evidence_required": true
+    },
+    {
+      "id": "R30",
+      "name": "Audit completeness",
+      "level": "system",
+      "version": "1.0.0",
+      "evidence_required": true
+    }
+  ],
+  "rules": [
+    "Hard gates cannot be compensated for by weighted scores.",
+    "NOT_EVALUATED is never PASS.",
+    "Every evaluation records rubric version, evaluator, evidence references, findings, severity and disposition.",
+    "The author agent cannot be the sole reviewer.",
+    "Deterministic controls require machine-generated evidence."
+  ]
+}

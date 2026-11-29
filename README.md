@@ -70,6 +70,7 @@ This CLI-first example is the current reproducible demonstration. A terminal GIF
 | `core/resource-engine/` | Requirement-based resource evaluation |
 | `core/resource-registry/` | SQLite resource identity, metadata, and review history |\n| `registry/` + `scripts/shared-resource-access/` | Cross-repository inventory, read-only code search, exact-path fetch, and provenance |
 | `core/orchestrator/` | Planning, technology assessment, policy evaluation, and safety gates |
+| `core/agent-coordination/` | Experimental local agent/task coordination, leases, reservations, checkpoints, events, and MCP interface |
 | `agents/` | Shared guidance and harness adapter entry points |
 | `integrations/` | External system integrations |
 | `bootstrap/template/` | Small entry-point files and continuity templates for connected repositories |
@@ -85,6 +86,8 @@ The Policy Engine evaluates known actions and denies unknown actions. It can req
 **Security boundary:** The host must provide real approver authentication, protected key provisioning/rotation, and a durable audit sink. There are no production adapters or OS/container sandbox in this repository. The gate cannot stop a host from bypassing it if raw adapters are exposed. Do not describe DEVKIT as a secure autonomous execution platform.
 
 ## Start here
+
+For multi-agent coordination, first read the [AES + AOC Specification](docs/AES-AOC-SPECIFICATION.md), [Adapter Contract](docs/AES-AOC-ADAPTER-CONTRACT.md), [Threat Model](docs/AES-AOC-THREAT-MODEL.md), [Pilot Plan](docs/AES-AOC-PILOT-PLAN.md), and `core/agent-coordination/README.md`.
 
 1. Read the [Vibe Coding 100X router](playbooks/vibe-coding-100x/PLAYBOOK_ROUTER.md), its [universal core](playbooks/vibe-coding-100x/CORE_UNIVERSAL.md), and the [integration contract](docs/PLAYBOOK-INTEGRATION.md).
 2. Read [Agent Handoff](HANDOFF.md) when taking over this repository without prior chat context.
@@ -132,9 +135,9 @@ The proposed [DEVKIT Hub](docs/CROSS-REPOSITORY-OPERATIONS.md) will coordinate e
 
 ## Current limitations
 
-- The orchestrator plans and provides a policy-enforcing Execution Gate, but it does not launch or coordinate real agent processes.
+- The orchestrator plans and provides a policy-enforcing Execution Gate. The experimental AOC core provides local task/agent coordination but does not launch or isolate agent processes.
 - The Approval Store and one-time replay protection exist. Production identity, key management, durable audit storage, production adapters, and OS/container isolation remain host integration work.
-- Agent harness directories are mostly planned entry points, not validated adapters.
+- The shared local MCP server exposes coordination tools to Antigravity and OpenCode; native lifecycle/worktree adapters and live harness conformance remain unvalidated.
 - Pack manifests define a governance contract. Runtime installation, activation, dependency resolution, and safe removal are not implemented.
 - Knowledge retrieval is deterministic metadata matching. It does not understand arbitrary paraphrases or prove applicability.
 - Resource sync gathers GitHub metadata. It is not a full source, dependency, security, or legal audit.

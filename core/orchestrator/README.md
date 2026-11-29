@@ -87,3 +87,8 @@ The intended lifecycle is:
 `understand → retrieve → plan → approve → execute → verify → report`
 
 The current implementation includes planning, policy decisions, approval lifecycle storage, and a policy-enforcing adapter gate. Production harness adapters, agent-process orchestration, durable audit storage, retries/recovery, OS-level isolation, and independent runtime verification remain future work.
+
+
+## Agent coordination
+
+The separate local coordination core lives in ../agent-coordination. It owns agent/session records, task claims, leases, fencing tokens, path reservations, checkpoints, and durable events. It does not replace this package's planner, Policy Engine, Approval Store, or Execution Gate. It is experimental and local-only; production adapters remain blocked on Host Trust Integration. See ../../docs/AES-AOC-SPECIFICATION.md.

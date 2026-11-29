@@ -262,3 +262,27 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - Added Antigravity and OpenCode adapter guidance. Both remain unvalidated drafts until their native harness behavior is tested.
 - Static registry snapshot contains 45 non-archived repositories with stable IDs; one archived repository excluded. Scheduled sync requires owner-configured `DEVKIT_REGISTRY_TOKEN` secret.
 - Existing project repositories remain untouched. Pointer distribution needs a separate non-overwriting, target-specific write approval.
+
+
+## 11. AES + AOC multi-agent coordination foundation
+
+- **Specification:** Added AES/AOC architecture, trust boundaries, task lifecycle, scheduler invariants, lease/fencing protocol, reservation model, event contract, integration policy, adapter contract, rubric model, threat model, and pilot plan.
+- **Schemas:** Added versioned JSON contracts for repository manifests, agents, tasks, events, handoffs, leases, reservations, and rubric evaluations.
+- **Rubrics:** Added 30 versioned rubric identifiers, ten non-compensable hard gates, evidence requirements, and explicit evaluation outcomes.
+- **Runtime:** Added experimental single-host SQLite coordination package at core/agent-coordination. It supports agent registration, task creation, dependency-aware atomic claims, renewable leases, monotonically increasing fencing tokens, conservative path reservations, task checkpoints, submission digests, completion evidence references, event listing/acknowledgements, and expired-lease recovery.
+- **Tests:** Added package tests for concurrent distinct claims, duplicate-claim prevention, dependency gating, lease expiry/fencing, path overlap, path traversal, task scope, event acknowledgement idempotency, and checkpoint ownership. A dedicated GitHub Actions workflow was added. Previous feature-branch CI passed the coordination, hygiene, orchestration, secret-history, and CodeQL workflows. The rebased/current-main branch must pass its own CI before merge.
+- **Not implemented:** Harness-specific lifecycle/worktree adapters, process launcher, isolated executor, cloud API, PostgreSQL deployment, multi-host lease service, GitHub App integration, production identity/key/audit providers, and default-branch integration controller.
+- **Security boundary:** The local SQLite store is not an authorization boundary or sandbox. Do not expose it to an untrusted network or use it to authorize production writes. Existing Host Trust Integration remains mandatory.
+- **Integration policy:** Desired mode is autonomous task execution with controlled direct integration. Worker agents must not receive default-branch credentials. Until a dedicated integration identity and required trust controls exist, the implementation remains proposal-only.
+- **Repository scope:** The implementation stays inside DEVKIT's existing modular monolith. No second repository was created. Synapse and Arcade remain paused; archived repositories remain untouched.
+- **Next:** Re-run all relevant CI on the current-main branch. Fix failures before merge. Then implement Antigravity and OpenCode adapters in observe/checkpoint mode, followed by workspace isolation and Host Trust Integration.
+
+
+
+## 2026-11-29 current-main transplant and security review
+
+- Rebased the AES/AOC work onto the latest main without dropping the newer playbook integration or shared-resource-access work. The replacement PR is zero commits behind main; the stale PR was closed as superseded.
+- Review found and fixed cross-repository isolation gaps in task lookup, event listing/acknowledgement, active-lease lookup, expired-lease recovery, and task dependency validation. Added regression tests.
+- Corrected the AOC event type schema pattern.
+- Current-main CI is running again. Do not merge until coordination tests, repository hygiene, orchestration tests, secret-history scan, and CodeQL all pass.
+- No other repository was modified.

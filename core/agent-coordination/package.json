@@ -1,0 +1,14 @@
+{
+  "name": "@agent-universal-devkit/agent-coordination",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check src/store.js && node --check bin/mcp-server.js",
+    "demo": "node examples/local-demo.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

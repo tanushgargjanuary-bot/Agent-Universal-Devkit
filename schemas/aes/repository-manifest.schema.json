@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devkit.example/schemas/aes/repository-manifest.schema.json",
+  "title": "AES Repository Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "repository",
+    "aes",
+    "execution",
+    "integration",
+    "rubrics"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "profile",
+        "status",
+        "default_branch"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "profile": {
+          "enum": [
+            "lite",
+            "standard",
+            "advanced",
+            "paused",
+            "archived"
+          ]
+        },
+        "status": {
+          "enum": [
+            "active",
+            "paused",
+            "archived",
+            "read_only"
+          ]
+        },
+        "default_branch": {
+          "type": "string"
+        }
+      }
+    },
+    "aes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_version"
+      ],
+      "properties": {
+        "required_version": {
+          "type": "string"
+        },
+        "minimum_compatible_version": {
+          "type": "string"
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entrypoint": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "architecture": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "project_state": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspace_isolation"
+      ],
+      "properties": {
+        "workspace_isolation": {
+          "enum": [
+            "required",
+            "preferred",
+            "disabled"
+          ]
+        },
+        "concurrent_tasks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "protected_paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forbidden_actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "require_ci"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "proposal_only",
+            "controlled_direct",
+            "pull_request"
+          ]
+        },
+        "require_ci": {
+          "type": "boolean"
+        },
+        "require_independent_review": {
+          "type": "boolean"
+        },
+        "require_human_approval": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rubrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required"
+      ],
+      "properties": {
+        "required": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
