@@ -27,7 +27,7 @@
     },
     "type": {
       "type": "string",
-      "pattern": "^aoc\\\\.[a-z0-9_.-]+$"
+      "pattern": "^aoc\\.[a-z0-9_.-]+$"
     },
     "subject": {
       "type": "string"
