@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import readline from "node:readline";
 import { CoordinationStore } from "../src/store.js";
 
@@ -6,7 +5,7 @@ const agentId = process.env.AOC_AGENT_ID;
 const harness = process.env.AOC_HARNESS;
 const sessionId = process.env.AOC_SESSION_ID;
 const repositoryId = process.env.AOC_REPOSITORY_ID;
-const capabilities = JSON.parse(process.env.AOC_CAPABILITIES ?? '["read_files","edit_files","run_tests"]');
+const capabilities = (process.env.AOC_CAPABILITIES ?? "read_files,edit_files,run_tests").split(",").map(value => value.trim()).filter(Boolean);
 const store = new CoordinationStore({ dbPath: process.env.AOC_DB_PATH ?? "data/agent-coordination.sqlite" });
 
 if (!agentId || !harness || !sessionId || !repositoryId) {
