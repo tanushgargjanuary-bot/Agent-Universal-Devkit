@@ -286,3 +286,12 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - Corrected the AOC event type schema pattern.
 - Current-main CI is running again. Do not merge until coordination tests, repository hygiene, orchestration tests, secret-history scan, and CodeQL all pass.
 - No other repository was modified.
+
+
+## 2026-11-29 — AES/AOC merged
+
+- PR #21 merged into main as `5118a17fac66a6c86b59f4240eb66a292e12d277`.
+- Current-main validation passed: Agent Coordination Core Tests (12/12), Orchestrator Core Tests, orchestration quality, repository hygiene, secret-history scan, and CodeQL.
+- The first PR #20 was closed as superseded after preserving the newer main-branch playbook and shared-resource-access work in PR #21.
+- Repository-scoped task/event/lease reads and recovery are enforced by the MCP surface; regression tests cover cross-repository isolation.
+- Remaining rollout: install per-repository AES manifests and harness configuration only after each repository's existing governance and active/paused status are checked. Paused, archived, and empty repositories remain untouched.
