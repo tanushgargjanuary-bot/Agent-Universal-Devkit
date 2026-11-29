@@ -181,3 +181,8 @@ The local MCP server is a coordination interface, not an authentication boundary
 Vendor-specific MCP stdio configuration examples and the maturity matrix for Antigravity, OpenCode, Claude Code, Codex, Hermes Agent, and GitHub Copilot CLI are maintained in [AES-AOC-SIX-HARNESS-INTEGRATION.md](AES-AOC-SIX-HARNESS-INTEGRATION.md).
 
 The examples configure MCP tool access only. They do not claim native lifecycle delivery, event injection, tool interception, workspace isolation, or conformance. Each harness/version/OS tuple must pass the conformance suite before it is treated as an adapter.
+
+
+## 11. Central Hub integration boundary
+
+See [AES-AOC-CENTRAL-HUB-INTEGRATION.md](AES-AOC-CENTRAL-HUB-INTEGRATION.md) for the authority split between DEVKIT, the private all-my-repositories Hub, target repositories, and local AOC. AOC leases are not authorization. The Hub bridge remains unimplemented until its task/security stores are consolidated and a versioned authorization envelope exists.
