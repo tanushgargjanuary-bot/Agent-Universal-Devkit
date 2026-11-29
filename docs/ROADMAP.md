@@ -31,6 +31,22 @@ This is a product direction, not a claim that broad support already exists.
 
 Detailed design and constraints: [Unified Problem-Solving Model](UNIFIED-PROBLEM-SOLVING-MODEL.md).
 
+## AES + AOC multi-agent coordination
+
+- [x] Define AES/AOC architecture, authority boundaries, lifecycle, concurrency invariants, and integration policy.
+- [x] Add versioned agent, task, event, repository-manifest, handoff, lease, reservation, and evaluation schemas.
+- [x] Add the initial 30-rubric catalogue and hard-gate model.
+- [x] Add threat model, adapter contract, and two-agent pilot plan.
+- [x] Add experimental single-host SQLite coordination core: atomic claims, leases, fencing, reservations, checkpoints, event log, and recovery.
+- [ ] Pass coordination package tests and concurrency/recovery acceptance scenarios in CI.
+- [ ] Implement and conformance-test Antigravity adapter.
+- [ ] Implement and conformance-test OpenCode adapter.
+- [ ] Build isolated workspace/process manager and complete Host Trust Integration.
+- [ ] Build authenticated cloud control plane, PostgreSQL store, and outbound local bridge.
+- [ ] Enable controlled direct integration through a dedicated least-privilege identity after independent security review.
+
+The local core is not a production multi-host service or secure execution boundary. See [AES + AOC Specification](AES-AOC-SPECIFICATION.md), [Adapter Contract](AES-AOC-ADAPTER-CONTRACT.md), [Threat Model](AES-AOC-THREAT-MODEL.md), and [Pilot Plan](AES-AOC-PILOT-PLAN.md).
+
 ## Agent continuity and portfolio coordination
 
 - [x] Define a repository-first continuity protocol and enforce required state/work-log updates in CI.
