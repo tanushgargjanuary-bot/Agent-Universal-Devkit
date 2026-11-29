@@ -47,7 +47,7 @@ test("MCP stdio server exposes tools and binds calls to configured repository/ag
 
     const created = await request("tools/call", { name: "aoc_create_task", arguments: {
       task_id: "MCP-1", title: "MCP test", objective: "Test task creation and claiming",
-      allowed_paths: ["src/**"], required_capabilities: ["edit_files"]
+      allowed_paths: ["src/**"], acceptance_criteria: ["Task can be claimed safely"], required_capabilities: ["edit_files"]
     }});
     assert.equal(created.result.isError, false);
 
