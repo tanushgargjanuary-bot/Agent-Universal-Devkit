@@ -82,6 +82,7 @@ These are project-level working constraints. Follow them unless the owner explic
 | Project intelligence | Bounded read-only repository scan and evidence-backed findings | `core/project-intelligence/` |
 | Capability selection | Deterministic filtering/ranking against declarations and permissions | `core/capability-engine/` |
 | Orchestration | Planning, technology assessment, policy, approvals, execution gate | `core/orchestrator/` |
+| Agent coordination | Experimental local task/agent registry, leases, reservations, checkpoints, and event log | `core/agent-coordination/` |
 | GitHub integration | Initial GitHub App/bootstrap integration | `integrations/github-app/`, `integrations/github/` |
 | Agent guidance | Universal and harness-specific instructions | `AGENTS.md`, `agents/` |
 | Bootstrap | Small local governance and continuity files for connected repositories | `bootstrap/template/` |
@@ -99,6 +100,7 @@ Read each package README before changing its code. The detailed component status
 - Bounded read-only project scan with JSON/Markdown reporting.
 - Technology Decision Engine for opt-in comparisons using caller-supplied candidates and evidence.
 - Orchestrator planning and dependency ordering.
+- Experimental local AOC coordination core with atomic task claims, leases, fencing, path reservations, checkpoints, and durable events. It is not a production cloud control plane or secure executor.
 - Canonical, versioned Policy Engine. Unknown actions are denied. Plan digests bind relevant repository, task, routing, technology-decision, and policy context.
 - SQLite Approval Store with Ed25519-signed records, authenticated-decision callback, expiry, rejection, revocation, event history, and one-time consumption.
 - Execution Gate that validates plan digest and dependency order, evaluates policy per action, checks current approvals, consumes approvals once, routes to one compatible adapter, requires an audit callback, and executes sequentially.
@@ -143,6 +145,9 @@ These are dated results, not a guarantee about a later commit. Re-check current 
 - **Secrets and identity:** Use external secret management. Never add tokens, signing keys, webhook secrets, or user credentials to Git history.
 
 ## 8. Recommended next work
+
+The AES + AOC specification, contracts, rubrics, threat model, and local coordination core are tracked in `docs/AES-AOC-SPECIFICATION.md`, `docs/AES-AOC-ADAPTER-CONTRACT.md`, `docs/AES-AOC-THREAT-MODEL.md`, and `docs/AES-AOC-PILOT-PLAN.md`. Verify their CI before treating the local core as validated. Antigravity/OpenCode adapters, cloud control plane, isolated execution, and controlled integration are not implemented.
+
 
 The next recommended product milestone is **Project Context Assembly**. The existing scanner is bounded and read-only, but DEVKIT does not yet assemble a complete, reusable, evidence-backed context record for downstream planning. Follow the staged plan and acceptance criteria in `docs/AGENT-ONBOARDING.md`.
 
