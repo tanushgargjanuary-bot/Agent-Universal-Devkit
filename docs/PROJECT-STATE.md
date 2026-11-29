@@ -305,3 +305,12 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - PR #22: https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/pull/22
 - CI on head `5ee9e1cbdb8ead4d40685f7054296f986ef839bf`: repository hygiene continuity gate failed because this state/worklog update was missing; secret-history scan passed; coordination tests and CodeQL were still running at the time of this entry.
 - Next: complete continuity updates, rerun/inspect CI, and merge only after all required checks pass. Native lifecycle adapters, real harness connectivity, worktree isolation, Host Trust Integration, cloud coordination, and downstream repository adoption remain incomplete.
+
+
+## 2026-11-29 — Central Hub authority boundary
+
+- Inspected the private all-my-repositories Hub's current architecture, security, agent policy, orchestration contract, project status, and next-agent plan.
+- The Hub already intends to own portfolio identity, grants, approvals, and cross-repository audit; its current plan also identifies competing task stores and incomplete cross-repository orchestration.
+- Added `docs/AES-AOC-CENTRAL-HUB-INTEGRATION.md` and aligned AES/AOC specification authority: local AOC leases are coordination metadata only, not authorization or global portfolio task authority.
+- No changes were made to the Hub repository. Its policy requires main-only work and canonical task-store consolidation before a bridge can be safely implemented.
+- Cross-system bridge remains not implemented. The next prerequisite is a canonical Hub task/security source of truth and a versioned authorization envelope.
