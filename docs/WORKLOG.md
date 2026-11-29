@@ -621,3 +621,15 @@ Record meaningful work sessions so a different person or AI agent can continue w
 
 - Updated README's AOC limitation to reflect the six requested harness configuration guides plus existing OpenCode documentation.
 - Explicitly retained the non-claim: no live MCP connectivity, native lifecycle/worktree adapter, or harness conformance is verified.
+
+
+### 2026-11-30 — Selective AES portfolio rollout and PR review
+
+- Merged DEVKIT PR #22 (six-harness guidance and JSON capability parser fix).
+- Merged Cybersecurity-Lab PR #4 after adding CI path filters for manifest/agent docs; Sentinel Ubuntu and Windows jobs both passed.
+- Merged ThumbForge PR #10 after its CI passed; preserved owner-only draft approval and email sending.
+- Merged win2lin PR #2 after fixing pre-existing Pester 5 incompatibilities discovered when docs/policy changes began triggering CI. Pinned Pester 5.9, moved shared test helpers into BeforeAll, migrated Should syntax, and verified 12/12 tests, ShellCheck, PowerShell parse and best-effort PSScriptAnalyzer job passed.
+- Merged ULTRON PR #52 (Antigravity CLI handoff). ULTRON AES adoption PR #53 remains open pending exact-head full Linux/Windows verify; Linux passed, Windows was still running at time of note.
+- Reviewed other open PRs. Did not merge stale/failed dependency updates, old task-generated PRs, or dependency changes in the paused arcade repository.
+- Added portfolio rollout record; paused, archived, empty, planning-only and higher-risk repositories remain untouched pending individual assessment.
+- No live harness MCP configuration, Hub bridge, multi-host coordinator, or production autonomous write path was installed or claimed.
