@@ -131,6 +131,7 @@ async function search(args) {
   const registry = await loadRegistry();
   const repos = registry.repositories.filter(repo => !repo.archived);
   const matches = [];
+  const skipped = [];
   const terms = query.split(/\s+/).map(term => term.replace(/[^ -~]/g, "")).filter(Boolean);
   if (!terms.length) throw new Error("Search terms must contain printable characters.");
   // GitHub code search is per-repository here to enforce registry scope.
