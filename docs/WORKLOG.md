@@ -589,3 +589,13 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - PR #20 was closed as superseded. The replacement PR was based on current main and preserved the playbook and shared-resource-access changes.
 - Follow-up security review added repository scoping for task reads, event polling/acknowledgements, active lease recovery, expired-lease recovery, and task dependencies. The new regression tests passed.
 - No downstream repository rollout has been applied yet; per-repository adoption must respect existing project governance and paused/archived/empty status.
+
+
+### 2026-11-29 — Six-harness MCP guide and capability parser fix
+
+- Added vendor-specific MCP stdio configuration guidance for Antigravity, OpenCode, Claude Code, Codex, Hermes Agent, and GitHub Copilot CLI in `docs/AES-AOC-SIX-HARNESS-INTEGRATION.md`.
+- Documented the worker protocol, identity isolation, local SQLite limitations, worktree requirement, conformance gates, and explicit maturity matrix.
+- Found a real mismatch between the JSON-array capability examples and the server's CSV-only parser. Updated the MCP server to accept JSON arrays and legacy CSV; changed the MCP subprocess test to use JSON-array capabilities so the regression is exercised.
+- Opened PR #22: https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/pull/22
+- CI run 46275497748: repository hygiene failed only at the required continuity-update gate; test checker and resource discovery compilation passed. Secret history run 46275497773 passed. Coordination test run 46275497605 and CodeQL run 46275497669 were still in progress when inspected.
+- No live harness runtime was available; no claim of runtime connectivity or lifecycle conformance is made.
