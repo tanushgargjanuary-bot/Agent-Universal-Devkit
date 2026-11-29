@@ -4,12 +4,12 @@ This repository uses Agent-Universal-Devkit.
 
 ## Start here
 1. Read `.agent-universal-devkit/config.yaml`.
-2. Read `VIBE-CODING-PLAYBOOK.md` and retrieve the canonical playbook linked there.
+2. Read `VIBE-CODING-PLAYBOOK.md`, then load the canonical router, universal core, and one best-fit interface guide. Apply DEVKIT's P0–P4 governance overlay; do not treat tool availability as authority.
 3. Read this project's README and existing project-specific instructions.
 4. Read `docs/PROJECT-STATE.md` and the latest relevant entries in `docs/WORKLOG.md`. If either file is missing, create it from the templates in the Devkit repository after inspecting the project.
 5. Read `PROJECT-RUBRICS.md` before major planning, architecture, implementation, or review work.
 6. Follow local project rules when they define project-specific behaviour.
-7. Use the Devkit's shared rules and relevant tool guidance when they apply.
+7. Use the Devkit's shared rules and relevant tool guidance when they apply. For cross-repository resource discovery, read `.agent-universal-devkit/shared-resources.yaml` and follow the canonical read-only contract at https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/blob/main/docs/SHARED-RESOURCE-ACCESS.md.
 
 ## Long-term engineering default
 
