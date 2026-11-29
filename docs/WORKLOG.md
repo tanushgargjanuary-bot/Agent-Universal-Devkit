@@ -536,3 +536,14 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - Updated root agent guidance, README entry points, shared baseline, and bootstrap instructions.
 - Not implemented: live registry sync/search broker, automated pointer rollout to existing project repositories, or cross-repository execution. No project repositories outside DEVKIT were modified.
 - Verification: GitHub contents writes succeeded. Local repository test suite, hygiene checker, and CI were not run in this remote editing session.
+
+
+## 2026-11-29 — Complete 12-file source import and read-only resource CLI
+
+- Imported all 12 files from the supplied ZIP into `playbooks/vibe-coding-100x/`: router, quickstart, universal core, seven interface guides, and two skill packs. Preserved source structure and wording; replaced the non-portable machine-specific quickstart file URL with a relative link. Added a package README and separate DEVKIT integration contract for governance precedence and hybrid routing.
+- Added `scripts/shared-resource-access/registry.mjs` with authenticated repository sync, registry-scoped code search, exact-path fetch, commit/blob provenance, and untrusted-content marking. It is read-only against target repositories.
+- Added tests and CI workflow for syntax and CLI safety/registry contract checks. Syntax check has passed in GitHub Actions; test job was still running at the last inspection.
+- Added Antigravity and OpenCode resource-access adapter guidance and pilot checklists. Native compatibility is not yet proven.
+- Rebuilt the registry snapshot with stable GitHub repository IDs: 45 non-archived repositories; one archived repository excluded.
+- Added scheduled/manual registry sync workflow. Owner must configure Actions secret `DEVKIT_REGISTRY_TOKEN`; no credential was added.
+- Existing project repositories were not modified. Pointer rollout remains a separate target-authorised operation; registry scope is discovery scope, not write approval.
