@@ -68,7 +68,7 @@ This CLI-first example is the current reproducible demonstration. A terminal GIF
 | `core/problem-engine/` | Versioned shared problem, evidence, finding, capability, plan, and verification contracts |
 | `core/knowledge-engine/` | Deterministic knowledge retrieval and validation |
 | `core/resource-engine/` | Requirement-based resource evaluation |
-| `core/resource-registry/` | SQLite resource identity, metadata, and review history |
+| `core/resource-registry/` | SQLite resource identity, metadata, and review history |\n| `registry/` + `scripts/shared-resource-access/` | Cross-repository inventory, read-only code search, exact-path fetch, and provenance |
 | `core/orchestrator/` | Planning, technology assessment, policy evaluation, and safety gates |
 | `agents/` | Shared guidance and harness adapter entry points |
 | `integrations/` | External system integrations |
