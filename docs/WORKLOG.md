@@ -547,3 +547,28 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - Rebuilt the registry snapshot with stable GitHub repository IDs: 45 non-archived repositories; one archived repository excluded.
 - Added scheduled/manual registry sync workflow. Owner must configure Actions secret `DEVKIT_REGISTRY_TOKEN`; no credential was added.
 - Existing project repositories were not modified. Pointer rollout remains a separate target-authorised operation; registry scope is discovery scope, not write approval.
+
+
+### 2026-11-29 — AES + AOC coordination foundation
+
+- **Goal:** Start implementing a vendor-neutral engineering standard and a multi-agent coordination foundation for Antigravity and OpenCode.
+- **Changes:** Added AES/AOC specification, adapter contract, threat model, pilot plan, eight JSON schemas, a 30-rubric catalogue with hard gates, and an experimental SQLite coordination package. The local store implements agent registration, dependency-aware atomic task claims, renewable leases, fencing tokens, conservative path reservations, scope checks, checkpoints, artifact digests, event persistence/acknowledgements, and expired-lease recovery. Added focused tests and a dedicated GitHub Actions workflow.
+- **Safety decisions:** Kept the work inside DEVKIT's existing modular monolith, reused its existing policy/approval/execution architecture, and did not create a separate repository. No production adapter, process launcher, sandbox, cloud service, GitHub write identity, or default-branch integration was enabled. Existing Host Trust Integration remains a hard gate.
+- **Verification:** Files were written on an isolated feature branch through GitHub. The feature-branch coordination suite passed 10/10, and the repository hygiene, orchestration, secret-history, and CodeQL checks passed. The transplanted current-main branch requires its own CI run.
+- **Next:** Inspect CI, fix any failures, then implement and conformance-test Antigravity and OpenCode adapters. Proceed to cloud coordination and controlled integration only after the pilot and host-trust acceptance gates.
+
+
+### 2026-11-29 — Shared MCP adapter for initial harnesses
+
+- **Goal:** Give Antigravity and OpenCode a common coordination interface so agents can discover and claim work without conversational handoffs.
+- **Changes:** Added a local MCP stdio server with repository- and agent-bound configuration. Exposed task discovery/creation/claiming, active-lease recovery, heartbeat, start, path reservation, checkpoint, submission, task lookup, event polling/acknowledgement, and expired-lease recovery. Added a two-agent local demo, MCP subprocess test, and configuration examples for Antigravity and OpenCode.
+- **Limitations:** The MCP server is experimental and local-only. It does not provide OS-level identity isolation, a sandbox, agent process launching, native hook/worktree control, cloud coordination, or verified integration. Both harness configurations must use the same local SQLite path and repository ID, with distinct agent/session IDs.
+- **Verification:** MCP and store tests are committed; GitHub Actions passed on the original feature branch; current-main validation is required before merge. No local checkout or harness runtime was available for live Antigravity/OpenCode conformance testing.
+
+
+### 2026-11-29 — Coordination CI verification and MCP test repair
+
+- **Issue found:** The first MCP subprocess test failed because the test passed the filesystem path's nonexistent pathname property to Node spawn. The coordination store tests themselves passed.
+- **Correction:** Passed the resolved filesystem path directly and improved subprocess diagnostics.
+- **Verification:** Agent Coordination Core Tests run 46266556217 passed: lint, MCP stdio integration test, nine coordination-store tests (10/10 total), and JSON schema/rubric parsing. Repository hygiene run 46266556118 passed, including continuity-diff enforcement and repository scan. Orchestrator Core Tests run 46266556139 passed. Orchestration quality run 46266556173 passed. Secret history scan run 46266556153 passed.
+- **Still pending at this entry:** CodeQL run 46266614231 passed. Live Antigravity and OpenCode installations were not available for end-to-end harness conformance.
