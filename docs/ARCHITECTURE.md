@@ -23,6 +23,7 @@ The native Engineering Knowledge & Methods Library supports both systems.
 | Knowledge Engine | Implemented | Deterministic metadata matching; approved-only by default. |
 | Technology Decision Engine | Implemented | Opt-in comparison of caller-supplied, evidence-backed candidates. |
 | Orchestrator | Implemented foundation | Planning, dependency ordering, knowledge retrieval, technology assessment, and policy evaluation. |
+| Agent Coordination | Experimental local core added | SQLite-backed agent/task registry, atomic claims, renewable leases, fencing tokens, conservative path reservations, checkpoints, and durable events. No cloud API, native harness adapters, process launcher, sandbox, or production integration. |
 | Policy Engine | Implemented decision core | Deny-by-default action catalogue and scoped approval verification callback. |
 | Executor adapters | Not implemented as an execution system | No runtime action enforcement or agent process control. |
 | Pack runtime | Not implemented | Manifest and governance contract only. |
