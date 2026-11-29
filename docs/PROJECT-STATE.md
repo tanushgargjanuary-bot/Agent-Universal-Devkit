@@ -258,7 +258,7 @@ The automated Context Exporter is not available. Until it is implemented and pas
 
 - All 12 supplied playbook source files are now present under `playbooks/vibe-coding-100x/`; the source package layout is preserved. The router's local Windows quickstart path was changed to a relative link. DEVKIT-specific hybrid routing and precedence are documented separately in `docs/PLAYBOOK-INTEGRATION.md`.
 - Added read-only GitHub registry/search/fetch CLI at `scripts/shared-resource-access/registry.mjs`. It requires an authenticated token, restricts fetch to the registry allowlist, records commit/blob provenance, and never executes remote content or writes to target repositories.
-- Added CLI tests and GitHub Actions workflow. Syntax check passed; tests are pending live Actions result at this snapshot.
+- Added CLI tests and GitHub Actions workflow. GitHub Actions run 46272567654 passed syntax check and all four tests.
 - Added Antigravity and OpenCode adapter guidance. Both remain unvalidated drafts until their native harness behavior is tested.
 - Static registry snapshot contains 45 non-archived repositories with stable IDs; one archived repository excluded. Scheduled sync requires owner-configured `DEVKIT_REGISTRY_TOKEN` secret.
 - Existing project repositories remain untouched. Pointer distribution needs a separate non-overwriting, target-specific write approval.
