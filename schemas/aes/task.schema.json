@@ -54,7 +54,8 @@
         "failed",
         "cancelled",
         "needs_rework",
-        "quarantined"
+        "quarantined",
+        "completed"
       ]
     },
     "priority": {
