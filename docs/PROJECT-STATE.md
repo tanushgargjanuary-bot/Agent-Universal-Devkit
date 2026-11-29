@@ -299,7 +299,7 @@ The automated Context Exporter is not available. Until it is implemented and pas
 
 ## 2026-11-29 — Six-harness integration documentation and capability parser correction
 
-- Added `docs/AES-AOC-SIX-HARNESS-INTEGRATION.md` with vendor-specific local MCP configuration for Antigravity, OpenCode, Claude Code, Codex, Hermes Agent, and GitHub Copilot CLI.
+- Added `docs/AES-AOC-SIX-HARNESS-INTEGRATION.md` with vendor-specific local MCP configuration for the six requested harnesses (Antigravity, Claude Code, Codex, Hermes Agent, Gemini CLI, GitHub Copilot CLI) plus the pre-existing OpenCode configuration.
 - The guide explicitly distinguishes configuration guidance from verified connectivity and native lifecycle adapter conformance. No harness is marked verified.
 - Found a configuration/runtime mismatch: examples supplied JSON arrays for `AOC_CAPABILITIES`, while the server parsed only comma-separated strings. The server now accepts JSON arrays and legacy CSV; the MCP subprocess regression test now exercises JSON arrays.
 - PR #22: https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/pull/22
