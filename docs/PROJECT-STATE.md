@@ -252,3 +252,13 @@ The automated Context Exporter is not available. Until it is implemented and pas
 3. Implement live registry synchronization and read-only search/retrieval with provenance.
 4. Roll out pointer/config to existing eligible repositories using non-overwriting installation; report conflicts and access failures.
 5. Pilot Antigravity and OpenCode read-only resource retrieval before expanding adapters.
+
+
+## 2026-11-29 follow-up — 12-file import and read-only CLI
+
+- All 12 supplied playbook source files are now present under `playbooks/vibe-coding-100x/`; the source package layout is preserved. The router's local Windows quickstart path was changed to a relative link. DEVKIT-specific hybrid routing and precedence are documented separately in `docs/PLAYBOOK-INTEGRATION.md`.
+- Added read-only GitHub registry/search/fetch CLI at `scripts/shared-resource-access/registry.mjs`. It requires an authenticated token, restricts fetch to the registry allowlist, records commit/blob provenance, and never executes remote content or writes to target repositories.
+- Added CLI tests and GitHub Actions workflow. Syntax check passed; tests are pending live Actions result at this snapshot.
+- Added Antigravity and OpenCode adapter guidance. Both remain unvalidated drafts until their native harness behavior is tested.
+- Static registry snapshot contains 45 non-archived repositories with stable IDs; one archived repository excluded. Scheduled sync requires owner-configured `DEVKIT_REGISTRY_TOKEN` secret.
+- Existing project repositories remain untouched. Pointer distribution needs a separate non-overwriting, target-specific write approval.
