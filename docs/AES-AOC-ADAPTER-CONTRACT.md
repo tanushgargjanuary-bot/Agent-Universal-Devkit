@@ -174,3 +174,15 @@ OpenCode documents local MCP servers under mcp.servers with type=local, command,
 ### Local trust limitation
 
 The local MCP server is a coordination interface, not an authentication boundary or sandbox. Anyone able to launch a process with the same local configuration can impersonate its configured identity. Do not expose it over a network, place credentials in repository config, or grant it production write credentials. OS isolation and Host Trust Integration remain mandatory for production.
+
+
+## 10. Six-harness configuration reference
+
+Vendor-specific MCP stdio configuration examples and the maturity matrix for Antigravity, Claude Code, Codex, Hermes Agent, Gemini CLI, GitHub Copilot CLI, and the existing OpenCode configuration are maintained in [AES-AOC-SIX-HARNESS-INTEGRATION.md](AES-AOC-SIX-HARNESS-INTEGRATION.md).
+
+The examples configure MCP tool access only. They do not claim native lifecycle delivery, event injection, tool interception, workspace isolation, or conformance. Each harness/version/OS tuple must pass the conformance suite before it is treated as an adapter.
+
+
+## 11. Central Hub integration boundary
+
+See [AES-AOC-CENTRAL-HUB-INTEGRATION.md](AES-AOC-CENTRAL-HUB-INTEGRATION.md) for the authority split between DEVKIT, the private all-my-repositories Hub, target repositories, and local AOC. AOC leases are not authorization. The Hub bridge remains unimplemented until its task/security stores are consolidated and a versioned authorization envelope exists.

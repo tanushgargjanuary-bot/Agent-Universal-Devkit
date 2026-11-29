@@ -18,7 +18,7 @@ test("MCP stdio server exposes tools and binds calls to configured repository/ag
       AOC_HARNESS: "antigravity",
       AOC_SESSION_ID: "mcp-test-session",
       AOC_REPOSITORY_ID: "github:owner/repo",
-      AOC_CAPABILITIES: "read_files,edit_files,run_tests"
+      AOC_CAPABILITIES: '["read_files","edit_files","run_tests"]'
     },
     stdio: ["pipe", "pipe", "pipe"]
   });

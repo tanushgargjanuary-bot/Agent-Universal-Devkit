@@ -295,3 +295,22 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - The first PR #20 was closed as superseded after preserving the newer main-branch playbook and shared-resource-access work in PR #21.
 - Repository-scoped task/event/lease reads and recovery are enforced by the MCP surface; regression tests cover cross-repository isolation.
 - Remaining rollout: install per-repository AES manifests and harness configuration only after each repository's existing governance and active/paused status are checked. Paused, archived, and empty repositories remain untouched.
+
+
+## 2026-11-29 — Six-harness integration documentation and capability parser correction
+
+- Added `docs/AES-AOC-SIX-HARNESS-INTEGRATION.md` with vendor-specific local MCP configuration for the six requested harnesses (Antigravity, Claude Code, Codex, Hermes Agent, Gemini CLI, GitHub Copilot CLI) plus the pre-existing OpenCode configuration.
+- The guide explicitly distinguishes configuration guidance from verified connectivity and native lifecycle adapter conformance. No harness is marked verified.
+- Found a configuration/runtime mismatch: examples supplied JSON arrays for `AOC_CAPABILITIES`, while the server parsed only comma-separated strings. The server now accepts JSON arrays and legacy CSV; the MCP subprocess regression test now exercises JSON arrays.
+- PR #22: https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/pull/22
+- CI on head `5ee9e1cbdb8ead4d40685f7054296f986ef839bf`: repository hygiene continuity gate failed because this state/worklog update was missing; secret-history scan passed; coordination tests and CodeQL were still running at the time of this entry.
+- Next: complete continuity updates, rerun/inspect CI, and merge only after all required checks pass. Native lifecycle adapters, real harness connectivity, worktree isolation, Host Trust Integration, cloud coordination, and downstream repository adoption remain incomplete.
+
+
+## 2026-11-29 — Central Hub authority boundary
+
+- Inspected the private all-my-repositories Hub's current architecture, security, agent policy, orchestration contract, project status, and next-agent plan.
+- The Hub already intends to own portfolio identity, grants, approvals, and cross-repository audit; its current plan also identifies competing task stores and incomplete cross-repository orchestration.
+- Added `docs/AES-AOC-CENTRAL-HUB-INTEGRATION.md` and aligned AES/AOC specification authority: local AOC leases are coordination metadata only, not authorization or global portfolio task authority.
+- No changes were made to the Hub repository. Its policy requires main-only work and canonical task-store consolidation before a bridge can be safely implemented.
+- Cross-system bridge remains not implemented. The next prerequisite is a canonical Hub task/security source of truth and a versioned authorization envelope.

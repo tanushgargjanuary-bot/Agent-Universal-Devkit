@@ -589,3 +589,35 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - PR #20 was closed as superseded. The replacement PR was based on current main and preserved the playbook and shared-resource-access changes.
 - Follow-up security review added repository scoping for task reads, event polling/acknowledgements, active lease recovery, expired-lease recovery, and task dependencies. The new regression tests passed.
 - No downstream repository rollout has been applied yet; per-repository adoption must respect existing project governance and paused/archived/empty status.
+
+
+### 2026-11-29 — Six-harness MCP guide and capability parser fix
+
+- Added vendor-specific MCP stdio configuration guidance for the six requested harnesses (Antigravity, Claude Code, Codex, Hermes Agent, Gemini CLI, GitHub Copilot CLI), retaining OpenCode as an additional existing integration, in `docs/AES-AOC-SIX-HARNESS-INTEGRATION.md`.
+- Documented the worker protocol, identity isolation, local SQLite limitations, worktree requirement, conformance gates, and explicit maturity matrix.
+- Found a real mismatch between the JSON-array capability examples and the server's CSV-only parser. Updated the MCP server to accept JSON arrays and legacy CSV; changed the MCP subprocess test to use JSON-array capabilities so the regression is exercised.
+- Opened PR #22: https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/pull/22
+- CI run 46275497748: repository hygiene failed only at the required continuity-update gate; test checker and resource discovery compilation passed. Secret history run 46275497773 passed. Coordination test run 46275497605 and CodeQL run 46275497669 were still in progress when inspected.
+- No live harness runtime was available; no claim of runtime connectivity or lifecycle conformance is made.
+
+
+### 2026-11-29 — Central Hub architecture reconciliation
+
+- Reviewed all-my-repositories control-plane model, security and threat model, agent policy, phase 4/5 task orchestration, phase 8 provider integration, current project status, and next-agent plan.
+- Identified an architectural overlap: DEVKIT AOC local task state must not become a second global task/authorization system. Hub project documentation already records competing task stores and incomplete grant/task/audit consolidation.
+- Added `docs/AES-AOC-CENTRAL-HUB-INTEGRATION.md` and aligned `AES-AOC-SPECIFICATION.md` with the intended authority split.
+- No Hub files were changed. The Hub requires main-only changes, and its task/security source-of-truth decision is a prerequisite for a safe adapter.
+
+
+### 2026-11-29 — Harness matrix and central-hub boundary review
+
+- Added Gemini CLI configuration for the six requested harnesses; retained OpenCode as an additional existing configuration.
+- Corrected the maturity matrix row formatting and updated the adapter-contract index to include Gemini CLI.
+- Added the Hub authority boundary to the AES/AOC specification and linked the central-hub integration contract.
+- Final source/test changes remain limited to the AOC capability parser and its MCP subprocess regression test.
+
+
+### 2026-11-29 — README compatibility claim correction
+
+- Updated README's AOC limitation to reflect the six requested harness configuration guides plus existing OpenCode documentation.
+- Explicitly retained the non-claim: no live MCP connectivity, native lifecycle/worktree adapter, or harness conformance is verified.
