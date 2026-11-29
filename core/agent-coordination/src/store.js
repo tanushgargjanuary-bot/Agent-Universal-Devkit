@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS tasks (
   required_capabilities_json TEXT NOT NULL,
   allowed_paths_json TEXT NOT NULL,
   denied_paths_json TEXT NOT NULL,
+  acceptance_criteria_json TEXT NOT NULL,
   checkpoint_json TEXT,
   artifact_digest TEXT,
   verification_id TEXT,
@@ -99,7 +100,7 @@ function normalizePath(value) {
 }
 function normalizeScopePattern(value) {
   const normalized = normalizePath(value);
-  if (normalized.includes("*") && normalized !== "**" && !normalized.endsWith("/**")) {
+  if ((normalized.includes("*") || normalized.includes("?")) && normalized !== "**" && !normalized.endsWith("/**")) {
     throw new Error("Only ** and directory/** scope patterns are supported");
   }
   return normalized;
@@ -130,6 +131,7 @@ function asTask(row) {
     objective: row.objective, status: row.status, priority: row.priority, risk: row.risk,
     dependencies: parseJson(row.dependencies_json), required_capabilities: parseJson(row.required_capabilities_json),
     allowed_paths: parseJson(row.allowed_paths_json), denied_paths: parseJson(row.denied_paths_json),
+    acceptance_criteria: parseJson(row.acceptance_criteria_json),
     checkpoint: row.checkpoint_json ? parseJson(row.checkpoint_json, null) : null,
     artifact_digest: row.artifact_digest ?? null,
     verification_id: row.verification_id ?? null,
@@ -230,17 +232,18 @@ export class CoordinationStore {
   }
 
   createTask({ task_id, repository_id, title, objective, priority = 50, risk = "low",
-    dependencies = [], required_capabilities = [], allowed_paths = [], denied_paths = [] }) {
+    dependencies = [], required_capabilities = [], allowed_paths = [], denied_paths = [], acceptance_criteria = [] }) {
     this.assertOpen();
     for (const [key, value] of Object.entries({ task_id, repository_id, title, objective })) {
       if (typeof value !== "string" || !value.trim()) throw new Error(key + " is required");
     }
     if (!Number.isInteger(priority) || priority < 0 || priority > 100) throw new Error("priority must be 0..100");
     if (!Object.hasOwn(RISK, risk)) throw new Error("Unknown risk level");
-    for (const [key, value] of Object.entries({ dependencies, required_capabilities, allowed_paths, denied_paths })) {
+    for (const [key, value] of Object.entries({ dependencies, required_capabilities, allowed_paths, denied_paths, acceptance_criteria })) {
       if (!Array.isArray(value) || value.some(x => typeof x !== "string" || !x.trim())) throw new Error(key + " must be an array of non-empty strings");
     }
     if (!allowed_paths.length) throw new Error("At least one allowed path pattern is required");
+    if (!acceptance_criteria.length) throw new Error("At least one acceptance criterion is required");
     allowed_paths = [...new Set(allowed_paths.map(normalizeScopePattern))];
     denied_paths = [...new Set(denied_paths.map(normalizeScopePattern))];
     if (dependencies.includes(task_id) || new Set(dependencies).size !== dependencies.length) throw new Error("Invalid task dependencies");
@@ -252,11 +255,11 @@ export class CoordinationStore {
       }
       const now = this.now().toISOString();
       this.db.prepare(`INSERT INTO tasks(task_id,repository_id,title,objective,status,priority,risk,dependencies_json,
-        required_capabilities_json,allowed_paths_json,denied_paths_json,created_at,updated_at)
-        VALUES(?,?,?,?, 'ready',?,?,?,?,?,?,?,?)`)
+        required_capabilities_json,allowed_paths_json,denied_paths_json,acceptance_criteria_json,created_at,updated_at)
+        VALUES(?,?,?,?, 'ready',?,?,?,?,?,?,?,?,?)`)
         .run(task_id, repository_id, title, objective, priority, risk, JSON.stringify(dependencies),
           JSON.stringify([...new Set(required_capabilities)]), JSON.stringify(allowed_paths),
-          JSON.stringify(denied_paths), now, now);
+          JSON.stringify(denied_paths), JSON.stringify(acceptance_criteria), now, now);
       this.db.prepare("INSERT INTO task_fences(task_id,last_token) VALUES(?,0)").run(task_id);
       this.appendEvent("aoc.task.created", task_id, { task_id, repository_id, priority, risk, dependencies });
       return asTask(this.db.prepare("SELECT * FROM tasks WHERE task_id=?").get(task_id));
