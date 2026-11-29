@@ -29,7 +29,7 @@ function agent(id, capabilities = ["read_files", "edit_files", "run_tests"]) {
 function task(id, extra = {}) {
   return {
     task_id: id, repository_id: "github:owner/repo", title: id, objective: "Test " + id,
-    priority: 50, risk: "low", allowed_paths: ["**"], ...extra
+    priority: 50, risk: "low", allowed_paths: ["**"], acceptance_criteria: ["Task meets its objective"], ...extra
   };
 }
 
