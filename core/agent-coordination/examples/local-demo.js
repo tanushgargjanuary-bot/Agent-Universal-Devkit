@@ -25,7 +25,8 @@ try {
     title: "Implement API module",
     objective: "Implement the API module in its assigned scope.",
     priority: 80,
-    allowed_paths: ["src/api/**"]
+    allowed_paths: ["src/api/**"],
+    acceptance_criteria: ["API module behavior is implemented and tested."]
   });
   store.createTask({
     task_id: "DEMO-DOCS",
@@ -33,7 +34,8 @@ try {
     title: "Update API documentation",
     objective: "Document the API contract in its assigned scope.",
     priority: 70,
-    allowed_paths: ["docs/api/**"]
+    allowed_paths: ["docs/api/**"],
+    acceptance_criteria: ["API documentation matches the implemented contract."]
   });
 
   const api = store.claimTask({ agent_id: "demo-antigravity", repository_id: "github:example/project" });
