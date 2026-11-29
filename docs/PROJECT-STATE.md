@@ -314,3 +314,12 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - Added `docs/AES-AOC-CENTRAL-HUB-INTEGRATION.md` and aligned AES/AOC specification authority: local AOC leases are coordination metadata only, not authorization or global portfolio task authority.
 - No changes were made to the Hub repository. Its policy requires main-only work and canonical task-store consolidation before a bridge can be safely implemented.
 - Cross-system bridge remains not implemented. The next prerequisite is a canonical Hub task/security source of truth and a versioned authorization envelope.
+
+
+## 2026-11-30 — Selective AES portfolio rollout
+
+- Added [AES/AOC Portfolio Rollout Status](AES-AOC-PORTFOLIO-ROLLOUT.md) with merged, pending, deferred, and unassessed repository states.
+- Merged downstream adoption: Cybersecurity-Lab PR #4, ThumbForge PR #10, and win2lin PR #2. Win2Lin CI exposed pre-existing Pester 5 test-runner defects; the tests and runner were fixed and all 12 Pester safety tests passed, along with ShellCheck and the PowerShell job.
+- ULTRON PR #52 (Antigravity CLI handoff) merged. ULTRON AES adoption PR #53 remains open; Linux full verification passed and Windows was still running at the time of the rollout snapshot.
+- Do not mass-modify all 46 repositories. Paused, archived, empty, planning-only, dormant, and higher-risk projects retain their own status and need individual assessment.
+- Six harnesses have configuration guidance only; no local runtime connectivity or native lifecycle conformance is claimed. The central Hub bridge remains blocked on canonical task/security store consolidation.
