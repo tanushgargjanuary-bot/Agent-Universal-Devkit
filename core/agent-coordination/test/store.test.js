@@ -76,7 +76,7 @@ test("dependencies block claims until prerequisite is verified and integrated", 
     store.submitTask({ task_id: "parent", agent_id: "a", lease_id: parent.lease_id,
       fencing_token: parent.fencing_token, artifact_digest: "a".repeat(64) });
     assert.equal(store.claimTask({ agent_id: "a", repository_id: "github:owner/repo" }), null);
-    store.completeTask({ task_id: "parent", verification_id: "verify-1", integration_commit: "commit-1" });
+    store.completeTask({ task_id: "parent", verification_id: "verify-1", integration_commit: "a".repeat(40) });
     const child = store.claimTask({ agent_id: "a", repository_id: "github:owner/repo" });
     assert.equal(child.task.task_id, "child");
   } finally { await f.cleanup(); }
