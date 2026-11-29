@@ -615,3 +615,9 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - Corrected the maturity matrix row formatting and updated the adapter-contract index to include Gemini CLI.
 - Added the Hub authority boundary to the AES/AOC specification and linked the central-hub integration contract.
 - Final source/test changes remain limited to the AOC capability parser and its MCP subprocess regression test.
+
+
+### 2026-11-29 — README compatibility claim correction
+
+- Updated README's AOC limitation to reflect the six requested harness configuration guides plus existing OpenCode documentation.
+- Explicitly retained the non-claim: no live MCP connectivity, native lifecycle/worktree adapter, or harness conformance is verified.
