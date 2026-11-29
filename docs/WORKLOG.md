@@ -607,3 +607,11 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - Identified an architectural overlap: DEVKIT AOC local task state must not become a second global task/authorization system. Hub project documentation already records competing task stores and incomplete grant/task/audit consolidation.
 - Added `docs/AES-AOC-CENTRAL-HUB-INTEGRATION.md` and aligned `AES-AOC-SPECIFICATION.md` with the intended authority split.
 - No Hub files were changed. The Hub requires main-only changes, and its task/security source-of-truth decision is a prerequisite for a safe adapter.
+
+
+### 2026-11-29 — Harness matrix and central-hub boundary review
+
+- Added Gemini CLI configuration for the six requested harnesses; retained OpenCode as an additional existing configuration.
+- Corrected the maturity matrix row formatting and updated the adapter-contract index to include Gemini CLI.
+- Added the Hub authority boundary to the AES/AOC specification and linked the central-hub integration contract.
+- Final source/test changes remain limited to the AOC capability parser and its MCP subprocess regression test.
