@@ -25,6 +25,7 @@ The native **Engineering Knowledge & Methods Library** supports both priorities.
 - Deterministic capability filtering and ranking with deny-by-default permission and execution-mode checks.
 - Read-only repository discovery and an initial evidence-backed repo-scan workflow, with JSON/Markdown CLI reports and deterministic entry-point/workspace signals.
 - Task planner with dependency ordering and policy evaluation.
+- Experimental local AOC coordination core with SQLite-backed agent/task records, atomic claims, leases, fencing tokens, path reservations, checkpoints, and durable events; no native harness adapters or production execution host yet.
 - Versioned Policy Engine with a deny-by-default action catalogue and plan-bound approval records.
 - SQLite Approval Store with Ed25519 signatures, expiry, revocation, and one-time approval consumption.
 - Policy-enforcing Execution Gate with plan/dependency validation, adapter capability routing, and mandatory audit callback.
@@ -70,6 +71,7 @@ This CLI-first example is the current reproducible demonstration. A terminal GIF
 | `core/resource-engine/` | Requirement-based resource evaluation |
 | `core/resource-registry/` | SQLite resource identity, metadata, and review history |
 | `core/orchestrator/` | Planning, technology assessment, policy evaluation, and safety gates |
+| `core/agent-coordination/` | Experimental local task/agent registry, leases, reservations, checkpoints, and event log |
 | `agents/` | Shared guidance and harness adapter entry points |
 | `integrations/` | External system integrations |
 | `bootstrap/template/` | Small entry-point files and continuity templates for connected repositories |
@@ -86,19 +88,20 @@ The Policy Engine evaluates known actions and denies unknown actions. It can req
 
 ## Start here
 
-1. Read the [Vibe Coding Playbook](playbooks/VIBE-CODING-PLAYBOOK.md) for the shared engineering workflow.
-2. Read [Agent Handoff](HANDOFF.md) when taking over this repository without prior chat context.
-3. Read [Vision and Scope](docs/VISION-AND-SCOPE.md).
-4. Read [Product Principles](docs/PRODUCT-PRINCIPLES.md) and [Architecture](docs/ARCHITECTURE.md).
-5. Read [Repository Governance](docs/REPOSITORY-GOVERNANCE.md).
-6. Read [Project Intelligence and Continuity](docs/PROJECT-INTELLIGENCE-AND-CONTINUITY.md).
-7. Read [README Demonstration Standard](docs/README-DEMO-STANDARD.md) before creating a repository or major user-facing feature.
-8. Read [Technology Architecture Selection](docs/TECHNOLOGY-ARCHITECTURE-SELECTION.md).
-9. Read [Roadmap](docs/ROADMAP.md) for implemented work and remaining gates.
-10. Read [AGENTS.md](AGENTS.md) before using an AI agent in this repository.
-11. Read the [Agent Operating Model](docs/AGENT-OPERATING-MODEL.md) for permissions and session rules.
-12. Read [Cross-Repository Operations](docs/CROSS-REPOSITORY-OPERATIONS.md) before multi-repository work.
-13. Read the [Context Export Specification](docs/CONTEXT-EXPORT-SPEC.md) and [Decision Register](docs/DECISION-REGISTER.md) when working on continuity or architecture decisions.
+1. Read the [AES + AOC Specification](docs/AES-AOC-SPECIFICATION.md), [Adapter Contract](docs/AES-AOC-ADAPTER-CONTRACT.md), [Threat Model](docs/AES-AOC-THREAT-MODEL.md), and [Pilot Plan](docs/AES-AOC-PILOT-PLAN.md).
+2. Read the [Vibe Coding Playbook](playbooks/VIBE-CODING-PLAYBOOK.md) for the shared engineering workflow.
+3. Read [Agent Handoff](HANDOFF.md) when taking over this repository without prior chat context.
+4. Read [Vision and Scope](docs/VISION-AND-SCOPE.md).
+5. Read [Product Principles](docs/PRODUCT-PRINCIPLES.md) and [Architecture](docs/ARCHITECTURE.md).
+6. Read [Repository Governance](docs/REPOSITORY-GOVERNANCE.md).
+7. Read [Project Intelligence and Continuity](docs/PROJECT-INTELLIGENCE-AND-CONTINUITY.md).
+8. Read [README Demonstration Standard](docs/README-DEMO-STANDARD.md) before creating a repository or major user-facing feature.
+9. Read [Technology Architecture Selection](docs/TECHNOLOGY-ARCHITECTURE-SELECTION.md).
+10. Read [Roadmap](docs/ROADMAP.md) for implemented work and remaining gates.
+11. Read [AGENTS.md](AGENTS.md) before using an AI agent in this repository.
+12. Read the [Agent Operating Model](docs/AGENT-OPERATING-MODEL.md) for permissions and session rules.
+13. Read [Cross-Repository Operations](docs/CROSS-REPOSITORY-OPERATIONS.md) before multi-repository work.
+14. Read the [Context Export Specification](docs/CONTEXT-EXPORT-SPEC.md) and [Decision Register](docs/DECISION-REGISTER.md) when working on continuity or architecture decisions.
 Run the read-only hygiene check:
 
 ```bash
@@ -132,9 +135,9 @@ The proposed [DEVKIT Hub](docs/CROSS-REPOSITORY-OPERATIONS.md) will coordinate e
 
 ## Current limitations
 
-- The orchestrator plans and provides a policy-enforcing Execution Gate, but it does not launch or coordinate real agent processes.
+- The orchestrator plans and provides a policy-enforcing Execution Gate. The new AOC package adds a local coordination data core, but it does not launch or coordinate real agent processes.
 - The Approval Store and one-time replay protection exist. Production identity, key management, durable audit storage, production adapters, and OS/container isolation remain host integration work.
-- Agent harness directories are mostly planned entry points, not validated adapters.
+- Agent harness directories are mostly planned entry points, not validated adapters. Antigravity and OpenCode adapters remain unimplemented and untested.
 - Pack manifests define a governance contract. Runtime installation, activation, dependency resolution, and safe removal are not implemented.
 - Knowledge retrieval is deterministic metadata matching. It does not understand arbitrary paraphrases or prove applicability.
 - Resource sync gathers GitHub metadata. It is not a full source, dependency, security, or legal audit.
