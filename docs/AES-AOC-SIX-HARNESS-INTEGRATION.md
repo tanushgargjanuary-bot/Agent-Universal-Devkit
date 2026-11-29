@@ -228,7 +228,7 @@ If the coordinator is unavailable, do not claim fresh ownership or privileged pe
 | Harness | MCP configuration documented | MCP connectivity verified here | Native lifecycle adapter conformant |
 |---|---:|---:|---:|
 | Antigravity | Yes | No | No |
-| OpenCode | Yes | No | No |
+| OpenCode (existing) | Yes | No | No |
 | Claude Code | Yes | No | No |
 | Codex | Yes | No | No |
 | Hermes Agent | Yes | No | No |
