@@ -117,6 +117,20 @@ test("exclusive reservations reject ancestor and wildcard overlaps", async () =>
   } finally { await f.cleanup(); }
 });
 
+test("reservations must remain inside the task allowlist", async () => {
+  const f = await fixture();
+  try {
+    const { store } = f;
+    store.registerAgent(agent("a"));
+    store.createTask(task("one", { allowed_paths: ["tests/auth/**"] }));
+    const claim = store.claimTask({ agent_id: "a", repository_id: "github:owner/repo" });
+    assert.throws(() => store.reservePaths({ task_id: "one", repository_id: "github:owner/repo", agent_id: "a",
+      lease_id: claim.lease_id, fencing_token: claim.fencing_token, paths: ["src/auth.js"] }), /PATH_OUTSIDE_TASK_SCOPE/);
+    assert.throws(() => store.reservePaths({ task_id: "one", repository_id: "github:other/repo", agent_id: "a",
+      lease_id: claim.lease_id, fencing_token: claim.fencing_token, paths: ["tests/auth/test.js"] }), /TASK_REPOSITORY_MISMATCH/);
+  } finally { await f.cleanup(); }
+});
+
 test("path traversal is rejected", async () => {
   const f = await fixture();
   try {
