@@ -167,7 +167,8 @@ test("expired lease recovery can be scoped to one repository", async () => {
     assert.equal(store.recoverExpiredLeases({ repository_id: "github:owner/repo" }), 1);
     assert.equal(store.getTask("repo-a").status, "ready");
     assert.equal(store.getTask("repo-b").status, "claimed");
-    assert.equal(store.getActiveLease("b").lease_id, b.lease_id);
+    assert.equal(store.recoverExpiredLeases({ repository_id: "github:other/repo" }), 1);
+    assert.equal(store.getTask("repo-b").status, "ready");
     assert.notEqual(a.lease_id, b.lease_id);
   } finally { await f.cleanup(); }
 });
