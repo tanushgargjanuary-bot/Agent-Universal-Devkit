@@ -18,6 +18,14 @@ Do not expose this store to an untrusted network or use it to authorize producti
 
 Node.js >=22.13 with built-in node:sqlite.
 
+## Demo
+
+Run from the repository root:
+
+    node core/agent-coordination/examples/local-demo.js
+
+The demo registers two simulated harness sessions, creates independent tasks, atomically assigns them, and reserves disjoint paths. It does not launch Antigravity or OpenCode.
+
 ## Test
 
     npm test
