@@ -102,6 +102,17 @@ function pathsConflict(left, right, leftMode, rightMode) {
   if (leftMode === "shared_read" && rightMode === "shared_read") return false;
   return left.some(a => right.some(b => overlaps(a, b)));
 }
+function pathMatchesScope(filePath, pattern) {
+  if (pattern === "**") return true;
+  if (pattern.includes("*") || pattern.includes("?")) {
+    if (pattern.endsWith("/**")) {
+      const prefix = pattern.slice(0, -3).replace(/\/$/, "");
+      return filePath === prefix || filePath.startsWith(prefix + "/");
+    }
+    return false;
+  }
+  return filePath === pattern || filePath.startsWith(pattern + "/");
+}
 function asTask(row) {
   if (!row) return null;
   return {
@@ -189,11 +200,17 @@ export class CoordinationStore {
     }
     return this.transaction(() => {
       const now = this.now().toISOString();
+      const existing = this.db.prepare("SELECT session_id FROM agents WHERE agent_id=?").get(agent_id);
+      const activeLease = this.db.prepare("SELECT 1 FROM leases WHERE agent_id=? AND status='active' AND expires_at>?").get(agent_id, now);
+      if (activeLease && existing && existing.session_id !== session_id) {
+        throw new Error("AGENT_SESSION_HAS_ACTIVE_LEASE");
+      }
+      const status = activeLease ? "busy" : "available";
       this.db.prepare(`INSERT INTO agents(agent_id,harness,adapter_version,session_id,capabilities_json,status,registered_at,last_seen_at)
-        VALUES(?,?,?,?,?,'available',?,?)
+        VALUES(?,?,?,?,?,?,?,?)
         ON CONFLICT(agent_id) DO UPDATE SET harness=excluded.harness, adapter_version=excluded.adapter_version,
-        session_id=excluded.session_id, capabilities_json=excluded.capabilities_json, status='available', last_seen_at=excluded.last_seen_at`)
-        .run(agent_id, harness, adapter_version, session_id, JSON.stringify([...new Set(capabilities)]), now, now);
+        session_id=excluded.session_id, capabilities_json=excluded.capabilities_json, status=excluded.status, last_seen_at=excluded.last_seen_at`)
+        .run(agent_id, harness, adapter_version, session_id, JSON.stringify([...new Set(capabilities)]), status, now, now);
       this.appendEvent("aoc.agent.registered", agent_id, { agent_id, harness, adapter_version, session_id });
       return this.db.prepare("SELECT * FROM agents WHERE agent_id=?").get(agent_id);
     });
@@ -233,6 +250,7 @@ export class CoordinationStore {
   claimTask({ agent_id, repository_id, max_risk = "critical" }) {
     this.assertOpen();
     if (!Object.hasOwn(RISK, max_risk)) throw new Error("Unknown max_risk");
+    this.recoverExpiredLeases();
     return this.transaction(() => {
       const now = this.now();
       const nowIso = now.toISOString();
@@ -307,6 +325,15 @@ export class CoordinationStore {
     return this.transaction(() => {
       const lease = this.assertLease({ task_id, agent_id, lease_id, fencing_token });
       if (lease.task_id !== task_id) throw new Error("LEASE_TASK_MISMATCH");
+      const task = this.db.prepare("SELECT repository_id,allowed_paths_json,denied_paths_json FROM tasks WHERE task_id=?").get(task_id);
+      if (!task || task.repository_id !== repository_id) throw new Error("TASK_REPOSITORY_MISMATCH");
+      const allowed = parseJson(task.allowed_paths_json);
+      const denied = parseJson(task.denied_paths_json);
+      if (!allowed.length || normalized.some(filePath =>
+        !allowed.some(pattern => pathMatchesScope(filePath, pattern)) ||
+        denied.some(pattern => pathMatchesScope(filePath, pattern)))) {
+        throw new Error("PATH_OUTSIDE_TASK_SCOPE");
+      }
       const active = this.db.prepare("SELECT * FROM reservations WHERE repository_id=? AND active=1 AND expires_at>?")
         .all(repository_id, this.now().toISOString());
       for (const existing of active) {
