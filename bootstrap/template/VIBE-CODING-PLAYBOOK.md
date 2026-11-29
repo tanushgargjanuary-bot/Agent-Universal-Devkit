@@ -2,7 +2,7 @@
 
 This repository follows the Agent-Universal-Devkit Vibe Coding Playbook.
 
-**Canonical playbook:** https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/blob/main/playbooks/VIBE-CODING-PLAYBOOK.md
+**Canonical playbook:** https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/blob/main/playbooks/vibe-coding-100x/PLAYBOOK_ROUTER.md
 
 **Detailed master reference:** https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/blob/main/playbooks/VIBE-CODING-AGENT-MASTER-PLAYBOOK.md
 
