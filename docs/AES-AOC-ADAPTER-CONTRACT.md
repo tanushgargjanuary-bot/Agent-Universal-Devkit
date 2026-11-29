@@ -101,3 +101,76 @@ Each adapter/version must pass:
 ## 8. Compatibility statement
 
 Compatibility is a tested tuple: harness name, harness version, adapter version, OS, and enabled capability set. Markdown instruction discovery alone is not compatibility. A change in harness hook/API semantics requires revalidation.
+
+
+## 9. Shared local MCP transport
+
+The first harness integration is a shared MCP stdio server at core/agent-coordination/bin/mcp-server.js. Both Antigravity and OpenCode support local stdio MCP servers, so one protocol adapter exposes the same task/lease/event tools to both. This avoids separate harness-specific scheduling logic.
+
+Configure both clients to use the same absolute SQLite database path and repository ID. Use a distinct AOC_AGENT_ID and AOC_SESSION_ID per agent runtime. Keep the session ID stable when resuming the same runtime identity; use a new agent/session identity for a genuinely separate worker. The server binds calls to its configured agent ID and repository.
+
+### Antigravity workspace MCP configuration
+
+Place a workspace-level configuration in .agents/mcp_config.json. Replace all absolute paths and repository identity:
+
+    {
+      "mcpServers": {
+        "devkit-aoc": {
+          "command": "node",
+          "args": ["/ABSOLUTE/PATH/Agent-Universal-Devkit/core/agent-coordination/bin/mcp-server.js"],
+          "env": {
+            "AOC_DB_PATH": "/ABSOLUTE/PATH/Agent-Universal-Devkit/data/agent-coordination.sqlite",
+            "AOC_AGENT_ID": "antigravity-worker-01",
+            "AOC_HARNESS": "antigravity",
+            "AOC_SESSION_ID": "antigravity-session-01",
+            "AOC_REPOSITORY_ID": "github:OWNER/REPOSITORY",
+            "AOC_CAPABILITIES": "[\\"read_files\\",\\"edit_files\\",\\"run_tests\\"]"
+          }
+        }
+      }
+    }
+
+Antigravity documents workspace MCP configuration under .agents/mcp_config.json and supports local stdio processes.
+
+### OpenCode project configuration
+
+Add the equivalent local server to opencode.json or opencode.jsonc. Use the same DB path and repository ID, but a different agent/session identity:
+
+    {
+      "$schema": "https://opencode.ai/config.json",
+      "mcp": {
+        "servers": {
+          "devkit-aoc": {
+            "type": "local",
+            "command": ["node", "/ABSOLUTE/PATH/Agent-Universal-Devkit/core/agent-coordination/bin/mcp-server.js"],
+            "cwd": "/ABSOLUTE/PATH/Agent-Universal-Devkit",
+            "environment": {
+              "AOC_DB_PATH": "/ABSOLUTE/PATH/Agent-Universal-Devkit/data/agent-coordination.sqlite",
+              "AOC_AGENT_ID": "opencode-worker-01",
+              "AOC_HARNESS": "opencode",
+              "AOC_SESSION_ID": "opencode-session-01",
+              "AOC_REPOSITORY_ID": "github:OWNER/REPOSITORY",
+              "AOC_CAPABILITIES": "[\\"read_files\\",\\"edit_files\\",\\"run_tests\\"]"
+            }
+          }
+        }
+      }
+    }
+
+OpenCode documents local MCP servers under mcp.servers with type=local, command, cwd, and environment.
+
+### MCP tool workflow
+
+1. Call aoc_list_tasks before starting work.
+2. Call aoc_claim_task to atomically claim one eligible task.
+3. Call aoc_get_my_active_lease when resuming the same configured session.
+4. Call aoc_start_task and aoc_reserve_paths before editing.
+5. Heartbeat and poll aoc_list_events at safe checkpoints.
+6. Acknowledge events only after processing them.
+7. Save checkpoints before context compaction or interruption.
+8. Call aoc_submit_task when work is frozen and its artifact digest is known.
+9. Submission is not verification or integration; only the trusted coordinator can complete the task.
+
+### Local trust limitation
+
+The local MCP server is a coordination interface, not an authentication boundary or sandbox. Anyone able to launch a process with the same local configuration can impersonate its configured identity. Do not expose it over a network, place credentials in repository config, or grant it production write credentials. OS isolation and Host Trust Integration remain mandatory for production.
