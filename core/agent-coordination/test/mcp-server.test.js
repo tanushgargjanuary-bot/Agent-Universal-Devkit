@@ -10,7 +10,7 @@ import { createInterface } from "node:readline";
 test("MCP stdio server exposes tools and binds calls to configured repository/agent", async () => {
   const directory = await mkdtemp(path.join(os.tmpdir(), "aoc-mcp-"));
   const serverPath = fileURLToPath(new URL("../bin/mcp-server.js", import.meta.url));
-  const child = spawn(process.execPath, [serverPath.pathname], {
+  const child = spawn(process.execPath, [serverPath], {
     env: {
       ...process.env,
       AOC_DB_PATH: path.join(directory, "aoc.sqlite"),
