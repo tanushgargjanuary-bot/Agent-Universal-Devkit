@@ -79,8 +79,17 @@ async function sync() {
   const registry = await loadRegistry();
   const existing = new Map(registry.repositories.map(item => [item.repository_full_name.toLowerCase(), item]));
   const discovered = (await listAllRepos()).filter(repo => !repo.archived);
-  const next = discovered.map(repo => {
+  const next = await Promise.all(discovered.map(async repo => {
     const prior = existing.get(repo.full_name.toLowerCase()) || {};
+    const verifiedAt = new Date().toISOString();
+    let observedCommit = null;
+    let verificationError = null;
+    try {
+      const head = await api(`${API}/repos/${repo.full_name}/commits/${encodeURIComponent(repo.default_branch)}`);
+      observedCommit = head.sha;
+    } catch (error) {
+      verificationError = error.message;
+    }
     return {
       provider: "github",
       repository_id: repo.id,
@@ -91,11 +100,11 @@ async function sync() {
       registration_status: prior.registration_status === "active" ? "active" : "discovered",
       granted_scopes: ["metadata:read", "contents:read"],
       write_scope: "none",
-      observed_commit: prior.observed_commit || null,
-      last_verified_at: new Date().toISOString(),
-      html_url: repo.html_url
+      observed_commit: observedCommit,
+      last_verified_at: observedCommit ? verifiedAt : (prior.last_verified_at || null),
+      last_error: verificationError
     };
-  });
+  }));
   registry.repositories = next;
   registry.generated_at = new Date().toISOString();
   registry.sync_source = "GitHub authenticated /user/repos inventory";
@@ -141,10 +150,10 @@ async function search(args) {
         });
       }
     } catch (error) {
-      console.error(`SKIP ${repo.repository_full_name}: ${error.message}`);
+      skipped.push({ repository: repo.repository_full_name, reason: error.message });
     }
   }
-  console.log(JSON.stringify({ query, searched_repositories: repos.length, matches }, null, 2));
+  console.log(JSON.stringify({ query, searched_repositories: repos.length, matches, skipped }, null, 2));
 }
 async function fetchResource(args) {
   const [fullName, filePath, refArg] = args;
