@@ -31,7 +31,7 @@ The native **Engineering Knowledge & Methods Library** supports both priorities.
 - Repository governance, project-type rubrics, bootstrap guidance, and a read-only hygiene checker.
 - GitHub workflows for tests, quality checks, CodeQL, and secret-history scanning.
 - Project intelligence and continuity protocol with durable project-state and work-log templates for agent handoffs.
-- Modular Vibe Coding 100X playbook integration in progress; bootstrap distributes a lightweight pointer, not a copy of the shared resource library.
+- Modular Vibe Coding 100X playbook integrated as a 12-file package; bootstrap distributes a lightweight pointer, not a copy of the shared resource library.
 - A README Demonstration Standard that requires new projects to show real working behaviour through GIFs, screenshots, interactive demos, or project-appropriate alternatives.
 
 These are implemented foundations. They do not yet form a complete autonomous execution platform.
