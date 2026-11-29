@@ -1,0 +1,656 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "registry_version": "1.0.0",
+  "scope": {
+    "selection": "all",
+    "rule": "All connected non-archived repositories returned by the GitHub installation inventory at registry generation time.",
+    "archived_repositories_excluded": true
+  },
+  "canonical_resource_repository": "tanushgargjanuary-bot/Agent-Universal-Devkit",
+  "access_defaults": {
+    "resource_discovery": "read-only",
+    "resource_fetch": "read-only",
+    "cross_repository_write": "denied",
+    "registration_grants_write": false,
+    "private_repository_access": "requires existing authenticated provider installation access",
+    "credential_storage": "external provider/secret manager only"
+  },
+  "repositories": [
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/ai-chatbot-project",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/ai-coding-assistant",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/delivery-delay-predictor",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/freesoundfinder",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/1st-ever-python-project-Calculator-",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/2nd-python-project---Word-Counter",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/3rd-python-project---random-number-guessing-game",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/4th-python-project---word-frequency-from-text-file",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/simple-chatbot",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/jee-tutor-app",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/JEE-Tutor-Arjun",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/chatbot",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/GargAGI",
+      "visibility": "private",
+      "default_branch": "master",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/hara-baingan-ticket-router",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/ai-projects",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/G0DM0D3-tanush",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/Web-Scraper",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/csv-pipeline",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/llm-log-parser",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/master-pipeline",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/GAGI",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/ai-students-study-impact-data-analysis",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/LLM-Evaluation-Portfolio",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/youtube-automation-pipeline",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/quoteguard",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/antigravity-cua",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/task-runner",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/achithon-2026-syntaxis-team-9-11-",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/token-saver",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/ULTRON---AGI-like-JARVIS",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/SLM-Training",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/ULTRON---AGI-like-JARVIS-owner-dev",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/Cybersecurity-Lab",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/Agent-Universal-Devkit",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/arcade",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/all-my-repositories",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/Synapse",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/win2lin",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/Rio-Anime",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/ThumbForge",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/RAH",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/omarchy-orchestrated-by-arena.ai",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/desktop-tutorial",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/outonparole-mino-GTA-like.",
+      "visibility": "public",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    },
+    {
+      "provider": "github",
+      "repository_full_name": "tanushgargjanuary-bot/out-on-parole",
+      "visibility": "private",
+      "default_branch": "main",
+      "archived": false,
+      "registration_status": "discovered",
+      "granted_scopes": [
+        "metadata:read",
+        "contents:read"
+      ],
+      "write_scope": "none",
+      "note": "Inventory snapshot; verify repository identity, access, and current commit before each retrieval."
+    }
+  ],
+  "limitations": [
+    "This is a discovery snapshot, not a live synchronised registry.",
+    "Private repositories are discoverable only where the connected GitHub installation already has access.",
+    "No repository was modified by registry generation.",
+    "Repository relevance ranking and live freshness checks are not implemented by this static registry."
+  ]
+}
