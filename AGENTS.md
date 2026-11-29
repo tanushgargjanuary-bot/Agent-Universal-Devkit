@@ -4,11 +4,11 @@
 
 1. Read root `HANDOFF.md` completely.
 2. Read this file and applicable harness-specific instructions.
-3. Read `playbooks/VIBE-CODING-PLAYBOOK.md` as the shared engineering baseline; apply it with the risk-based and project-specific rules below.
+3. Read `playbooks/vibe-coding-100x/PLAYBOOK_ROUTER.md`, `CORE_UNIVERSAL.md`, and the best-fit interface guide. Apply `docs/PLAYBOOK-INTEGRATION.md`; DEVKIT P0–P4 governance and local project policy take precedence.
 4. Read `docs/AGENT-ONBOARDING.md`.
 5. Read `docs/AGENT-OPERATING-MODEL.md` for session flow, permissions, multi-agent coordination, and completion rules.
 6. Read `README.md`, `docs/PROJECT-STATE.md`, `docs/PRODUCT-PRINCIPLES.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, and `docs/PROJECT-INTELLIGENCE-AND-CONTINUITY.md`.
-7. Read `docs/CROSS-REPOSITORY-OPERATIONS.md` before work that affects more than one repository. Read `docs/CONTEXT-EXPORT-SPEC.md` before changing handoff/export behaviour.
+7. Read `docs/SHARED-RESOURCE-ACCESS.md` before retrieving resources from another repository. Read `docs/CROSS-REPOSITORY-OPERATIONS.md` before work that changes more than one repository. Read `docs/CONTEXT-EXPORT-SPEC.md` before changing handoff/export behaviour.
 8. Read recent `docs/WORKLOG.md` entries and `docs/DECISION-REGISTER.md`. Verify claims against code and Git state.
 9. Inspect the current branch, working tree, repository tree, source, tests, manifests, workflows, and live CI.
 10. Read the relevant subsystem README and governing policy before changing that subsystem.
