@@ -97,6 +97,13 @@ function normalizePath(value) {
   }
   return normalized;
 }
+function normalizeScopePattern(value) {
+  const normalized = normalizePath(value);
+  if (normalized.includes("*") && normalized !== "**" && !normalized.endsWith("/**")) {
+    throw new Error("Only ** and directory/** scope patterns are supported");
+  }
+  return normalized;
+}
 function overlaps(a, b) {
   if (a.includes("*") || a.includes("?") || b.includes("*") || b.includes("?")) return true;
   return a === b || a.startsWith(b + "/") || b.startsWith(a + "/");
@@ -233,6 +240,9 @@ export class CoordinationStore {
     for (const [key, value] of Object.entries({ dependencies, required_capabilities, allowed_paths, denied_paths })) {
       if (!Array.isArray(value) || value.some(x => typeof x !== "string" || !x.trim())) throw new Error(key + " must be an array of non-empty strings");
     }
+    if (!allowed_paths.length) throw new Error("At least one allowed path pattern is required");
+    allowed_paths = [...new Set(allowed_paths.map(normalizeScopePattern))];
+    denied_paths = [...new Set(denied_paths.map(normalizeScopePattern))];
     if (dependencies.includes(task_id) || new Set(dependencies).size !== dependencies.length) throw new Error("Invalid task dependencies");
     return this.transaction(() => {
       for (const dependency of dependencies) {
