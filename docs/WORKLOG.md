@@ -542,3 +542,11 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - **Changes:** Added a local MCP stdio server with repository- and agent-bound configuration. Exposed task discovery/creation/claiming, active-lease recovery, heartbeat, start, path reservation, checkpoint, submission, task lookup, event polling/acknowledgement, and expired-lease recovery. Added a two-agent local demo, MCP subprocess test, and configuration examples for Antigravity and OpenCode.
 - **Limitations:** The MCP server is experimental and local-only. It does not provide OS-level identity isolation, a sandbox, agent process launching, native hook/worktree control, cloud coordination, or verified integration. Both harness configurations must use the same local SQLite path and repository ID, with distinct agent/session IDs.
 - **Verification:** MCP and store tests are committed; GitHub Actions must pass before this implementation is considered validated. No local checkout or harness runtime was available for live Antigravity/OpenCode conformance testing.
+
+
+### 2026-11-29 — Coordination CI verification and MCP test repair
+
+- **Issue found:** The first MCP subprocess test failed because the test passed the filesystem path's nonexistent pathname property to Node spawn. The coordination store tests themselves passed.
+- **Correction:** Passed the resolved filesystem path directly and improved subprocess diagnostics.
+- **Verification:** Agent Coordination Core Tests run 46266556217 passed: lint, MCP stdio integration test, nine coordination-store tests (10/10 total), and JSON schema/rubric parsing. Repository hygiene run 46266556118 passed, including continuity-diff enforcement and repository scan. Orchestrator Core Tests run 46266556139 passed. Orchestration quality run 46266556173 passed. Secret history scan run 46266556153 passed.
+- **Still pending at this entry:** CodeQL run 46266556138 was in progress. Live Antigravity and OpenCode installations were not available for end-to-end harness conformance.
