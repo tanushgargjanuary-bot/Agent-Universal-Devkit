@@ -227,3 +227,18 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - [ ] Confirm implementation and tests for the task.
 - [ ] Preserve all existing work and obtain required approvals.
 - [ ] Update this file and the work log before handoff.
+
+
+## 11. AES + AOC multi-agent coordination foundation
+
+- **Specification:** Added AES/AOC architecture, trust boundaries, task lifecycle, scheduler invariants, lease/fencing protocol, reservation model, event contract, integration policy, adapter contract, rubric model, threat model, and pilot plan.
+- **Schemas:** Added versioned JSON contracts for repository manifests, agents, tasks, events, handoffs, leases, reservations, and rubric evaluations.
+- **Rubrics:** Added 30 versioned rubric identifiers, ten non-compensable hard gates, evidence requirements, and explicit evaluation outcomes.
+- **Runtime:** Added experimental single-host SQLite coordination package at core/agent-coordination. It supports agent registration, task creation, dependency-aware atomic claims, renewable leases, monotonically increasing fencing tokens, conservative path reservations, task checkpoints, submission digests, completion evidence references, event listing/acknowledgements, and expired-lease recovery.
+- **Tests:** Added package tests for concurrent distinct claims, duplicate-claim prevention, dependency gating, lease expiry/fencing, path overlap, path traversal, task scope, event acknowledgement idempotency, and checkpoint ownership. A dedicated GitHub Actions workflow was added. CI result must be checked before claiming tests passed.
+- **Not implemented:** Antigravity adapter, OpenCode adapter, process launcher, isolated executor, cloud API, PostgreSQL deployment, multi-host lease service, GitHub App integration, production identity/key/audit providers, and default-branch integration controller.
+- **Security boundary:** The local SQLite store is not an authorization boundary or sandbox. Do not expose it to an untrusted network or use it to authorize production writes. Existing Host Trust Integration remains mandatory.
+- **Integration policy:** Desired mode is autonomous task execution with controlled direct integration. Worker agents must not receive default-branch credentials. Until a dedicated integration identity and required trust controls exist, the implementation remains proposal-only.
+- **Repository scope:** The implementation stays inside DEVKIT's existing modular monolith. No second repository was created. Synapse and Arcade remain paused; archived repositories remain untouched.
+- **Next:** Verify the new workflow and all relevant CI. Fix failures. Then implement Antigravity and OpenCode adapters in observe/checkpoint mode, followed by workspace isolation and Host Trust Integration.
+
