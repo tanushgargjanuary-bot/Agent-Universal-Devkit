@@ -20,7 +20,7 @@ let capabilities;
 try {
   capabilities = parseCapabilities(process.env.AOC_CAPABILITIES);
 } catch (error) {
-  process.stderr.write(String(error?.message ?? error) + "\\n");
+  process.stderr.write(String(error?.message ?? error) + "\n");
   process.exit(2);
 }
 const store = new CoordinationStore({ dbPath: process.env.AOC_DB_PATH ?? "data/agent-coordination.sqlite" });
