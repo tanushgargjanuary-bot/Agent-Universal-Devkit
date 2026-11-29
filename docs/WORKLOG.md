@@ -534,3 +534,11 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - **Safety decisions:** Kept the work inside DEVKIT's existing modular monolith, reused its existing policy/approval/execution architecture, and did not create a separate repository. No production adapter, process launcher, sandbox, cloud service, GitHub write identity, or default-branch integration was enabled. Existing Host Trust Integration remains a hard gate.
 - **Verification:** Files were written on an isolated feature branch through GitHub. Tests were added but have not yet been observed running. No local checkout was available; do not report the test suite as passed until the GitHub Actions run is checked.
 - **Next:** Inspect CI, fix any failures, then implement and conformance-test Antigravity and OpenCode adapters. Proceed to cloud coordination and controlled integration only after the pilot and host-trust acceptance gates.
+
+
+### 2026-11-29 — Shared MCP adapter for initial harnesses
+
+- **Goal:** Give Antigravity and OpenCode a common coordination interface so agents can discover and claim work without conversational handoffs.
+- **Changes:** Added a local MCP stdio server with repository- and agent-bound configuration. Exposed task discovery/creation/claiming, active-lease recovery, heartbeat, start, path reservation, checkpoint, submission, task lookup, event polling/acknowledgement, and expired-lease recovery. Added a two-agent local demo, MCP subprocess test, and configuration examples for Antigravity and OpenCode.
+- **Limitations:** The MCP server is experimental and local-only. It does not provide OS-level identity isolation, a sandbox, agent process launching, native hook/worktree control, cloud coordination, or verified integration. Both harness configurations must use the same local SQLite path and repository ID, with distinct agent/session IDs.
+- **Verification:** MCP and store tests are committed; GitHub Actions must pass before this implementation is considered validated. No local checkout or harness runtime was available for live Antigravity/OpenCode conformance testing.
