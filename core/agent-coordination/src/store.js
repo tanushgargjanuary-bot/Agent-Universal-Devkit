@@ -469,6 +469,19 @@ export class CoordinationStore {
     });
   }
 
+  listTasks({ repository_id, status = null, limit = 50 } = {}) {
+    this.assertOpen();
+    if (!repository_id || typeof repository_id !== "string") throw new Error("repository_id is required");
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 200) throw new Error("limit must be 1..200");
+    if (status && !["ready","claimed","running","submitted","completed","blocked","failed","cancelled","quarantined"].includes(status)) {
+      throw new Error("Unknown task status");
+    }
+    const rows = status
+      ? this.db.prepare("SELECT * FROM tasks WHERE repository_id=? AND status=? ORDER BY priority DESC,created_at LIMIT ?").all(repository_id,status,limit)
+      : this.db.prepare("SELECT * FROM tasks WHERE repository_id=? ORDER BY priority DESC,created_at LIMIT ?").all(repository_id,limit);
+    return rows.map(asTask);
+  }
+
   getTask(task_id) {
     this.assertOpen();
     return asTask(this.db.prepare("SELECT * FROM tasks WHERE task_id=?").get(task_id));
