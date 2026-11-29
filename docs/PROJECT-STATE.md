@@ -277,3 +277,12 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - **Repository scope:** The implementation stays inside DEVKIT's existing modular monolith. No second repository was created. Synapse and Arcade remain paused; archived repositories remain untouched.
 - **Next:** Re-run all relevant CI on the current-main branch. Fix failures before merge. Then implement Antigravity and OpenCode adapters in observe/checkpoint mode, followed by workspace isolation and Host Trust Integration.
 
+
+
+## 2026-11-29 current-main transplant and security review
+
+- Rebased the AES/AOC work onto the latest main without dropping the newer playbook integration or shared-resource-access work. The replacement PR is zero commits behind main; the stale PR was closed as superseded.
+- Review found and fixed cross-repository isolation gaps in task lookup, event listing/acknowledgement, active-lease lookup, expired-lease recovery, and task dependency validation. Added regression tests.
+- Corrected the AOC event type schema pattern.
+- Current-main CI is running again. Do not merge until coordination tests, repository hygiene, orchestration tests, secret-history scan, and CodeQL all pass.
+- No other repository was modified.
