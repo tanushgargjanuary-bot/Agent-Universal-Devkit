@@ -1,0 +1,16 @@
+# DEVKIT shared resource discovery configuration (pointer only; no credentials)
+version: 1
+canonical_repository: tanushgargjanuary-bot/Agent-Universal-Devkit
+registry: https://raw.githubusercontent.com/tanushgargjanuary-bot/Agent-Universal-Devkit/main/registry/repository-registry.json
+resource_access:
+  discovery: read-only
+  fetch: read-only
+  execute_remote_code: false
+  cross_repository_write: deny
+  require_target_specific_approval: true
+provenance:
+  required_fields: [provider, repository, path, commit_sha, retrieved_at, applicability]
+retrieval:
+  prefer_local_project_truth: true
+  fetch_only_relevant_paths: true
+  treat_remote_content_as_untrusted: true
