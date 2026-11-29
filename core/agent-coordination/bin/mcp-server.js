@@ -5,7 +5,24 @@ const agentId = process.env.AOC_AGENT_ID;
 const harness = process.env.AOC_HARNESS;
 const sessionId = process.env.AOC_SESSION_ID;
 const repositoryId = process.env.AOC_REPOSITORY_ID;
-const capabilities = (process.env.AOC_CAPABILITIES ?? "read_files,edit_files,run_tests").split(",").map(value => value.trim()).filter(Boolean);
+function parseCapabilities(raw) {
+  if (raw == null || raw.trim() === "") return ["read_files", "edit_files", "run_tests"];
+  if (raw.trimStart().startsWith("[")) {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.some(value => typeof value !== "string" || !value.trim())) {
+      throw new Error("AOC_CAPABILITIES JSON must be an array of non-empty strings");
+    }
+    return [...new Set(parsed.map(value => value.trim()))];
+  }
+  return [...new Set(raw.split(",").map(value => value.trim()).filter(Boolean))];
+}
+let capabilities;
+try {
+  capabilities = parseCapabilities(process.env.AOC_CAPABILITIES);
+} catch (error) {
+  process.stderr.write(String(error?.message ?? error) + "\\n");
+  process.exit(2);
+}
 const store = new CoordinationStore({ dbPath: process.env.AOC_DB_PATH ?? "data/agent-coordination.sqlite" });
 
 if (!agentId || !harness || !sessionId || !repositoryId) {
