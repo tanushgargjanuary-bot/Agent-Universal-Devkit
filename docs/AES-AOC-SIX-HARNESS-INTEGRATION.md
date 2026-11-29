@@ -1,6 +1,6 @@
-# AOC MCP Integration Guide — Six Harnesses
+# AOC MCP Integration Guide — Six Requested Harnesses (+ Existing OpenCode)
 
-**Status:** Configuration guidance for all six harnesses; transport connectivity is not equivalent to a conformant lifecycle adapter.
+**Status:** Configuration guidance for the six requested harnesses plus the pre-existing OpenCode configuration; transport connectivity is not equivalent to a conformant lifecycle adapter.
 **AOC baseline:** local stdio MCP server, single-host SQLite, proposal-only integration.
 **Compatibility:** Configuration formats below follow the cited vendor documentation. Runtime connectivity must still be tested on the exact installed harness version and operating system.
 
@@ -155,7 +155,36 @@ mcp_servers:
 
 Restart Hermes and confirm the server tools are discovered. Hermes lifecycle hooks are a separate integration layer; do not assume that MCP connectivity automatically delivers AOC events to every session surface (CLI, TUI, gateway, or desktop).
 
-## 8. GitHub Copilot CLI
+## 8. Gemini CLI
+
+Project config: `.gemini/settings.json`; user config: `~/.gemini/settings.json`.
+
+Merge this server entry into the existing top-level `mcpServers` object:
+
+```json
+{
+  "mcpServers": {
+    "devkit-aoc": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/Agent-Universal-Devkit/core/agent-coordination/bin/mcp-server.js"],
+      "cwd": "/ABSOLUTE/PATH/Agent-Universal-Devkit",
+      "env": {
+        "AOC_DB_PATH": "/ABSOLUTE/PATH/Agent-Universal-Devkit/data/agent-coordination.sqlite",
+        "AOC_AGENT_ID": "gemini-cli-worker-01",
+        "AOC_HARNESS": "gemini-cli",
+        "AOC_SESSION_ID": "gemini-cli-session-01",
+        "AOC_REPOSITORY_ID": "github:OWNER/REPOSITORY",
+        "AOC_CAPABILITIES": "[\\"read_files\\",\\"edit_files\\",\\"run_tests\\"]"
+      },
+      "trust": false
+    }
+  }
+}
+```
+
+Keep `trust: false` so tool calls retain the harness's normal confirmation behavior. Confirm discovery with Gemini CLI's MCP listing command. Gemini hooks can provide lifecycle integration, but no AOC-specific hook package or conformance test is included here.
+
+## 9. GitHub Copilot CLI
 
 User config: `~/.copilot/mcp-config.json`. Project-level `.mcp.json` or `.github/mcp.json` may be used where repository policy permits.
 
@@ -181,7 +210,7 @@ User config: `~/.copilot/mcp-config.json`. Project-level `.mcp.json` or `.github
 
 Use Copilot CLI's MCP listing to confirm discovery. This guide targets Copilot CLI, not every Copilot product surface. Cloud agent sessions and IDE integrations have different configuration and lifecycle behavior; do not infer compatibility from CLI connectivity.
 
-## 9. Mandatory worker protocol
+## 10. Mandatory worker protocol
 
 1. Read the repository's `AGENTS.md`, AES manifest, governance, and handoff files first.
 2. Call `aoc_list_tasks`; claim only a task assigned to the configured repository.
@@ -194,7 +223,7 @@ Use Copilot CLI's MCP listing to confirm discovery. This guide targets Copilot C
 
 If the coordinator is unavailable, do not claim fresh ownership or privileged permission. Follow repository-local fail-closed rules.
 
-## 10. Adapter maturity matrix
+## 11. Adapter maturity matrix
 
 | Harness | MCP configuration documented | MCP connectivity verified here | Native lifecycle adapter conformant |
 |---|---:|---:|---:|
@@ -207,7 +236,7 @@ If the coordinator is unavailable, do not claim fresh ownership or privileged pe
 
 "Configuration documented" means a vendor-documented config shape has been provided. It does not mean a live installation was available for testing. No harness should be advertised as production-ready on this evidence.
 
-## 11. Required conformance gates before enabling autonomous writes
+## 12. Required conformance gates before enabling autonomous writes
 
 For each exact harness version and OS, test:
 
@@ -224,7 +253,7 @@ For each exact harness version and OS, test:
 
 Until these pass, use MCP for controlled coordination and read-only discovery or manually supervised work only. Production autonomous writes additionally require Host Trust Integration, independent security review, an isolated executor, and a dedicated integration identity.
 
-## 12. Vendor references
+## 13. Vendor references
 
 - Antigravity: workspace MCP configuration and lifecycle hooks in the official Antigravity documentation.
 - OpenCode: [MCP servers](https://opencode.ai/docs/mcp-servers/).
