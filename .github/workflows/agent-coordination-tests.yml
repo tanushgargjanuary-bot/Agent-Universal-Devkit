@@ -1,0 +1,38 @@
+name: Agent Coordination Core Tests
+
+on:
+  push:
+    paths:
+      - "core/agent-coordination/**"
+      - "schemas/aes/**"
+      - "rubrics/aes/**"
+      - ".github/workflows/agent-coordination-tests.yml"
+  pull_request:
+    paths:
+      - "core/agent-coordination/**"
+      - "schemas/aes/**"
+      - "rubrics/aes/**"
+      - ".github/workflows/agent-coordination-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  coordination:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22.13"
+      - name: Check coordination package syntax
+        run: npm run lint
+        working-directory: core/agent-coordination
+      - name: Test coordination store
+        run: npm test
+        working-directory: core/agent-coordination
+      - name: Parse AES JSON contracts and rubric catalogue
+        run: |
+          node --input-type=module -e "import { readdir, readFile } from 'node:fs/promises'; import path from 'node:path'; for (const dir of ['schemas/aes','rubrics/aes']) for (const name of await readdir(dir)) if (name.endsWith('.json')) JSON.parse(await readFile(path.join(dir,name),'utf8'));"
