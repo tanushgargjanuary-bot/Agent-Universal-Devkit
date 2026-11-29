@@ -55,7 +55,7 @@ async function callTool(name, args = {}) {
     case "aoc_claim_task":
       return store.claimTask({ agent_id: agentId, repository_id: repositoryId, max_risk: args.max_risk ?? "medium" });
     case "aoc_get_my_active_lease":
-      return store.getActiveLease(agentId);
+      return store.getActiveLease(agentId, repositoryId);
     case "aoc_heartbeat":
       return store.heartbeat(leaseArgs(args));
     case "aoc_start_task":
