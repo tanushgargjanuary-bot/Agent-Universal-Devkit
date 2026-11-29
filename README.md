@@ -25,7 +25,7 @@ The native **Engineering Knowledge & Methods Library** supports both priorities.
 - Deterministic capability filtering and ranking with deny-by-default permission and execution-mode checks.
 - Read-only repository discovery and an initial evidence-backed repo-scan workflow, with JSON/Markdown CLI reports and deterministic entry-point/workspace signals.
 - Task planner with dependency ordering and policy evaluation.
-- Experimental local AOC coordination core with SQLite-backed agent/task records, atomic claims, leases, fencing tokens, path reservations, checkpoints, and durable events; no native harness adapters or production execution host yet.
+- Experimental local AOC coordination core with SQLite-backed agent/task records, atomic claims, leases, fencing tokens, path reservations, checkpoints, and durable events; shared experimental MCP stdio server for Antigravity/OpenCode; no production execution host or secure sandbox yet.
 - Versioned Policy Engine with a deny-by-default action catalogue and plan-bound approval records.
 - SQLite Approval Store with Ed25519 signatures, expiry, revocation, and one-time approval consumption.
 - Policy-enforcing Execution Gate with plan/dependency validation, adapter capability routing, and mandatory audit callback.
@@ -137,7 +137,7 @@ The proposed [DEVKIT Hub](docs/CROSS-REPOSITORY-OPERATIONS.md) will coordinate e
 
 - The orchestrator plans and provides a policy-enforcing Execution Gate. The new AOC package adds a local coordination data core, but it does not launch or coordinate real agent processes.
 - The Approval Store and one-time replay protection exist. Production identity, key management, durable audit storage, production adapters, and OS/container isolation remain host integration work.
-- Agent harness directories are mostly planned entry points, not validated adapters. Antigravity and OpenCode adapters remain unimplemented and untested.
+- A shared experimental MCP stdio server exposes coordination tools to Antigravity and OpenCode. Harness-specific lifecycle/worktree adapters and conformance validation remain incomplete.
 - Pack manifests define a governance contract. Runtime installation, activation, dependency resolution, and safe removal are not implemented.
 - Knowledge retrieval is deterministic metadata matching. It does not understand arbitrary paraphrases or prove applicability.
 - Resource sync gathers GitHub metadata. It is not a full source, dependency, security, or legal audit.
