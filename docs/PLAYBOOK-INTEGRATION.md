@@ -39,7 +39,7 @@ The supplied seven-row table is not exhaustive: hybrid environments and partial 
 - If no row matches, use the closest safe interface, mark the route as a fallback, and do not claim a router exact-match proof.
 - Never select an interface based on assumed capability. Confirm capabilities from the active harness.
 
-Exactly one primary interface is loaded at a time. Relevant snippets from other interfaces may be consulted for a discrete task, but do not create competing primary operating modes.
+Fallback order: (1) voice-only -> 05; (2) stateless API -> 06; (3) no-code GUI -> 07; (4) filesystem + shell + Git + preview -> 03; (5) filesystem + shell + Git without preview -> 04; (6) preview without filesystem/shell/Git -> 02; (7) otherwise -> 01. For partial filesystem/shell/Git combinations that do not match a preset, use 03 if an IDE agent is the primary surface, otherwise 04 if terminal-first; document unavailable capabilities and never assume they exist. For hybrids, choose the interface matching the primary interaction surface and consult other interface procedures only for discrete operations. Exactly one primary interface is loaded at a time.
 
 ## Module size and rollback reconciliation
 
