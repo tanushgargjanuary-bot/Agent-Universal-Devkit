@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "lint": "node --check src/store.js"
+    "lint": "node --check src/store.js",
+    "demo": "node examples/local-demo.js"
   },
   "engines": {
     "node": ">=22.13"
