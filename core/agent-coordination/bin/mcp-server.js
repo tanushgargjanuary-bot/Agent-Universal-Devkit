@@ -69,13 +69,13 @@ async function callTool(name, args = {}) {
     case "aoc_release_task":
       return store.releaseTask({ ...leaseArgs(args), reason: args.reason ?? "agent released task" });
     case "aoc_get_task":
-      return store.getTask(requiredString(args,"task_id"));
+      return store.getTask(requiredString(args,"task_id"), repositoryId);
     case "aoc_list_events":
-      return store.listEvents({ after: args.after ?? 0, limit: args.limit ?? 100 });
+      return store.listEvents({ repository_id: repositoryId, after: args.after ?? 0, limit: args.limit ?? 100 });
     case "aoc_acknowledge_event":
-      return store.acknowledgeEvent({ event_id: requiredString(args,"event_id"), agent_id: agentId });
+      return store.acknowledgeEvent({ event_id: requiredString(args,"event_id"), agent_id: agentId, repository_id: repositoryId });
     case "aoc_recover_expired_leases":
-      return { recovered: store.recoverExpiredLeases() };
+      return { recovered: store.recoverExpiredLeases({ repository_id: repositoryId }) };
     default:
       throw new Error("Unknown tool: " + name);
   }
