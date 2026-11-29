@@ -249,9 +249,9 @@ export class CoordinationStore {
     if (dependencies.includes(task_id) || new Set(dependencies).size !== dependencies.length) throw new Error("Invalid task dependencies");
     return this.transaction(() => {
       for (const dependency of dependencies) {
-        if (!this.db.prepare("SELECT 1 FROM tasks WHERE task_id=?").get(dependency)) {
-          throw new Error("Unknown task dependency: " + dependency);
-        }
+        const dependencyTask = this.db.prepare("SELECT repository_id FROM tasks WHERE task_id=?").get(dependency);
+        if (!dependencyTask) throw new Error("Unknown task dependency: " + dependency);
+        if (dependencyTask.repository_id !== repository_id) throw new Error("CROSS_REPOSITORY_DEPENDENCY");
       }
       const now = this.now().toISOString();
       this.db.prepare(`INSERT INTO tasks(task_id,repository_id,title,objective,status,priority,risk,dependencies_json,
@@ -269,7 +269,7 @@ export class CoordinationStore {
   claimTask({ agent_id, repository_id, max_risk = "critical" }) {
     this.assertOpen();
     if (!Object.hasOwn(RISK, max_risk)) throw new Error("Unknown max_risk");
-    this.recoverExpiredLeases();
+    this.recoverExpiredLeases({ repository_id });
     return this.transaction(() => {
       const now = this.now();
       const nowIso = now.toISOString();
@@ -433,11 +433,13 @@ export class CoordinationStore {
     });
   }
 
-  recoverExpiredLeases() {
+  recoverExpiredLeases({ repository_id = null } = {}) {
     this.assertOpen();
     return this.transaction(() => {
       const now = this.now().toISOString();
-      const expired = this.db.prepare("SELECT * FROM leases WHERE status='active' AND expires_at<=?").all(now);
+      const expired = repository_id
+        ? this.db.prepare("SELECT l.* FROM leases l JOIN tasks t ON t.task_id=l.task_id WHERE l.status='active' AND l.expires_at<=? AND t.repository_id=?").all(now, repository_id)
+        : this.db.prepare("SELECT * FROM leases WHERE status='active' AND expires_at<=?").all(now);
       for (const lease of expired) {
         this.db.prepare("UPDATE leases SET status='expired' WHERE lease_id=?").run(lease.lease_id);
         this.db.prepare("UPDATE reservations SET active=0 WHERE lease_id=?").run(lease.lease_id);
@@ -451,20 +453,25 @@ export class CoordinationStore {
     });
   }
 
-  listEvents({ after = 0, limit = 100 } = {}) {
+  listEvents({ repository_id = null, after = 0, limit = 100 } = {}) {
     this.assertOpen();
     if (!Number.isSafeInteger(after) || after < 0 || !Number.isSafeInteger(limit) || limit < 1 || limit > 500) {
       throw new Error("Invalid event cursor or limit");
     }
-    return this.db.prepare("SELECT * FROM events WHERE sequence>? ORDER BY sequence LIMIT ?").all(after, limit)
-      .map(row => ({ sequence: row.sequence, event_id: row.event_id, type: row.type, source: row.source,
-        aggregate_id: row.aggregate_id, data: parseJson(row.payload_json, {}), created_at: row.created_at }));
+    const rows = repository_id
+      ? this.db.prepare("SELECT e.* FROM events e JOIN tasks t ON t.task_id=e.aggregate_id WHERE t.repository_id=? AND e.sequence>? ORDER BY e.sequence LIMIT ?").all(repository_id, after, limit)
+      : this.db.prepare("SELECT * FROM events WHERE sequence>? ORDER BY sequence LIMIT ?").all(after, limit);
+    return rows.map(row => ({ sequence: row.sequence, event_id: row.event_id, type: row.type, source: row.source,
+      aggregate_id: row.aggregate_id, data: parseJson(row.payload_json, {}), created_at: row.created_at }));
   }
 
-  acknowledgeEvent({ event_id, agent_id }) {
+  acknowledgeEvent({ event_id, agent_id, repository_id = null }) {
     this.assertOpen();
     return this.transaction(() => {
-      if (!this.db.prepare("SELECT 1 FROM events WHERE event_id=?").get(event_id)) throw new Error("EVENT_NOT_FOUND");
+      const event = repository_id
+        ? this.db.prepare("SELECT e.event_id FROM events e JOIN tasks t ON t.task_id=e.aggregate_id WHERE e.event_id=? AND t.repository_id=?").get(event_id, repository_id)
+        : this.db.prepare("SELECT event_id FROM events WHERE event_id=?").get(event_id);
+      if (!event) throw new Error("EVENT_NOT_FOUND");
       if (!this.db.prepare("SELECT 1 FROM agents WHERE agent_id=?").get(agent_id)) throw new Error("AGENT_NOT_FOUND");
       const result = this.db.prepare("INSERT OR IGNORE INTO event_acks(event_id,agent_id,acknowledged_at) VALUES(?,?,?)")
         .run(event_id, agent_id, this.now().toISOString());
@@ -493,8 +500,11 @@ export class CoordinationStore {
       fencing_token: lease.fencing_token, expires_at: lease.expires_at } : null;
   }
 
-  getTask(task_id) {
+  getTask(task_id, repository_id = null) {
     this.assertOpen();
-    return asTask(this.db.prepare("SELECT * FROM tasks WHERE task_id=?").get(task_id));
+    const row = repository_id
+      ? this.db.prepare("SELECT * FROM tasks WHERE task_id=? AND repository_id=?").get(task_id, repository_id)
+      : this.db.prepare("SELECT * FROM tasks WHERE task_id=?").get(task_id);
+    return asTask(row);
   }
 }
