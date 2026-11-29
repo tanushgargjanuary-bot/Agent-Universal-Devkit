@@ -542,7 +542,7 @@ Record meaningful work sessions so a different person or AI agent can continue w
 
 - Imported all 12 files from the supplied ZIP into `playbooks/vibe-coding-100x/`: router, quickstart, universal core, seven interface guides, and two skill packs. Preserved source structure and wording; replaced the non-portable machine-specific quickstart file URL with a relative link. Added a package README and separate DEVKIT integration contract for governance precedence and hybrid routing.
 - Added `scripts/shared-resource-access/registry.mjs` with authenticated repository sync, registry-scoped code search, exact-path fetch, commit/blob provenance, and untrusted-content marking. It is read-only against target repositories.
-- Added tests and CI workflow for syntax and CLI safety/registry contract checks. Syntax check has passed in GitHub Actions; test job was still running at the last inspection.
+- Added tests and CI workflow for syntax and CLI safety/registry contract checks. GitHub Actions run 46272567654 passed both syntax check and all four tests.
 - Added Antigravity and OpenCode resource-access adapter guidance and pilot checklists. Native compatibility is not yet proven.
 - Rebuilt the registry snapshot with stable GitHub repository IDs: 45 non-archived repositories; one archived repository excluded.
 - Added scheduled/manual registry sync workflow. Owner must configure Actions secret `DEVKIT_REGISTRY_TOKEN`; no credential was added.
