@@ -131,6 +131,47 @@ test("reservations must remain inside the task allowlist", async () => {
   } finally { await f.cleanup(); }
 });
 
+test("task reads, events, acknowledgements, and dependencies are repository-scoped", async () => {
+  const f = await fixture();
+  try {
+    const { store } = f;
+    store.registerAgent(agent("a"));
+    store.createTask(task("repo-a"));
+    store.createTask(task("repo-b", { repository_id: "github:other/repo" }));
+    const repoAEvents = store.listEvents({ repository_id: "github:owner/repo" });
+    const repoBEvents = store.listEvents({ repository_id: "github:other/repo" });
+    const eventA = repoAEvents.find(event => event.type === "aoc.task.created");
+    const eventB = repoBEvents.find(event => event.type === "aoc.task.created");
+    assert.ok(eventA);
+    assert.ok(eventB);
+    assert.equal(repoAEvents.some(event => event.aggregate_id === "repo-b"), false);
+    assert.equal(store.getTask("repo-b", "github:owner/repo"), null);
+    assert.throws(() => store.acknowledgeEvent({
+      event_id: eventB.event_id, agent_id: "a", repository_id: "github:owner/repo"
+    }), /EVENT_NOT_FOUND/);
+    assert.throws(() => store.createTask(task("cross-dep", { dependencies: ["repo-b"] })), /CROSS_REPOSITORY_DEPENDENCY/);
+  } finally { await f.cleanup(); }
+});
+
+test("expired lease recovery can be scoped to one repository", async () => {
+  const f = await fixture({ leaseMs: 5_000 });
+  try {
+    const { store, setTime } = f;
+    store.registerAgent(agent("a"));
+    store.registerAgent(agent("b"));
+    store.createTask(task("repo-a"));
+    store.createTask(task("repo-b", { repository_id: "github:other/repo" }));
+    const a = store.claimTask({ agent_id: "a", repository_id: "github:owner/repo" });
+    const b = store.claimTask({ agent_id: "b", repository_id: "github:other/repo" });
+    setTime("2026-11-29T12:00:06.000Z");
+    assert.equal(store.recoverExpiredLeases({ repository_id: "github:owner/repo" }), 1);
+    assert.equal(store.getTask("repo-a").status, "ready");
+    assert.equal(store.getTask("repo-b").status, "claimed");
+    assert.equal(store.getActiveLease("b").lease_id, b.lease_id);
+    assert.notEqual(a.lease_id, b.lease_id);
+  } finally { await f.cleanup(); }
+});
+
 test("path traversal is rejected", async () => {
   const f = await fixture();
   try {
