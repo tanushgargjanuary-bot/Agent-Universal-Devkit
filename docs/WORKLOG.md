@@ -525,3 +525,14 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - **Safety design:** The bootstrap copies only a small pointer, not the full Devkit. It preserves existing project-owned files. The pointer instructs agents to retrieve the canonical playbook and to ask before destructive, irreversible, costly, permission-changing, deployment, publication, or externally consequential actions.
 - **Verification:** GitHub App bootstrap test workflow passed (run 45826349663, commit 8237f85); repository hygiene, continuity diff, and repository scan passed (run 45826402008, commit 84a0abd). Secret-history scan passed (run 45826402078). CodeQL was still in progress at the last check. No local checkout was available. The GitHub App is not deployed, so automatic installation on newly created repositories is not yet live.
 - **Next:** Verify the GitHub Actions run for the bootstrap test changes. When the GitHub App is deployed and installed with the required repository permissions, test a newly created repository and confirm the playbook pointer is installed without overwriting existing files.
+
+
+## 2026-11-29 — Modular playbook and cross-repository resource access foundation
+
+- Recorded the all-non-archived connected GitHub repository inventory in `registry/repository-registry.json`; archived repositories excluded. Entries are a point-in-time discovery snapshot, not live-verified active registrations.
+- Added the read-only cross-repository resource access contract and a lightweight bootstrap pointer/config. Registration grants no write authority; credentials remain external.
+- Added DEVKIT/playbook precedence reconciliation covering hybrid capability routing, skill triggers, module-size guidance, safe two-strike recovery, approval policy, verification, and continuity mapping.
+- Integrated router, core, and human quickstart entry files. **The full 12-file source package is not yet integrated:** seven interface guides and two skill packs remain to be imported verbatim from the supplied archive. The package README marks this limitation explicitly.
+- Updated root agent guidance, README entry points, shared baseline, and bootstrap instructions.
+- Not implemented: live registry sync/search broker, automated pointer rollout to existing project repositories, or cross-repository execution. No project repositories outside DEVKIT were modified.
+- Verification: GitHub contents writes succeeded. Local repository test suite, hygiene checker, and CI were not run in this remote editing session.
