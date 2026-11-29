@@ -227,3 +227,28 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - [ ] Confirm implementation and tests for the task.
 - [ ] Preserve all existing work and obtain required approvals.
 - [ ] Update this file and the work log before handoff.
+
+
+## 2026-11-29 update — Playbook and cross-repository resource access
+
+### Completed documentation/configuration foundation
+- Added `registry/repository-registry.json` as an all-connected, non-archived repository discovery snapshot (45 repositories observed in the inventory response; archived repositories excluded). Entries are marked `discovered`, not `active`; live freshness and identity checks are still required.
+- Added `docs/SHARED-RESOURCE-ACCESS.md` and bootstrap pointer/config for read-only resource discovery. DEVKIT remains the canonical shared resource repository. Cross-repository writes remain denied by default and require target-specific DEVKIT approval.
+- Added `docs/PLAYBOOK-INTEGRATION.md` to reconcile the supplied playbook with DEVKIT's P0–P4 permissions, policy engine, approval store, verification contract, continuity records, and safety rules.
+- Added modular playbook router, core, and quickstart entry files under `playbooks/vibe-coding-100x/`. Root README, AGENTS, baseline, and bootstrap guidance now point toward this modular structure.
+
+### Incomplete / not claimed
+- The supplied 12-file playbook is **not yet fully migrated**. Seven interface files and two skill files remain to be imported verbatim. The new package README records this incomplete state. The old playbook files remain in place; no wholesale Devkit replacement occurred.
+- Registry is a static snapshot, not a live service. Search/retrieval broker, automatic pointer rollout to existing repositories, and production cross-repo orchestration are not implemented.
+- No project repositories outside DEVKIT were changed. The all-scope registry does not grant write permissions.
+
+### Verification
+- GitHub file creation and updates returned successful commit SHAs.
+- Local tests, repository hygiene, CI, and a clean-room harness acceptance test were not run in this session.
+
+### Next actions
+1. Import the remaining nine supplied source files verbatim and validate all relative links/router rules.
+2. Run repository hygiene and relevant documentation/CI checks from a local checkout.
+3. Implement live registry synchronization and read-only search/retrieval with provenance.
+4. Roll out pointer/config to existing eligible repositories using non-overwriting installation; report conflicts and access failures.
+5. Pilot Antigravity and OpenCode read-only resource retrieval before expanding adapters.
