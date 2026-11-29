@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "lint": "node --check src/store.js",
+    "lint": "node --check src/store.js && node --check bin/mcp-server.js",
     "demo": "node examples/local-demo.js"
   },
   "engines": {
