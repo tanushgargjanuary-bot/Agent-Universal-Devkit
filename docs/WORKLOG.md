@@ -572,3 +572,11 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - **Correction:** Passed the resolved filesystem path directly and improved subprocess diagnostics.
 - **Verification:** Agent Coordination Core Tests run 46266556217 passed: lint, MCP stdio integration test, nine coordination-store tests (10/10 total), and JSON schema/rubric parsing. Repository hygiene run 46266556118 passed, including continuity-diff enforcement and repository scan. Orchestrator Core Tests run 46266556139 passed. Orchestration quality run 46266556173 passed. Secret history scan run 46266556153 passed.
 - **Still pending at this entry:** CodeQL run 46266614231 passed. Live Antigravity and OpenCode installations were not available for end-to-end harness conformance.
+
+
+### 2026-11-29 — Current-main transplant and cross-repository isolation review
+
+- **Reason:** The original PR had diverged from main by 51 commits. Direct merge risked conflicting with new playbook and shared-resource-access work.
+- **Action:** Created a fresh branch from current main, transplanted the 30-file AES/AOC change set, and preserved all current-main work. Closed PR #20 as superseded; opened PR #21 against the current main baseline.
+- **Security review:** Found that the shared local SQLite database could expose tasks/events across repository boundaries through MCP task lookup, event polling/acknowledgement, active-lease lookup, and lease recovery. Added repository scoping to those operations and rejected cross-repository task dependencies. Added regression tests. Corrected the event type JSON Schema pattern.
+- **Verification:** Original feature branch had passed all checks including CodeQL. Current-main branch workflows must pass again before merge. No other repositories were modified.
