@@ -124,6 +124,9 @@ function asTask(row) {
     dependencies: parseJson(row.dependencies_json), required_capabilities: parseJson(row.required_capabilities_json),
     allowed_paths: parseJson(row.allowed_paths_json), denied_paths: parseJson(row.denied_paths_json),
     checkpoint: row.checkpoint_json ? parseJson(row.checkpoint_json, null) : null,
+    artifact_digest: row.artifact_digest ?? null,
+    verification_id: row.verification_id ?? null,
+    integration_commit: row.integration_commit ?? null,
     assigned_agent_id: row.assigned_agent_id, created_at: row.created_at,
     updated_at: row.updated_at, version: row.version
   };
@@ -388,7 +391,10 @@ export class CoordinationStore {
 
   completeTask({ task_id, verification_id, integration_commit }) {
     this.assertOpen();
-    if (!verification_id || !integration_commit) throw new Error("Independent verification and integration evidence are required");
+    if (typeof verification_id !== "string" || !verification_id.trim() ||
+        typeof integration_commit !== "string" || !/^[a-f0-9]{7,40}$/i.test(integration_commit)) {
+      throw new Error("A verification ID and valid Git commit SHA are required");
+    }
     return this.transaction(() => {
       const task = this.db.prepare("SELECT status,artifact_digest FROM tasks WHERE task_id=?").get(task_id);
       if (!task || task.status !== "submitted" || !task.artifact_digest) throw new Error("TASK_NOT_SUBMITTED_WITH_ARTIFACT");
