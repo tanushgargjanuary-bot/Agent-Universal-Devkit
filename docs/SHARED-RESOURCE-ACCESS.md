@@ -1,6 +1,6 @@
 # Shared Cross-Repository Resource Access
 
-**Status:** Read-only registry/search/fetch CLI and static inventory are implemented. Live registry sync is implemented as a CLI/workflow but requires an owner-configured token secret and a successful run. This is not a deployed Hub or cross-repository execution system.
+**Status:** Read-only registry/search/fetch CLI and static inventory are implemented. Live registry sync is implemented as a CLI/workflow but requires an owner-configured token secret and a successful run. CLI syntax and safety tests pass in GitHub Actions. This is not a deployed Hub or cross-repository execution system.
 
 ## Goal
 
@@ -57,7 +57,7 @@ Set `DEVKIT_GITHUB_TOKEN` in the environment. The token needs metadata and conte
 
 The scheduled workflow `.github/workflows/shared-resource-registry.yml` runs daily and on manual dispatch. Configure the repository Actions secret `DEVKIT_REGISTRY_TOKEN`; without it the workflow intentionally fails closed.
 
-**Implemented:** checked-in inventory snapshot; authenticated sync CLI; registry-scoped code search; exact-path text fetch with provenance; read-only bootstrap pointer; adapter guidance for Antigravity and OpenCode.
+**Implemented:** checked-in inventory snapshot; authenticated sync CLI; registry-scoped code search; exact-path text fetch with provenance; read-only bootstrap pointer; adapter guidance for Antigravity and OpenCode. The CLI syntax check and its four safety/contract tests passed in GitHub Actions run [46272567654](https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/actions/runs/46272567654).
 
 **Not implemented:** a hosted search/retrieval broker, automatic pointer rollout to existing project repositories, cross-repository planner, production multi-repo executor, or live GitHub App deployment.
 
