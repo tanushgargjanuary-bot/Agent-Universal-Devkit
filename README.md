@@ -137,7 +137,7 @@ The proposed [DEVKIT Hub](docs/CROSS-REPOSITORY-OPERATIONS.md) will coordinate e
 
 - The orchestrator plans and provides a policy-enforcing Execution Gate. The experimental AOC core provides local task/agent coordination but does not launch or isolate agent processes.
 - The Approval Store and one-time replay protection exist. Production identity, key management, durable audit storage, production adapters, and OS/container isolation remain host integration work.
-- The shared local MCP server exposes coordination tools to Antigravity and OpenCode; native lifecycle/worktree adapters and live harness conformance remain unvalidated.
+- Vendor-specific MCP configuration guidance is documented for the six requested harnesses (Antigravity, Claude Code, Codex, Hermes Agent, Gemini CLI, GitHub Copilot CLI) plus the existing OpenCode configuration in [the six-harness integration guide](docs/AES-AOC-SIX-HARNESS-INTEGRATION.md). MCP connectivity, native lifecycle/worktree adapters, and live harness conformance remain unvalidated.
 - Pack manifests define a governance contract. Runtime installation, activation, dependency resolution, and safe removal are not implemented.
 - Knowledge retrieval is deterministic metadata matching. It does not understand arbitrary paraphrases or prove applicability.
 - Resource sync gathers GitHub metadata. It is not a full source, dependency, security, or legal audit.
