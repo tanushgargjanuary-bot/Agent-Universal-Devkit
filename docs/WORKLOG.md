@@ -580,3 +580,12 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - **Action:** Created a fresh branch from current main, transplanted the 30-file AES/AOC change set, and preserved all current-main work. Closed PR #20 as superseded; opened PR #21 against the current main baseline.
 - **Security review:** Found that the shared local SQLite database could expose tasks/events across repository boundaries through MCP task lookup, event polling/acknowledgement, active-lease lookup, and lease recovery. Added repository scoping to those operations and rejected cross-repository task dependencies. Added regression tests. Corrected the event type JSON Schema pattern.
 - **Verification:** Original feature branch had passed all checks including CodeQL. Current-main branch workflows must pass again before merge. No other repositories were modified.
+
+
+### 2026-11-29 — AES/AOC foundation merged
+
+- Merged PR #21 to main at `5118a17fac66a6c86b59f4240eb66a292e12d277`.
+- Latest CI on the merged head passed: coordination tests (12/12), orchestrator tests, orchestration quality, repository hygiene, secret-history scan, and CodeQL.
+- PR #20 was closed as superseded. The replacement PR was based on current main and preserved the playbook and shared-resource-access changes.
+- Follow-up security review added repository scoping for task reads, event polling/acknowledgements, active lease recovery, expired-lease recovery, and task dependencies. The new regression tests passed.
+- No downstream repository rollout has been applied yet; per-repository adoption must respect existing project governance and paused/archived/empty status.
