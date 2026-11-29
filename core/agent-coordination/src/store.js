@@ -482,6 +482,14 @@ export class CoordinationStore {
     return rows.map(asTask);
   }
 
+  getActiveLease(agent_id) {
+    this.assertOpen();
+    const now = this.now().toISOString();
+    const lease = this.db.prepare("SELECT * FROM leases WHERE agent_id=? AND status='active' AND expires_at>? ORDER BY created_at DESC LIMIT 1").get(agent_id, now);
+    return lease ? { lease_id: lease.lease_id, task_id: lease.task_id, agent_id: lease.agent_id,
+      fencing_token: lease.fencing_token, expires_at: lease.expires_at } : null;
+  }
+
   getTask(task_id) {
     this.assertOpen();
     return asTask(this.db.prepare("SELECT * FROM tasks WHERE task_id=?").get(task_id));
