@@ -87,6 +87,10 @@ When several agents work on one task:
 
 Use one agent when coordination cost exceeds expected benefit.
 
+### Runtime coordination
+
+For automated multi-agent coordination, use the experimental AOC core and its contracts rather than relying only on conversational announcements. Read the AES/AOC specification, adapter contract, threat model, pilot plan, and core/agent-coordination/README.md. The local store is not a production authorization boundary, sandbox, cloud service, or agent launcher. Existing P0-P4 permissions, Policy Engine, Approval Store, Execution Gate, and Host Trust Integration remain authoritative.
+
 ## 6. Failure and recovery behaviour
 
 Distinguish these states:
