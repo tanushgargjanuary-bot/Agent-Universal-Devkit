@@ -31,7 +31,7 @@ The native **Engineering Knowledge & Methods Library** supports both priorities.
 - Repository governance, project-type rubrics, bootstrap guidance, and a read-only hygiene checker.
 - GitHub workflows for tests, quality checks, CodeQL, and secret-history scanning.
 - Project intelligence and continuity protocol with durable project-state and work-log templates for agent handoffs.
-- Reusable Vibe Coding Playbook with a lightweight pointer installed into newly bootstrapped repositories.
+- Modular Vibe Coding 100X playbook integration in progress; bootstrap distributes a lightweight pointer, not a copy of the shared resource library.
 - A README Demonstration Standard that requires new projects to show real working behaviour through GIFs, screenshots, interactive demos, or project-appropriate alternatives.
 
 These are implemented foundations. They do not yet form a complete autonomous execution platform.
@@ -86,7 +86,7 @@ The Policy Engine evaluates known actions and denies unknown actions. It can req
 
 ## Start here
 
-1. Read the [Vibe Coding Playbook](playbooks/VIBE-CODING-PLAYBOOK.md) for the shared engineering workflow.
+1. Read the [Vibe Coding 100X router](playbooks/vibe-coding-100x/PLAYBOOK_ROUTER.md), its [universal core](playbooks/vibe-coding-100x/CORE_UNIVERSAL.md), and the [integration contract](docs/PLAYBOOK-INTEGRATION.md).
 2. Read [Agent Handoff](HANDOFF.md) when taking over this repository without prior chat context.
 3. Read [Vision and Scope](docs/VISION-AND-SCOPE.md).
 4. Read [Product Principles](docs/PRODUCT-PRINCIPLES.md) and [Architecture](docs/ARCHITECTURE.md).
@@ -97,7 +97,7 @@ The Policy Engine evaluates known actions and denies unknown actions. It can req
 9. Read [Roadmap](docs/ROADMAP.md) for implemented work and remaining gates.
 10. Read [AGENTS.md](AGENTS.md) before using an AI agent in this repository.
 11. Read the [Agent Operating Model](docs/AGENT-OPERATING-MODEL.md) for permissions and session rules.
-12. Read [Cross-Repository Operations](docs/CROSS-REPOSITORY-OPERATIONS.md) before multi-repository work.
+12. Read [Shared Cross-Repository Resource Access](docs/SHARED-RESOURCE-ACCESS.md) for read-only resource discovery; read [Cross-Repository Operations](docs/CROSS-REPOSITORY-OPERATIONS.md) before multi-repository changes.
 13. Read the [Context Export Specification](docs/CONTEXT-EXPORT-SPEC.md) and [Decision Register](docs/DECISION-REGISTER.md) when working on continuity or architecture decisions.
 Run the read-only hygiene check:
 
