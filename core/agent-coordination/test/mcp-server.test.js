@@ -4,11 +4,12 @@ import { spawn } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { createInterface } from "node:readline";
 
 test("MCP stdio server exposes tools and binds calls to configured repository/agent", async () => {
   const directory = await mkdtemp(path.join(os.tmpdir(), "aoc-mcp-"));
-  const serverPath = new URL("../bin/mcp-server.js", import.meta.url);
+  const serverPath = fileURLToPath(new URL("../bin/mcp-server.js", import.meta.url));
   const child = spawn(process.execPath, [serverPath.pathname], {
     env: {
       ...process.env,
