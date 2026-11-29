@@ -12,7 +12,8 @@ Keep both inside DEVKIT's existing modular monolith. Do not create a second repo
 ## 2. Authority and source of truth
 
 - GitHub is authoritative for committed source, branch history, and repository metadata.
-- AOC's durable store is authoritative for tasks, leases, reservations, sessions, events, and acknowledgements.
+- AOC's local durable store is authoritative only for experimental single-host execution metadata: local task leases, reservations, sessions, events, and acknowledgements. It is not a portfolio authorization or global task authority.
+- The private all-my-repositories Hub is the intended portfolio authority for stable cross-repository resource identity, agent grants, approvals, and cross-repository audit. Its task/security stores are not yet consolidated; no live DEVKIT-Hub bridge exists.
 - AES releases are authoritative for standards and rubric versions.
 - A workspace is temporary execution state, never proof of integration.
 - Agent conversation history is ephemeral and non-authoritative.
@@ -112,3 +113,12 @@ Audit all claims, ownership changes, policy decisions, workspace actions, event 
 ## 16. Explicit non-claims
 
 This specification and the local core do not constitute a production cloud control plane, secure sandbox, universal agent adapter, live-session interrupt mechanism, GitHub App deployment, or unrestricted autonomous execution system. Those require implementation and deployment evidence.
+
+
+## 17. Central Hub integration boundary
+
+The intended portfolio-level control plane is the private all-my-repositories Hub. DEVKIT owns AES standards, schemas, rubrics, adapter contracts, and the experimental local AOC runtime. Target repositories remain authoritative for source and local policy. The Hub is intended to own stable portfolio resource identities, trusted agent grants, approvals, and cross-repository audit.
+
+AOC leases and capability declarations are coordination metadata, not authorization. AOC must not duplicate Hub grants/approvals or become the permanent global task authority. The Hub's current implementation audit identifies competing task stores; production integration is blocked until it selects canonical task/security stores and publishes a versioned authorization envelope.
+
+See [AES-AOC-CENTRAL-HUB-INTEGRATION.md](AES-AOC-CENTRAL-HUB-INTEGRATION.md) for resource identity mapping, task flow, isolation rules, integration stages, and acceptance tests.
