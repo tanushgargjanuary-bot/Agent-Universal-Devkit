@@ -593,7 +593,7 @@ Record meaningful work sessions so a different person or AI agent can continue w
 
 ### 2026-11-29 — Six-harness MCP guide and capability parser fix
 
-- Added vendor-specific MCP stdio configuration guidance for Antigravity, OpenCode, Claude Code, Codex, Hermes Agent, and GitHub Copilot CLI in `docs/AES-AOC-SIX-HARNESS-INTEGRATION.md`.
+- Added vendor-specific MCP stdio configuration guidance for the six requested harnesses (Antigravity, Claude Code, Codex, Hermes Agent, Gemini CLI, GitHub Copilot CLI), retaining OpenCode as an additional existing integration, in `docs/AES-AOC-SIX-HARNESS-INTEGRATION.md`.
 - Documented the worker protocol, identity isolation, local SQLite limitations, worktree requirement, conformance gates, and explicit maturity matrix.
 - Found a real mismatch between the JSON-array capability examples and the server's CSV-only parser. Updated the MCP server to accept JSON arrays and legacy CSV; changed the MCP subprocess test to use JSON-array capabilities so the regression is exercised.
 - Opened PR #22: https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/pull/22
