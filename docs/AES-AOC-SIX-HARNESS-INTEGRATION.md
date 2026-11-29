@@ -232,7 +232,7 @@ If the coordinator is unavailable, do not claim fresh ownership or privileged pe
 | Claude Code | Yes | No | No |
 | Codex | Yes | No | No |
 | Hermes Agent | Yes | No | No |
-| GitHub Copilot CLI | Yes | No | No |
+| Gemini CLI | Yes | No | No |\n| GitHub Copilot CLI | Yes | No | No |
 
 "Configuration documented" means a vendor-documented config shape has been provided. It does not mean a live installation was available for testing. No harness should be advertised as production-ready on this evidence.
 
