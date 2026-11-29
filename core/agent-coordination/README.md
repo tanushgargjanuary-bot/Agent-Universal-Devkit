@@ -5,9 +5,9 @@ This package is the first local, single-host AOC coordination core. It provides 
 ## Status and limits
 
 - Experimental local core; not a production cloud control plane.
-- No Antigravity or OpenCode adapter is included yet.
+- A shared experimental MCP stdio server is included for Antigravity and OpenCode. Harness-specific lifecycle hooks and native worktree adapters are not included or conformance-tested.
 - No agent process launcher or OS sandbox is included.
-- No network API is exposed by this package.
+- No network API is exposed by this package. The MCP server is local stdio only.
 - No GitHub integration or default-branch writer is included.
 - It does not replace DEVKIT's Policy Engine, Approval Store, Execution Gate, or Host Trust Integration.
 - SQLite is single-host coordination only. Multi-host deployment requires a shared transactional database and a separately reviewed lease implementation.
@@ -17,6 +17,10 @@ Do not expose this store to an untrusted network or use it to authorize producti
 ## Requirements
 
 Node.js >=22.13 with built-in node:sqlite.
+
+## MCP integration
+
+The local MCP server is at bin/mcp-server.js. Configure Antigravity and OpenCode using the examples in ../../docs/AES-AOC-ADAPTER-CONTRACT.md. Both must point to the same absolute SQLite database path and repository ID, with different agent/session IDs. The server exposes task discovery/creation/claiming, leases, reservations, checkpoints, submissions, and event acknowledgement. It does not launch the harness or verify/integrate submitted work.
 
 ## Demo
 
