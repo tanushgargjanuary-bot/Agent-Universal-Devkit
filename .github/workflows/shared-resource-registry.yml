@@ -1,0 +1,35 @@
+name: Shared Resource Registry Sync
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sync connected repository inventory
+        env:
+          DEVKIT_GITHUB_TOKEN: ${{ secrets.DEVKIT_REGISTRY_TOKEN }}
+        run: |
+          test -n "$DEVKIT_GITHUB_TOKEN" || { echo "DEVKIT_REGISTRY_TOKEN secret is required"; exit 1; }
+          node scripts/shared-resource-access/registry.mjs sync
+      - name: Commit registry changes
+        run: |
+          if git diff --quiet -- registry/repository-registry.json; then
+            echo "Registry unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry/repository-registry.json
+          git commit -m "chore(registry): sync connected repositories"
+          git push
