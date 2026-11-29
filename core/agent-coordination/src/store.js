@@ -29,6 +29,9 @@ CREATE TABLE IF NOT EXISTS tasks (
   allowed_paths_json TEXT NOT NULL,
   denied_paths_json TEXT NOT NULL,
   checkpoint_json TEXT,
+  artifact_digest TEXT,
+  verification_id TEXT,
+  integration_commit TEXT,
   assigned_agent_id TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
@@ -374,7 +377,7 @@ export class CoordinationStore {
       const task = this.db.prepare("SELECT status FROM tasks WHERE task_id=?").get(task_id);
       if (!task || !["claimed", "running"].includes(task.status)) throw new Error("TASK_NOT_SUBMITTABLE");
       const now = this.now().toISOString();
-      this.db.prepare("UPDATE tasks SET status='submitted',updated_at=?,version=version+1 WHERE task_id=?").run(now, task_id);
+      this.db.prepare("UPDATE tasks SET status='submitted',artifact_digest=?,updated_at=?,version=version+1 WHERE task_id=?").run(artifact_digest.toLowerCase(), now, task_id);
       this.db.prepare("UPDATE leases SET status='released' WHERE lease_id=?").run(lease_id);
       this.db.prepare("UPDATE reservations SET active=0 WHERE lease_id=?").run(lease_id);
       this.db.prepare("UPDATE agents SET status='available',last_seen_at=? WHERE agent_id=?").run(now, agent_id);
@@ -387,10 +390,11 @@ export class CoordinationStore {
     this.assertOpen();
     if (!verification_id || !integration_commit) throw new Error("Independent verification and integration evidence are required");
     return this.transaction(() => {
-      const task = this.db.prepare("SELECT status FROM tasks WHERE task_id=?").get(task_id);
-      if (!task || task.status !== "submitted") throw new Error("TASK_NOT_SUBMITTED");
+      const task = this.db.prepare("SELECT status,artifact_digest FROM tasks WHERE task_id=?").get(task_id);
+      if (!task || task.status !== "submitted" || !task.artifact_digest) throw new Error("TASK_NOT_SUBMITTED_WITH_ARTIFACT");
       const now = this.now().toISOString();
-      this.db.prepare("UPDATE tasks SET status='completed',updated_at=?,version=version+1 WHERE task_id=?").run(now, task_id);
+      this.db.prepare("UPDATE tasks SET status='completed',verification_id=?,integration_commit=?,updated_at=?,version=version+1 WHERE task_id=?")
+        .run(verification_id, integration_commit, now, task_id);
       this.appendEvent("aoc.task.completed", task_id, { task_id, verification_id, integration_commit });
       return asTask(this.db.prepare("SELECT * FROM tasks WHERE task_id=?").get(task_id));
     });
