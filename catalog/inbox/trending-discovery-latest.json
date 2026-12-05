@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-05T13:28:55Z",
+  "source": "GitHub Trending pages and GitHub repository metadata API",
+  "periods": {
+    "daily": {
+      "url": "https://github.com/trending?since=daily",
+      "repositories": [
+        "Infisical/infisical",
+        "jundot/omlx",
+        "unslothai/unsloth",
+        "mattpocock/skills",
+        "bitcoin/bitcoin",
+        "Niko1221/Strata",
+        "ggml-org/llama.cpp",
+        "cursor/plugins",
+        "thesysdev/openui",
+        "Alishahryar1/free-claude-code",
+        "figma/mcp-server-guide",
+        "ChromeDevTools/chrome-devtools-mcp",
+        "VoltAgent/awesome-design-md",
+        "ArnasDon/wacrm"
+      ]
+    },
+    "weekly": {
+      "url": "https://github.com/trending?since=weekly",
+      "repositories": [
+        "anthropics/formal-math",
+        "p-e-w/heretic",
+        "VoltAgent/awesome-design-md",
+        "mvanhorn/last30days-skill",
+        "zhouxiaoka/autoclip",
+        "cathrynlavery/diagram-design",
+        "stablyai/orca",
+        "obra/superpowers",
+        "google-labs-code/stitch-skills",
+        "yc-software/qm",
+        "cursor/plugins",
+        "thesysdev/openui",
+        "mjmirza/app-store-compliance"
+      ]
+    }
+  },
+  "metadata_records": 24,
+  "accepted_by_metadata_filter": [
+    "ArnasDon/wacrm",
+    "bitcoin/bitcoin",
+    "cathrynlavery/diagram-design",
+    "ChromeDevTools/chrome-devtools-mcp",
+    "ggml-org/llama.cpp",
+    "google-labs-code/stitch-skills",
+    "jundot/omlx",
+    "mattpocock/skills",
+    "mvanhorn/last30days-skill",
+    "Niko1221/Strata",
+    "obra/superpowers",
+    "stablyai/orca",
+    "thesysdev/openui",
+    "unslothai/unsloth",
+    "VoltAgent/awesome-design-md",
+    "yc-software/qm",
+    "zhouxiaoka/autoclip"
+  ],
+  "added_to_catalog_as_candidates": [
+    "ArnasDon/wacrm",
+    "bitcoin/bitcoin",
+    "cathrynlavery/diagram-design",
+    "ChromeDevTools/chrome-devtools-mcp",
+    "ggml-org/llama.cpp",
+    "google-labs-code/stitch-skills",
+    "jundot/omlx",
+    "mvanhorn/last30days-skill",
+    "Niko1221/Strata",
+    "obra/superpowers",
+    "stablyai/orca",
+    "thesysdev/openui",
+    "unslothai/unsloth",
+    "VoltAgent/awesome-design-md",
+    "yc-software/qm",
+    "zhouxiaoka/autoclip"
+  ],
+  "already_present": [
+    "mattpocock/skills"
+  ],
+  "filtered_out": [
+    {
+      "full_name": "Alishahryar1/free-claude-code",
+      "reasons": [
+        "license_not_identified"
+      ]
+    },
+    {
+      "full_name": "anthropics/formal-math",
+      "reasons": [
+        "missing_description"
+      ]
+    },
+    {
+      "full_name": "cursor/plugins",
+      "reasons": [
+        "license_not_identified"
+      ]
+    },
+    {
+      "full_name": "figma/mcp-server-guide",
+      "reasons": [
+        "license_not_identified"
+      ]
+    },
+    {
+      "full_name": "Infisical/infisical",
+      "reasons": [
+        "license_not_identified"
+      ]
+    },
+    {
+      "full_name": "mjmirza/app-store-compliance",
+      "reasons": [
+        "license_not_identified"
+      ]
+    },
+    {
+      "full_name": "p-e-w/heretic",
+      "reasons": [
+        "archived"
+      ]
+    }
+  ],
+  "unavailable": [],
+  "filter_policy": {
+    "minimum_stars": 10,
+    "maximum_days_since_last_push": 180,
+    "exclude_archived_disabled_forks": true,
+    "require_description": true,
+    "require_identified_license": true,
+    "approval": "Never automatic. All additions remain candidate with unreviewed license status."
+  },
+  "limitations": [
+    "GitHub Trending is HTML, not a stable versioned API. Markup changes can stop parsing.",
+    "Metadata filters do not inspect source code, dependencies, advisories, maintainer trust, or project quality.",
+    "A license identifier is not a legal review of all assets or linked content.",
+    "GitHub Trending is not a complete index of every repository gaining stars."
+  ]
+}
