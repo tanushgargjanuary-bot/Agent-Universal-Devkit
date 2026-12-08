@@ -9,7 +9,8 @@ This repository uses Agent-Universal-Devkit.
 4. Read `docs/PROJECT-STATE.md` and the latest relevant entries in `docs/WORKLOG.md`. If either file is missing, create it from the templates in the Devkit repository after inspecting the project.
 5. Read `PROJECT-RUBRICS.md` before major planning, architecture, implementation, or review work.
 6. Follow local project rules when they define project-specific behaviour.
-7. Use the Devkit's shared rules and relevant tool guidance when they apply. For cross-repository resource discovery, read `.agent-universal-devkit/shared-resources.yaml` and follow the canonical read-only contract at https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/blob/main/docs/SHARED-RESOURCE-ACCESS.md.
+7. Read and apply the shared AI collaboration standard at https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/blob/main/agents/SHARED-ENGINEERING-BASELINE.md. Use the Devkit's other shared rules and relevant tool guidance when they apply.
+8. For cross-repository resource discovery, read `.agent-universal-devkit/shared-resources.yaml` and follow the canonical read-only contract at https://github.com/tanushgargjanuary-bot/Agent-Universal-Devkit/blob/main/docs/SHARED-RESOURCE-ACCESS.md.
 
 ## Long-term engineering default
 
