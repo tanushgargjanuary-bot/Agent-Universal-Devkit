@@ -641,3 +641,6 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - Updated `bootstrap/template/AGENTS.md` to require loading the shared baseline so future repositories bootstrapped from DEVKIT can use the standard.
 - This is a documentation and agent-guidance change only. No project code, dependencies, permissions, or deployed systems were changed. Existing repositories are not retroactively modified by changing the bootstrap template.
 - Verification: source files were fetched before editing and targeted replacement/append operations were prepared. No tests were run because behaviour and executable code were not changed.
+
+
+- Follow-up: added a generic user-context retrieval boundary to the shared baseline. Agents should load relevant preferences only from an explicitly connected, user-authorized memory provider; direct instructions take precedence, and private context must not be copied into public project records.
