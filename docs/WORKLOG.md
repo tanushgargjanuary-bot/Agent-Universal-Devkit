@@ -633,3 +633,11 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - Reviewed other open PRs. Did not merge stale/failed dependency updates, old task-generated PRs, or dependency changes in the paused arcade repository.
 - Added portfolio rollout record; paused, archived, empty, planning-only and higher-risk repositories remain untouched pending individual assessment.
 - No live harness MCP configuration, Hub bridge, multi-host coordinator, or production autonomous write path was installed or claimed.
+
+
+### 2026-12-09 — Shared AI collaboration standard
+
+- Added a vendor-neutral AI collaboration and decision protocol to `agents/SHARED-ENGINEERING-BASELINE.md`: independent analysis, explicit-command versus delegated-decision boundaries, problem reframing, proportionate scope expansion, total-value trade-offs, high-value questions, independent verification, evidence labels, acceptance criteria, and honest completion reports.
+- Updated `bootstrap/template/AGENTS.md` to require loading the shared baseline so future repositories bootstrapped from DEVKIT can use the standard.
+- This is a documentation and agent-guidance change only. No project code, dependencies, permissions, or deployed systems were changed. Existing repositories are not retroactively modified by changing the bootstrap template.
+- Verification: source files were fetched before editing and targeted replacement/append operations were prepared. No tests were run because behaviour and executable code were not changed.
