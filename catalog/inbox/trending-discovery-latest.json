@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-10T19:51:42Z",
+  "source": "GitHub Trending pages and GitHub repository metadata API",
+  "periods": {
+    "daily": {
+      "url": "https://github.com/trending?since=daily",
+      "repositories": [
+        "langbot-app/LangBot",
+        "magnitudedev/magnitude",
+        "mksglu/context-mode",
+        "forcedotcom/sf-skills",
+        "NousResearch/hermes-agent",
+        "hindsightai/hindsight",
+        "XiaomingX/ai-money-maker-handbook",
+        "zed-industries/gpui",
+        "koala73/worldmonitor",
+        "MiniMax-AI/minimax-code",
+        "elastic/elasticsearch",
+        "PurpleDoubleD/locally-uncensored"
+      ]
+    },
+    "weekly": {
+      "url": "https://github.com/trending?since=weekly",
+      "repositories": [
+        "thesysdev/openui",
+        "magnitudedev/magnitude",
+        "jesdga95/basalt",
+        "andrewyng/openworker",
+        "VoltAgent/awesome-design-md",
+        "Niko1221/Strata",
+        "bitcoin/bitcoin",
+        "stablyai/orca",
+        "jundot/omlx",
+        "Infisical/infisical",
+        "laravel/rust",
+        "laravel/rust-framework",
+        "ArnasDon/wacrm",
+        "BitterSecurity/Decepticon",
+        "cursor/plugins",
+        "unslothai/unsloth",
+        "tt-a1i/archify",
+        "figma/mcp-server-guide",
+        "langbot-app/LangBot"
+      ]
+    }
+  },
+  "metadata_records": 29,
+  "accepted_by_metadata_filter": [
+    "ArnasDon/wacrm",
+    "bitcoin/bitcoin",
+    "BitterSecurity/Decepticon",
+    "forcedotcom/sf-skills",
+    "hindsightai/hindsight",
+    "jesdga95/basalt",
+    "jundot/omlx",
+    "koala73/worldmonitor",
+    "langbot-app/LangBot",
+    "laravel/rust",
+    "laravel/rust-framework",
+    "magnitudedev/magnitude",
+    "MiniMax-AI/minimax-code",
+    "Niko1221/Strata",
+    "PurpleDoubleD/locally-uncensored",
+    "stablyai/orca",
+    "thesysdev/openui",
+    "tt-a1i/archify",
+    "unslothai/unsloth",
+    "VoltAgent/awesome-design-md",
+    "XiaomingX/ai-money-maker-handbook"
+  ],
+  "added_to_catalog_as_candidates": [
+    "ArnasDon/wacrm",
+    "bitcoin/bitcoin",
+    "BitterSecurity/Decepticon",
+    "forcedotcom/sf-skills",
+    "hindsightai/hindsight",
+    "jesdga95/basalt",
+    "jundot/omlx",
+    "koala73/worldmonitor",
+    "langbot-app/LangBot",
+    "laravel/rust",
+    "laravel/rust-framework",
+    "magnitudedev/magnitude",
+    "MiniMax-AI/minimax-code",
+    "Niko1221/Strata",
+    "PurpleDoubleD/locally-uncensored",
+    "stablyai/orca",
+    "thesysdev/openui",
+    "tt-a1i/archify",
+    "unslothai/unsloth",
+    "VoltAgent/awesome-design-md",
+    "XiaomingX/ai-money-maker-handbook"
+  ],
+  "already_present": [],
+  "filtered_out": [
+    {
+      "full_name": "andrewyng/openworker",
+      "reasons": [
+        "missing_description"
+      ]
+    },
+    {
+      "full_name": "cursor/plugins",
+      "reasons": [
+        "license_not_identified"
+      ]
+    },
+    {
+      "full_name": "elastic/elasticsearch",
+      "reasons": [
+        "license_not_identified"
+      ]
+    },
+    {
+      "full_name": "figma/mcp-server-guide",
+      "reasons": [
+        "license_not_identified"
+      ]
+    },
+    {
+      "full_name": "Infisical/infisical",
+      "reasons": [
+        "license_not_identified"
+      ]
+    },
+    {
+      "full_name": "mksglu/context-mode",
+      "reasons": [
+        "license_not_identified"
+      ]
+    },
+    {
+      "full_name": "NousResearch/hermes-agent",
+      "reasons": [
+        "license_not_identified"
+      ]
+    },
+    {
+      "full_name": "zed-industries/gpui",
+      "reasons": [
+        "license_not_identified"
+      ]
+    }
+  ],
+  "unavailable": [],
+  "filter_policy": {
+    "minimum_stars": 10,
+    "maximum_days_since_last_push": 180,
+    "exclude_archived_disabled_forks": true,
+    "require_description": true,
+    "require_identified_license": true,
+    "approval": "Never automatic. All additions remain candidate with unreviewed license status."
+  },
+  "limitations": [
+    "GitHub Trending is HTML, not a stable versioned API. Markup changes can stop parsing.",
+    "Metadata filters do not inspect source code, dependencies, advisories, maintainer trust, or project quality.",
+    "A license identifier is not a legal review of all assets or linked content.",
+    "GitHub Trending is not a complete index of every repository gaining stars."
+  ]
+}
