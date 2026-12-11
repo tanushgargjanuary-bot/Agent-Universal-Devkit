@@ -886,3 +886,681 @@ resources:
         url: https://github.com/Donchitos/Claude-Code-Game-Studios
         checked_at: "2026-11-10T00:00:00Z"
     last_reviewed: "2026-11-10T00:00:00Z"
+
+  - id: "github-arnasdon--wacrm"
+    name: "ArnasDon/wacrm"
+    url: "https://github.com/ArnasDon/wacrm"
+    full_name: "ArnasDon/wacrm"
+    kind: repository
+    categories: ["crm", "crm-template", "mcp-server", "nextjs", "no-code", "open-source-crm", "sales-pipeline", "self-hosted", "shared-inbox", "supabase", "team-inbox", "typescript", "whatsapp", "whatsapp-business-api", "whatsapp-cloud-api", "whatsapp-crm"]
+    description: "Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it."
+    capabilities: ["crm", "crm-template", "mcp-server", "nextjs", "no-code", "open-source-crm", "sales-pipeline", "self-hosted", "shared-inbox", "supabase", "team-inbox", "typescript", "whatsapp", "whatsapp-business-api", "whatsapp-cloud-api", "whatsapp-crm"]
+    license:
+      spdx_id: "MIT"
+      source_url: "https://github.com/ArnasDon/wacrm"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/ArnasDon/wacrm"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-bitcoin--bitcoin"
+    name: "bitcoin/bitcoin"
+    url: "https://github.com/bitcoin/bitcoin"
+    full_name: "bitcoin/bitcoin"
+    kind: repository
+    categories: ["bitcoin", "c-plus-plus", "cryptocurrency", "cryptography", "p2p"]
+    description: "Bitcoin Core integration/staging tree"
+    capabilities: ["bitcoin", "c-plus-plus", "cryptocurrency", "cryptography", "p2p"]
+    license:
+      spdx_id: "MIT"
+      source_url: "https://github.com/bitcoin/bitcoin"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/bitcoin/bitcoin"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-bittersecurity--decepticon"
+    name: "BitterSecurity/Decepticon"
+    url: "https://github.com/BitterSecurity/Decepticon"
+    full_name: "BitterSecurity/Decepticon"
+    kind: repository
+    categories: ["agent", "ai", "ai-penetration-testing", "autonomous-exploit-testing", "cybersecurity", "generative-ai", "hacking", "langchain", "langgraph", "llm", "pentest", "pentesting"]
+    description: "Autonomous Hacking Agent for Red Team"
+    capabilities: ["agent", "ai", "ai-penetration-testing", "autonomous-exploit-testing", "cybersecurity", "generative-ai", "hacking", "langchain", "langgraph", "llm", "pentest", "pentesting"]
+    license:
+      spdx_id: "Apache-2.0"
+      source_url: "https://github.com/BitterSecurity/Decepticon"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/BitterSecurity/Decepticon"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-forcedotcom--sf-skills"
+    name: "forcedotcom/sf-skills"
+    url: "https://github.com/forcedotcom/sf-skills"
+    full_name: "forcedotcom/sf-skills"
+    kind: repository
+    categories: ["trending"]
+    description: "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools."
+    capabilities: []
+    license:
+      spdx_id: "Apache-2.0"
+      source_url: "https://github.com/forcedotcom/sf-skills"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (daily)."
+        url: "https://github.com/trending?since=daily"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/forcedotcom/sf-skills"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-hindsightai--hindsight"
+    name: "hindsightai/hindsight"
+    url: "https://github.com/hindsightai/hindsight"
+    full_name: "hindsightai/hindsight"
+    kind: repository
+    categories: ["agentic-ai", "agents", "ai-memory", "memory"]
+    description: "Hindsight: Agent Memory That Learns"
+    capabilities: ["agentic-ai", "agents", "ai-memory", "memory"]
+    license:
+      spdx_id: "MIT"
+      source_url: "https://github.com/hindsightai/hindsight"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (daily)."
+        url: "https://github.com/trending?since=daily"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/hindsightai/hindsight"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-jesdga95--basalt"
+    name: "jesdga95/basalt"
+    url: "https://github.com/jesdga95/basalt"
+    full_name: "jesdga95/basalt"
+    kind: repository
+    categories: ["trending"]
+    description: "Local inference engine optimized for NVIDIA Blackwell"
+    capabilities: []
+    license:
+      spdx_id: "MIT"
+      source_url: "https://github.com/jesdga95/basalt"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/jesdga95/basalt"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-jundot--omlx"
+    name: "jundot/omlx"
+    url: "https://github.com/jundot/omlx"
+    full_name: "jundot/omlx"
+    kind: repository
+    categories: ["apple-silicon", "inference-server", "llm", "macos", "mlx", "openai-api"]
+    description: "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar"
+    capabilities: ["apple-silicon", "inference-server", "llm", "macos", "mlx", "openai-api"]
+    license:
+      spdx_id: "Apache-2.0"
+      source_url: "https://github.com/jundot/omlx"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/jundot/omlx"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-koala73--worldmonitor"
+    name: "koala73/worldmonitor"
+    url: "https://github.com/koala73/worldmonitor"
+    full_name: "koala73/worldmonitor"
+    kind: repository
+    categories: ["agent", "ai", "dashboard", "gemini-cli-extension", "geopolitics", "mcp", "mcp-server", "monitoring", "news", "opensource", "osint", "palantir", "situation"]
+    description: "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk."
+    capabilities: ["agent", "ai", "dashboard", "gemini-cli-extension", "geopolitics", "mcp", "mcp-server", "monitoring", "news", "opensource", "osint", "palantir", "situation"]
+    license:
+      spdx_id: "AGPL-3.0"
+      source_url: "https://github.com/koala73/worldmonitor"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (daily)."
+        url: "https://github.com/trending?since=daily"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/koala73/worldmonitor"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-langbot-app--langbot"
+    name: "langbot-app/LangBot"
+    url: "https://github.com/langbot-app/LangBot"
+    full_name: "langbot-app/LangBot"
+    kind: repository
+    categories: ["agent", "coze", "deepseek", "dify", "dingtalk", "discord", "feishu", "kook", "langbot", "lark", "line", "llm", "n8n", "ollama", "openai", "plugins", "qq", "rag", "telegram", "wechat"]
+    description: "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica"
+    capabilities: ["agent", "coze", "deepseek", "dify", "dingtalk", "discord", "feishu", "kook", "langbot", "lark", "line", "llm", "n8n", "ollama", "openai", "plugins", "qq", "rag", "telegram", "wechat"]
+    license:
+      spdx_id: "Apache-2.0"
+      source_url: "https://github.com/langbot-app/LangBot"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (daily)."
+        url: "https://github.com/trending?since=daily"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/langbot-app/LangBot"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-laravel--rust"
+    name: "laravel/rust"
+    url: "https://github.com/laravel/rust"
+    full_name: "laravel/rust"
+    kind: repository
+    categories: ["trending"]
+    description: "Laravel Rust is a full-stack web framework for ambitious applications."
+    capabilities: []
+    license:
+      spdx_id: "MIT"
+      source_url: "https://github.com/laravel/rust"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/laravel/rust"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-laravel--rust-framework"
+    name: "laravel/rust-framework"
+    url: "https://github.com/laravel/rust-framework"
+    full_name: "laravel/rust-framework"
+    kind: repository
+    categories: ["trending"]
+    description: "Laravel is a web application framework for building ambitious applications. This is the framework implementation in Rust."
+    capabilities: []
+    license:
+      spdx_id: "MIT"
+      source_url: "https://github.com/laravel/rust-framework"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/laravel/rust-framework"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-magnitudedev--magnitude"
+    name: "magnitudedev/magnitude"
+    url: "https://github.com/magnitudedev/magnitude"
+    full_name: "magnitudedev/magnitude"
+    kind: repository
+    categories: ["trending"]
+    description: "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU."
+    capabilities: []
+    license:
+      spdx_id: "Apache-2.0"
+      source_url: "https://github.com/magnitudedev/magnitude"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (daily)."
+        url: "https://github.com/trending?since=daily"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/magnitudedev/magnitude"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-minimax-ai--minimax-code"
+    name: "MiniMax-AI/minimax-code"
+    url: "https://github.com/MiniMax-AI/minimax-code"
+    full_name: "MiniMax-AI/minimax-code"
+    kind: repository
+    categories: ["coding-agents", "harness", "minimax"]
+    description: "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints"
+    capabilities: ["coding-agents", "harness", "minimax"]
+    license:
+      spdx_id: "MIT"
+      source_url: "https://github.com/MiniMax-AI/minimax-code"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (daily)."
+        url: "https://github.com/trending?since=daily"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/MiniMax-AI/minimax-code"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-niko1221--strata"
+    name: "Niko1221/Strata"
+    url: "https://github.com/Niko1221/Strata"
+    full_name: "Niko1221/Strata"
+    kind: repository
+    categories: ["trending"]
+    description: "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware."
+    capabilities: []
+    license:
+      spdx_id: "MIT"
+      source_url: "https://github.com/Niko1221/Strata"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/Niko1221/Strata"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-purpledoubled--locally-uncensored"
+    name: "PurpleDoubleD/locally-uncensored"
+    url: "https://github.com/PurpleDoubleD/locally-uncensored"
+    full_name: "PurpleDoubleD/locally-uncensored"
+    kind: repository
+    categories: ["agent", "ai-chat", "ai-studio", "all-in-one", "coding-agent", "desktop-app", "flux", "image-generation", "linux", "llm", "local-ai", "local-llm", "open-source", "privacy", "self-hosted", "stable-diffusion", "uncensored", "uncensored-ai", "video-generation", "windows"]
+    description: "The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required."
+    capabilities: ["agent", "ai-chat", "ai-studio", "all-in-one", "coding-agent", "desktop-app", "flux", "image-generation", "linux", "llm", "local-ai", "local-llm", "open-source", "privacy", "self-hosted", "stable-diffusion", "uncensored", "uncensored-ai", "video-generation", "windows"]
+    license:
+      spdx_id: "AGPL-3.0"
+      source_url: "https://github.com/PurpleDoubleD/locally-uncensored"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (daily)."
+        url: "https://github.com/trending?since=daily"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/PurpleDoubleD/locally-uncensored"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-stablyai--orca"
+    name: "stablyai/orca"
+    url: "https://github.com/stablyai/orca"
+    full_name: "stablyai/orca"
+    kind: repository
+    categories: ["agent-ide", "ai-agents", "automation", "bot", "claude-code", "codex", "ghostty", "grok-bot", "hermes-agent", "mobile-app", "muse", "openclaw", "opencode", "orchestration", "pi", "runtime", "swarm", "terminal", "worktrees", "yc-backed"]
+    description: "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime."
+    capabilities: ["agent-ide", "ai-agents", "automation", "bot", "claude-code", "codex", "ghostty", "grok-bot", "hermes-agent", "mobile-app", "muse", "openclaw", "opencode", "orchestration", "pi", "runtime", "swarm", "terminal", "worktrees", "yc-backed"]
+    license:
+      spdx_id: "MIT"
+      source_url: "https://github.com/stablyai/orca"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/stablyai/orca"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-thesysdev--openui"
+    name: "thesysdev/openui"
+    url: "https://github.com/thesysdev/openui"
+    full_name: "thesysdev/openui"
+    kind: repository
+    categories: ["ag-ui", "agent", "agents", "ai", "generative-ui", "javascript", "langchain", "llm", "mastra", "react"]
+    description: "The Open Standard for Generative UI"
+    capabilities: ["ag-ui", "agent", "agents", "ai", "generative-ui", "javascript", "langchain", "llm", "mastra", "react"]
+    license:
+      spdx_id: "MIT"
+      source_url: "https://github.com/thesysdev/openui"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/thesysdev/openui"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-tt-a1i--archify"
+    name: "tt-a1i/archify"
+    url: "https://github.com/tt-a1i/archify"
+    full_name: "tt-a1i/archify"
+    kind: repository
+    categories: ["agent-skills", "ai-agents", "architecture-diagram", "claude-code", "claude-skills", "code-analysis", "codex", "coding-agents", "deepseek-harness", "developer-tools", "diagrams", "diagrams-as-code", "dsh-plugin", "flowchart", "llm", "mermaid", "opencode", "software-architecture", "system-design", "visualization"]
+    description: "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more."
+    capabilities: ["agent-skills", "ai-agents", "architecture-diagram", "claude-code", "claude-skills", "code-analysis", "codex", "coding-agents", "deepseek-harness", "developer-tools", "diagrams", "diagrams-as-code", "dsh-plugin", "flowchart", "llm", "mermaid", "opencode", "software-architecture", "system-design", "visualization"]
+    license:
+      spdx_id: "Apache-2.0"
+      source_url: "https://github.com/tt-a1i/archify"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/tt-a1i/archify"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-unslothai--unsloth"
+    name: "unslothai/unsloth"
+    url: "https://github.com/unslothai/unsloth"
+    full_name: "unslothai/unsloth"
+    kind: repository
+    categories: ["agent", "ai", "chatgpt", "deepseek", "fine-tuning", "gemma", "image-generation", "llama", "llm", "llms", "openai", "python", "qwen", "reinforcement-learning", "self-hosted", "stable-diffusion", "text-to-speech", "tts", "ui", "unsloth"]
+    description: "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more."
+    capabilities: ["agent", "ai", "chatgpt", "deepseek", "fine-tuning", "gemma", "image-generation", "llama", "llm", "llms", "openai", "python", "qwen", "reinforcement-learning", "self-hosted", "stable-diffusion", "text-to-speech", "tts", "ui", "unsloth"]
+    license:
+      spdx_id: "Apache-2.0"
+      source_url: "https://github.com/unslothai/unsloth"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/unslothai/unsloth"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-voltagent--awesome-design-md"
+    name: "VoltAgent/awesome-design-md"
+    url: "https://github.com/VoltAgent/awesome-design-md"
+    full_name: "VoltAgent/awesome-design-md"
+    kind: repository
+    categories: ["awesome-list", "design-md", "design-system", "design-tokens", "figma", "landing-page", "vibe-coding", "vibe-design", "vibecoding"]
+    description: "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI."
+    capabilities: ["awesome-list", "design-md", "design-system", "design-tokens", "figma", "landing-page", "vibe-coding", "vibe-design", "vibecoding"]
+    license:
+      spdx_id: "MIT"
+      source_url: "https://github.com/VoltAgent/awesome-design-md"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (weekly)."
+        url: "https://github.com/trending?since=weekly"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/VoltAgent/awesome-design-md"
+        checked_at: "2026-12-10T19:51:42Z"
+
+  - id: "github-xiaomingx--ai-money-maker-handbook"
+    name: "XiaomingX/ai-money-maker-handbook"
+    url: "https://github.com/XiaomingX/ai-money-maker-handbook"
+    full_name: "XiaomingX/ai-money-maker-handbook"
+    kind: repository
+    categories: ["awesome", "jobleap"]
+    description: "ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights."
+    capabilities: ["awesome", "jobleap"]
+    license:
+      spdx_id: "Apache-2.0"
+      source_url: "https://github.com/XiaomingX/ai-money-maker-handbook"
+      review_status: unreviewed
+    status: candidate
+    compatibility:
+      notes: "Trending discovery candidate; compatibility and feature claims have not been independently reviewed."
+    maintenance:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    security:
+      status: not_assessed
+      checked_at: "2026-12-10T19:51:42Z"
+    evaluation:
+      status: not_evaluated
+      reason: "Passed metadata filters only. Manual project-fit, source, dependency, security, and license review is required."
+    evidence:
+      - claim: "Listed on GitHub Trending (daily)."
+        url: "https://github.com/trending?since=daily"
+        checked_at: "2026-12-10T19:51:42Z"
+      - claim: "Repository metadata and license identifier retrieved from GitHub API; no source or dependency audit performed."
+        url: "https://github.com/XiaomingX/ai-money-maker-handbook"
+        checked_at: "2026-12-10T19:51:42Z"

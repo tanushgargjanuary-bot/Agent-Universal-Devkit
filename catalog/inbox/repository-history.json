@@ -1,4 +1,2328 @@
 {
   "schema_version": 1,
-  "repositories": {}
+  "updated_at": "2026-12-10T19:51:27.066353+00:00",
+  "repositories": {
+    "billy-enrizky/openbrowser-ai": {
+      "full_name": "billy-enrizky/openbrowser-ai",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 394
+        }
+      ]
+    },
+    "qainsights/awesome-ai-tools": {
+      "full_name": "QAInsights/awesome-ai-tools",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 38
+        }
+      ]
+    },
+    "thedotmack/claude-mem": {
+      "full_name": "thedotmack/claude-mem",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 122489
+        }
+      ]
+    },
+    "kserve/kserve": {
+      "full_name": "kserve/kserve",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6310
+        }
+      ]
+    },
+    "quitch/queller-ai": {
+      "full_name": "Quitch/Queller-AI",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 18
+        }
+      ]
+    },
+    "librechat-ai/librechat": {
+      "full_name": "LibreChat-AI/LibreChat",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 48071
+        }
+      ]
+    },
+    "spiceai/spiceai": {
+      "full_name": "spiceai/spiceai",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 3144
+        }
+      ]
+    },
+    "microsoft/kognition": {
+      "full_name": "microsoft/kognition",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 5
+        }
+      ]
+    },
+    "jsboige/coursia": {
+      "full_name": "jsboige/CoursIA",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 20
+        }
+      ]
+    },
+    "caipe-io/ai-platform-engineering": {
+      "full_name": "caipe-io/ai-platform-engineering",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 459
+        }
+      ]
+    },
+    "future-house/ldp": {
+      "full_name": "Future-House/ldp",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 140
+        }
+      ]
+    },
+    "amey-thakur/amey-thakur": {
+      "full_name": "Amey-Thakur/Amey-Thakur",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 15
+        }
+      ]
+    },
+    "vercel/ai": {
+      "full_name": "vercel/ai",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 28489
+        }
+      ]
+    },
+    "christinesman/christineai": {
+      "full_name": "ChristinesMan/ChristineAI",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 25
+        }
+      ]
+    },
+    "lucidrains/srt-h": {
+      "full_name": "lucidrains/SRT-H",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 30
+        }
+      ]
+    },
+    "lucidrains/selfplay2perfect": {
+      "full_name": "lucidrains/selfplay2perfect",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 10
+        }
+      ]
+    },
+    "squillero/computational-intelligence": {
+      "full_name": "squillero/computational-intelligence",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 70
+        }
+      ]
+    },
+    "marimo-team/marimo": {
+      "full_name": "marimo-team/marimo",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 24007
+        }
+      ]
+    },
+    "hpd-ai/hpd-ai-framework": {
+      "full_name": "HPD-AI/HPD-AI-Framework",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 18
+        }
+      ]
+    },
+    "pkmn/ai": {
+      "full_name": "pkmn/ai",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 8
+        }
+      ]
+    },
+    "juliaai/scientifictypes.jl": {
+      "full_name": "JuliaAI/ScientificTypes.jl",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 99
+        }
+      ]
+    },
+    "zapplyjobs/new-grad-data-science-jobs-2027": {
+      "full_name": "zapplyjobs/New-Grad-Data-Science-Jobs-2027",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 94
+        }
+      ]
+    },
+    "zapplyjobs/awesome-ml-internships-2027": {
+      "full_name": "zapplyjobs/awesome-ml-internships-2027",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 478
+        }
+      ]
+    },
+    "anastasiyaw/knowledge-space": {
+      "full_name": "AnastasiyaW/knowledge-space",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 33
+        }
+      ]
+    },
+    "librephotos/librephotos": {
+      "full_name": "LibrePhotos/librephotos",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 8203
+        }
+      ]
+    },
+    "ray-project/ray": {
+      "full_name": "ray-project/ray",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 44500
+        }
+      ]
+    },
+    "pytorch/executorch": {
+      "full_name": "pytorch/executorch",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 5221
+        }
+      ]
+    },
+    "kunalb541/binml": {
+      "full_name": "kunalb541/BinML",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 5
+        }
+      ]
+    },
+    "tensorflow/tensorflow": {
+      "full_name": "tensorflow/tensorflow",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 201382
+        }
+      ]
+    },
+    "selimfirat/pysad": {
+      "full_name": "selimfirat/pysad",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 326
+        }
+      ]
+    },
+    "photoprism/photoprism": {
+      "full_name": "photoprism/photoprism",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 40533
+        }
+      ]
+    },
+    "rohitcraftsyt/fruitflybrain": {
+      "full_name": "ROHITCRAFTSYT/FruitFlyBrain",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6
+        }
+      ]
+    },
+    "neomjs/neo-agent-brain": {
+      "full_name": "neomjs/neo-agent-brain",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 15
+        }
+      ]
+    },
+    "comfy-org/comfyui_frontend": {
+      "full_name": "Comfy-Org/ComfyUI_frontend",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 2157
+        }
+      ]
+    },
+    "mlflow/mlflow": {
+      "full_name": "mlflow/mlflow",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 29180
+        }
+      ]
+    },
+    "spydisec/spydithreatintel": {
+      "full_name": "spydisec/spydithreatintel",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 61
+        }
+      ]
+    },
+    "timgerstel/suspicious_ips": {
+      "full_name": "timgerstel/suspicious_IPs",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 18
+        }
+      ]
+    },
+    "svetlyobg/hardening": {
+      "full_name": "svetlyobg/Hardening",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 11
+        }
+      ]
+    },
+    "opencti-platform/connectors": {
+      "full_name": "OpenCTI-Platform/connectors",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 605
+        }
+      ]
+    },
+    "hormerty/secdailybrief": {
+      "full_name": "Hormerty/SecDailyBrief",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 11
+        }
+      ]
+    },
+    "intuitem/ciso-assistant-community": {
+      "full_name": "intuitem/ciso-assistant-community",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 4746
+        }
+      ]
+    },
+    "juergen2025sys/netshield": {
+      "full_name": "juergen2025sys/NETSHIELD",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 17
+        }
+      ]
+    },
+    "berylliumsec/nebula": {
+      "full_name": "berylliumsec/nebula",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 1184
+        }
+      ]
+    },
+    "browserbox/browserbox": {
+      "full_name": "BrowserBox/BrowserBox",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 3941
+        }
+      ]
+    },
+    "tempest-solutions-company/threat-feeds": {
+      "full_name": "Tempest-Solutions-Company/threat-feeds",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 8
+        }
+      ]
+    },
+    "openai/codex-security": {
+      "full_name": "openai/codex-security",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 14660
+        }
+      ]
+    },
+    "xtm-one-platform/xtm-one": {
+      "full_name": "XTM-One-Platform/xtm-one",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 21
+        }
+      ]
+    },
+    "fankh/vulnerability-poc": {
+      "full_name": "fankh/vulnerability-poc",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 161
+        }
+      ]
+    },
+    "freelabz/secator": {
+      "full_name": "freelabz/secator",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 1348
+        }
+      ]
+    },
+    "duggytuxy/data-shield_ipv4_blocklist": {
+      "full_name": "duggytuxy/Data-Shield_IPv4_Blocklist",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 644
+        }
+      ]
+    },
+    "found-cake/cyber-news-feed": {
+      "full_name": "found-cake/cyber-news-feed",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 5
+        }
+      ]
+    },
+    "4ryanwalia/myrecon": {
+      "full_name": "4ryanwalia/Myrecon",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 5
+        }
+      ]
+    },
+    "0sec-labs/0security": {
+      "full_name": "0sec-labs/0security",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 1840
+        }
+      ]
+    },
+    "theopenlane/core": {
+      "full_name": "theopenlane/core",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 345
+        }
+      ]
+    },
+    "pranith-jain/dfir-threat-intel-platform": {
+      "full_name": "Pranith-Jain/dfir-threat-intel-platform",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 11
+        }
+      ]
+    },
+    "oneuptime/oneuptime": {
+      "full_name": "OneUptime/oneuptime",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 7884
+        }
+      ]
+    },
+    "openova-io/openova": {
+      "full_name": "openova-io/openova",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6
+        }
+      ]
+    },
+    "hivecommons/hive": {
+      "full_name": "hivecommons/hive",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 101
+        }
+      ]
+    },
+    "sharjeelsayed/learn.sharjeelsayed.com": {
+      "full_name": "sharjeelsayed/learn.sharjeelsayed.com",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 62
+        }
+      ]
+    },
+    "shipmill/shipmill": {
+      "full_name": "shipmill/shipmill",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6
+        }
+      ]
+    },
+    "centreon/centreon": {
+      "full_name": "centreon/centreon",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 173
+        }
+      ]
+    },
+    "tayfunerbilen/servera": {
+      "full_name": "tayfunerbilen/servera",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 46
+        }
+      ]
+    },
+    "floci-io/floci": {
+      "full_name": "floci-io/floci",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 32459
+        }
+      ]
+    },
+    "aweber-imbi/imbi": {
+      "full_name": "AWeber-Imbi/imbi",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 9
+        }
+      ]
+    },
+    "marcusquinn/aidevops": {
+      "full_name": "marcusquinn/aidevops",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 483
+        }
+      ]
+    },
+    "weirdbricks/krikri": {
+      "full_name": "weirdbricks/krikri",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 13
+        }
+      ]
+    },
+    "mitodl/ol-infrastructure": {
+      "full_name": "mitodl/ol-infrastructure",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 59
+        }
+      ]
+    },
+    "majid-alsakani/developer-roadmap": {
+      "full_name": "majid-alsakani/developer-roadmap",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6
+        }
+      ]
+    },
+    "semaphoreui/semaphore": {
+      "full_name": "semaphoreui/semaphore",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 14539
+        }
+      ]
+    },
+    "getsentry/sentry": {
+      "full_name": "getsentry/sentry",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 45972
+        }
+      ]
+    },
+    "getsotto/sotto": {
+      "full_name": "getsotto/sotto",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 32
+        }
+      ]
+    },
+    "dante0747/geekspulse.dev": {
+      "full_name": "dante0747/geekspulse.dev",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 10
+        }
+      ]
+    },
+    "jeremylongshore/tons-of-skills-marketplace": {
+      "full_name": "jeremylongshore/tons-of-skills-marketplace",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 2990
+        }
+      ]
+    },
+    "badhope/spark": {
+      "full_name": "badhope/spark",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 39
+        }
+      ]
+    },
+    "danilqa/kombinat": {
+      "full_name": "Danilqa/kombinat",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 23
+        }
+      ]
+    },
+    "anmolgautam/agent-board": {
+      "full_name": "anmolgautam/agent-board",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 7
+        }
+      ]
+    },
+    "romene-dev/echo": {
+      "full_name": "romene-dev/echo",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 43
+        }
+      ]
+    },
+    "githubnext/projections": {
+      "full_name": "githubnext/projections",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 884
+        }
+      ]
+    },
+    "goat-si/goat": {
+      "full_name": "goat-si/goat",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 207
+        }
+      ]
+    },
+    "fleetlayer/fleetlayer": {
+      "full_name": "fleetlayer/fleetlayer",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 43
+        }
+      ]
+    },
+    "anton-abyzov/specwithcode": {
+      "full_name": "anton-abyzov/specwithcode",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 30
+        }
+      ]
+    },
+    "corveil/crow": {
+      "full_name": "corveil/crow",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 22
+        }
+      ]
+    },
+    "sodre90/mirador": {
+      "full_name": "sodre90/mirador",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 51
+        }
+      ]
+    },
+    "superdesigndev/treg": {
+      "full_name": "superdesigndev/treg",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 10655
+        }
+      ]
+    },
+    "iblai/base": {
+      "full_name": "iblai/base",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 218
+        }
+      ]
+    },
+    "jikig-ai/soleur": {
+      "full_name": "jikig-ai/soleur",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 22
+        }
+      ]
+    },
+    "igorganapolsky/thumbgate": {
+      "full_name": "IgorGanapolsky/ThumbGate",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 34
+        }
+      ]
+    },
+    "ly-solutions/harnessly": {
+      "full_name": "ly-solutions/harnessly",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 14
+        }
+      ]
+    },
+    "pixee/pixee-cli": {
+      "full_name": "pixee/pixee-cli",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 31
+        }
+      ]
+    },
+    "orchestratorinc/agent-orchestrator": {
+      "full_name": "OrchestratorInc/agent-orchestrator",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 15737
+        }
+      ]
+    },
+    "omnigent-ai/omnigent": {
+      "full_name": "omnigent-ai/omnigent",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 11744
+        }
+      ]
+    },
+    "dokyit/trek": {
+      "full_name": "dokyit/Trek",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 31
+        }
+      ]
+    },
+    "tomgrin10/paseo-follow-up": {
+      "full_name": "tomgrin10/paseo-follow-up",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 12
+        }
+      ]
+    },
+    "promptfoo/promptfoo": {
+      "full_name": "promptfoo/promptfoo",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 28238
+        }
+      ]
+    },
+    "os-autoinst/openqa-skill": {
+      "full_name": "os-autoinst/openQA-skill",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6
+        }
+      ]
+    },
+    "jtdowney/unitest": {
+      "full_name": "jtdowney/unitest",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 9
+        }
+      ]
+    },
+    "typeddevs/bashunit": {
+      "full_name": "TypedDevs/bashunit",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 444
+        }
+      ]
+    },
+    "tuist/tuist": {
+      "full_name": "tuist/tuist",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 5880
+        }
+      ]
+    },
+    "aldevtools/businesscentral.al.runner": {
+      "full_name": "aldevtools/BusinessCentral.AL.Runner",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 59
+        }
+      ]
+    },
+    "mozillasecurity/grizzly": {
+      "full_name": "MozillaSecurity/grizzly",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 323
+        }
+      ]
+    },
+    "zernie/vigiles": {
+      "full_name": "zernie/vigiles",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 18
+        }
+      ]
+    },
+    "leynos/rstest-bdd": {
+      "full_name": "leynos/rstest-bdd",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 13
+        }
+      ]
+    },
+    "google/betosim": {
+      "full_name": "google/betosim",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 8
+        }
+      ]
+    },
+    "piwitests/piwi": {
+      "full_name": "PiwiTests/piwi",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 56
+        }
+      ]
+    },
+    "microsoft/playwright": {
+      "full_name": "microsoft/playwright",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 102272
+        }
+      ]
+    },
+    "web-platform-tests/wpt": {
+      "full_name": "web-platform-tests/wpt",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6342
+        }
+      ]
+    },
+    "nao1215/gomagi": {
+      "full_name": "nao1215/gomagi",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6
+        }
+      ]
+    },
+    "ansible/molecule": {
+      "full_name": "ansible/molecule",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 4174
+        }
+      ]
+    },
+    "e2e-inc/e2e": {
+      "full_name": "e2e-inc/e2e",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 15012
+        }
+      ]
+    },
+    "ralis-ai/weir": {
+      "full_name": "ralis-ai/weir",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 18
+        }
+      ]
+    },
+    "codalio/codalio-blueprint": {
+      "full_name": "codalio/codalio-blueprint",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 7
+        }
+      ]
+    },
+    "drevops/eddy": {
+      "full_name": "drevops/eddy",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 20
+        }
+      ]
+    },
+    "code-sensei/artemiskit": {
+      "full_name": "code-sensei/artemiskit",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 7
+        }
+      ]
+    },
+    "neurons-me/gui": {
+      "full_name": "neurons-me/GUI",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 62
+        }
+      ]
+    },
+    "ramirolacci/ramirolacci": {
+      "full_name": "ramirolacci/ramirolacci",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 15
+        }
+      ]
+    },
+    "panel-extensions/panel-material-ui": {
+      "full_name": "panel-extensions/panel-material-ui",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 35
+        }
+      ]
+    },
+    "tobiasmue91/tobiasmue91.github.io": {
+      "full_name": "TobiasMue91/tobiasmue91.github.io",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 58
+        }
+      ]
+    },
+    "jxsuite/jx": {
+      "full_name": "jxsuite/jx",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 7
+        }
+      ]
+    },
+    "remix-run/remix": {
+      "full_name": "remix-run/remix",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 33568
+        }
+      ]
+    },
+    "devansharora18/tardis-ts": {
+      "full_name": "devansharora18/tardis-ts",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 5
+        }
+      ]
+    },
+    "kvdhanush06/kvdhanush06.github.io": {
+      "full_name": "kvdhanush06/kvdhanush06.github.io",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6
+        }
+      ]
+    },
+    "mizumi250/pluffy": {
+      "full_name": "Mizumi250/Pluffy",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6
+        }
+      ]
+    },
+    "webstudio-is/webstudio": {
+      "full_name": "webstudio-is/webstudio",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 9224
+        }
+      ]
+    },
+    "rakeshkumar0804/kohli-analytics": {
+      "full_name": "rakeshkumar0804/kohli-analytics",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 5
+        }
+      ]
+    },
+    "actix/actix-web": {
+      "full_name": "actix/actix-web",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 25030
+        }
+      ]
+    },
+    "srivarsank/glide": {
+      "full_name": "SrivarsanK/Glide",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 231
+        }
+      ]
+    },
+    "html-validate/html-validate": {
+      "full_name": "html-validate/html-validate",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 19
+        }
+      ]
+    },
+    "scriptxeno/scriptxeno.github.io": {
+      "full_name": "ScriptXeno/ScriptXeno.github.io",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 5
+        }
+      ]
+    },
+    "sitewright-cms/sitewright": {
+      "full_name": "sitewright-cms/sitewright",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 8
+        }
+      ]
+    },
+    "mdn/content": {
+      "full_name": "mdn/content",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 11196
+        }
+      ]
+    },
+    "iberezh/iberezh": {
+      "full_name": "iberezh/iberezh",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 9
+        }
+      ]
+    },
+    "m-rizwan-razzaq/developer_portfolio": {
+      "full_name": "M-Rizwan-Razzaq/developer_portfolio",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 21
+        }
+      ]
+    },
+    "wewoc/garmin_local_archive": {
+      "full_name": "Wewoc/Garmin_Local_Archive",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 30
+        }
+      ]
+    },
+    "tableproapp/tablepro": {
+      "full_name": "TableProApp/TablePro",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6619
+        }
+      ]
+    },
+    "cycraft/magnetar": {
+      "full_name": "CyCraft/magnetar",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 46
+        }
+      ]
+    },
+    "valkey-io/valkey-glide": {
+      "full_name": "valkey-io/valkey-glide",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 814
+        }
+      ]
+    },
+    "ydb-platform/ydb": {
+      "full_name": "ydb-platform/ydb",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 4793
+        }
+      ]
+    },
+    "contrastdata/lakeserve": {
+      "full_name": "contrastdata/lakeserve",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 152
+        }
+      ]
+    },
+    "metabase/metabase": {
+      "full_name": "metabase/metabase",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 50874
+        }
+      ]
+    },
+    "rayforcedb/rayforce": {
+      "full_name": "RayforceDB/rayforce",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 315
+        }
+      ]
+    },
+    "skegdb/skeg": {
+      "full_name": "skegdb/skeg",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 54
+        }
+      ]
+    },
+    "questdb/questdb": {
+      "full_name": "questdb/questdb",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 17602
+        }
+      ]
+    },
+    "busabase/busabase": {
+      "full_name": "busabase/busabase",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 943
+        }
+      ]
+    },
+    "villagesql/villagesql-server": {
+      "full_name": "villagesql/villagesql-server",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 198
+        }
+      ]
+    },
+    "synnaxlabs/synnax": {
+      "full_name": "synnaxlabs/synnax",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 132
+        }
+      ]
+    },
+    "dosco/deeporg": {
+      "full_name": "dosco/deeporg",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 3263
+        }
+      ]
+    },
+    "matrixorigin/matrixone": {
+      "full_name": "matrixorigin/matrixone",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 2071
+        }
+      ]
+    },
+    "arangodb/arangodb": {
+      "full_name": "arangodb/arangodb",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 14312
+        }
+      ]
+    },
+    "garden-co/jazz": {
+      "full_name": "garden-co/jazz",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 276
+        }
+      ]
+    },
+    "lowerpyromancerlobby/react-todo-list-app": {
+      "full_name": "LowerPyromancerLobby/react-todo-list-app",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 16
+        }
+      ]
+    },
+    "googleapis/mcp-toolbox": {
+      "full_name": "googleapis/mcp-toolbox",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 17195
+        }
+      ]
+    },
+    "sayanpal514-hue/fancode-auto-updated-playlist": {
+      "full_name": "sayanpal514-hue/FANCODE-AUTO-UPDATED-PLAYLIST",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 8
+        }
+      ]
+    },
+    "sayanpal514-hue/sonyliv-auto-updated-playlist": {
+      "full_name": "sayanpal514-hue/SONYLIV-AUTO-UPDATED-PLAYLIST",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 8
+        }
+      ]
+    },
+    "stablyai/orca": {
+      "full_name": "stablyai/orca",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 172421
+        }
+      ]
+    },
+    "prefecthq/prefect": {
+      "full_name": "PrefectHQ/prefect",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 24311
+        }
+      ]
+    },
+    "iruzen-dono/workless": {
+      "full_name": "iruzen-dono/workless",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6
+        }
+      ]
+    },
+    "mycf711/dsh-session-superagent": {
+      "full_name": "MYCF711/dsh-session-superagent",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 58
+        }
+      ]
+    },
+    "bo7med-x/bmx-quest-pro": {
+      "full_name": "bo7med-x/BMX-Quest-Pro",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6
+        }
+      ]
+    },
+    "sabercomo/magpie-workbuddy-plus": {
+      "full_name": "sabercomo/magpie-workbuddy-plus",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 35
+        }
+      ]
+    },
+    "jimmytherat33/agent-huang": {
+      "full_name": "jimmytherat33/agent-huang",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 14
+        }
+      ]
+    },
+    "erbharatmalhotra/task-runner": {
+      "full_name": "ErBharatMalhotra/task-runner",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 12
+        }
+      ]
+    },
+    "leadpoet/leadpoet": {
+      "full_name": "leadpoet/leadpoet",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 18
+        }
+      ]
+    },
+    "rejourneyco/rejourney": {
+      "full_name": "rejourneyco/rejourney",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 283
+        }
+      ]
+    },
+    "nirholas/xactions": {
+      "full_name": "nirholas/XActions",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 683
+        }
+      ]
+    },
+    "seira-bot/seira": {
+      "full_name": "seira-bot/seira",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 108
+        }
+      ]
+    },
+    "tikoci/quickchr": {
+      "full_name": "tikoci/quickchr",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 12
+        }
+      ]
+    },
+    "zhameersheraz/ph-stocks": {
+      "full_name": "zhameersheraz/ph-stocks",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 32
+        }
+      ]
+    },
+    "matthewdonsemail-lab/log": {
+      "full_name": "matthewdonsemail-lab/log",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 108
+        }
+      ]
+    },
+    "rocky-data/rocky": {
+      "full_name": "rocky-data/rocky",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 313
+        }
+      ]
+    },
+    "apache/superset": {
+      "full_name": "apache/superset",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 75877
+        }
+      ]
+    },
+    "dagster-io/dagster": {
+      "full_name": "dagster-io/dagster",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 16533
+        }
+      ]
+    },
+    "airbytehq/airbyte": {
+      "full_name": "airbytehq/airbyte",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 22508
+        }
+      ]
+    },
+    "dathere/qsv": {
+      "full_name": "dathere/qsv",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 3997
+        }
+      ]
+    },
+    "motherduckdb/motherduck-blueprints": {
+      "full_name": "motherduckdb/motherduck-blueprints",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 24
+        }
+      ]
+    },
+    "iesahin/xvc": {
+      "full_name": "iesahin/xvc",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 79
+        }
+      ]
+    },
+    "koralium/flowtide": {
+      "full_name": "koralium/flowtide",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 110
+        }
+      ]
+    },
+    "apache/airflow": {
+      "full_name": "apache/airflow",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 47886
+        }
+      ]
+    },
+    "getnao/nao": {
+      "full_name": "getnao/nao",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 2064
+        }
+      ]
+    },
+    "estuary/flow": {
+      "full_name": "estuary/flow",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 998
+        }
+      ]
+    },
+    "dlt-hub/dlt": {
+      "full_name": "dlt-hub/dlt",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6199
+        }
+      ]
+    },
+    "bryanmg20/lupacop": {
+      "full_name": "bryanmg20/lupacop",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6
+        }
+      ]
+    },
+    "rbmuller/scherlok": {
+      "full_name": "rbmuller/scherlok",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 14
+        }
+      ]
+    },
+    "odpi/egeria-docs": {
+      "full_name": "odpi/egeria-docs",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 24
+        }
+      ]
+    },
+    "tjirab/tff": {
+      "full_name": "tjirab/tff",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 7
+        }
+      ]
+    },
+    "krishivai/krishiv-engine": {
+      "full_name": "KrishivAI/krishiv-engine",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 38
+        }
+      ]
+    },
+    "projectcontinuum-org/continuum-platform-core": {
+      "full_name": "projectcontinuum-org/continuum-platform-core",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 12
+        }
+      ]
+    },
+    "bmeares/meerschaum": {
+      "full_name": "bmeares/Meerschaum",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 154
+        }
+      ]
+    },
+    "usamahz/cpu-performance-engineering": {
+      "full_name": "usamahz/cpu-performance-engineering",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 1172
+        }
+      ]
+    },
+    "openhft/chronicle-queue": {
+      "full_name": "OpenHFT/Chronicle-Queue",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 3862
+        }
+      ]
+    },
+    "nvidia/cluster-readiness-engine": {
+      "full_name": "NVIDIA/cluster-readiness-engine",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 100
+        }
+      ]
+    },
+    "kraturlabs/xiris": {
+      "full_name": "KraturLabs/XIris",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 20
+        }
+      ]
+    },
+    "chapel-lang/chapel": {
+      "full_name": "chapel-lang/chapel",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 2061
+        }
+      ]
+    },
+    "halide/halide": {
+      "full_name": "halide/Halide",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6649
+        }
+      ]
+    },
+    "spetnaz971/gamehublite-plus": {
+      "full_name": "Spetnaz971/GameHubLite-Plus",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 10
+        }
+      ]
+    },
+    "zio/zio-blocks": {
+      "full_name": "zio/zio-blocks",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 150
+        }
+      ]
+    },
+    "solidjs/solid": {
+      "full_name": "solidjs/solid",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 37133
+        }
+      ]
+    },
+    "thebossmagnus/thunder": {
+      "full_name": "TheBossMagnus/Thunder",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 5
+        }
+      ]
+    },
+    "parca-dev/parca": {
+      "full_name": "parca-dev/parca",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 5033
+        }
+      ]
+    },
+    "dy/jz": {
+      "full_name": "dy/jz",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 225
+        }
+      ]
+    },
+    "oxyzenq-systems/cosmostrix": {
+      "full_name": "oxyzenQ-systems/cosmostrix",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 15
+        }
+      ]
+    },
+    "nucliweb/webperf-snippets": {
+      "full_name": "nucliweb/webperf-snippets",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 1463
+        }
+      ]
+    },
+    "fastify/fastify": {
+      "full_name": "fastify/fastify",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 37519
+        }
+      ]
+    },
+    "leo-gan/gld.serializerbenchmark": {
+      "full_name": "leo-gan/GLD.SerializerBenchmark",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 34
+        }
+      ]
+    },
+    "gkjohnson/three-gpu-pathtracer": {
+      "full_name": "gkjohnson/three-gpu-pathtracer",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 2125
+        }
+      ]
+    },
+    "nullvoxpopuli/rere-benchmark": {
+      "full_name": "NullVoxPopuli/rere-benchmark",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 15
+        }
+      ]
+    },
+    "athrvk/vayu": {
+      "full_name": "athrvk/vayu",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 18
+        }
+      ]
+    },
+    "future-agi/future-agi": {
+      "full_name": "future-agi/future-agi",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 2345
+        }
+      ]
+    },
+    "sievehouse/gpu-lens": {
+      "full_name": "Sievehouse/gpu-lens",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6
+        }
+      ]
+    },
+    "niklasfrick/spark-dashboard": {
+      "full_name": "niklasfrick/spark-dashboard",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 145
+        }
+      ]
+    },
+    "asymptote-labs/agent-beacon": {
+      "full_name": "Asymptote-Labs/agent-beacon",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 4420
+        }
+      ]
+    },
+    "datadog/dd-trace-py": {
+      "full_name": "DataDog/dd-trace-py",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 654
+        }
+      ]
+    },
+    "astercommunity/asterforge": {
+      "full_name": "AsterCommunity/AsterForge",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 9
+        }
+      ]
+    },
+    "niuwoai/willdeep-cli": {
+      "full_name": "niuwoai/willdeep-cli",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 252
+        }
+      ]
+    },
+    "victoriametrics/mcp-vmanomaly": {
+      "full_name": "VictoriaMetrics/mcp-vmanomaly",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 11
+        }
+      ]
+    },
+    "railtownai/railtracks": {
+      "full_name": "RailtownAI/railtracks",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 237
+        }
+      ]
+    },
+    "jakbuczarnecki/intergrax": {
+      "full_name": "jakbuczarnecki/intergrax",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6
+        }
+      ]
+    },
+    "deployex/observer_web": {
+      "full_name": "deployex/observer_web",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 54
+        }
+      ]
+    },
+    "rknightion/tailscale2otel": {
+      "full_name": "rknightion/tailscale2otel",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 22
+        }
+      ]
+    },
+    "qdevmahesh/chakshu": {
+      "full_name": "qdevmahesh/chakshu",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 8
+        }
+      ]
+    },
+    "rknightion/opnsense2otel": {
+      "full_name": "rknightion/opnsense2otel",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 7
+        }
+      ]
+    },
+    "datadog/datadog-agent": {
+      "full_name": "DataDog/datadog-agent",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 3786
+        }
+      ]
+    },
+    "langwatch/langwatch": {
+      "full_name": "langwatch/langwatch",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 5071
+        }
+      ]
+    },
+    "pemiamos/designer-github-guide": {
+      "full_name": "pemiamos/designer-github-guide",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 36
+        }
+      ]
+    },
+    "posit-dev/product-doc-theme": {
+      "full_name": "posit-dev/product-doc-theme",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 6
+        }
+      ]
+    },
+    "casoon/knowledge-core": {
+      "full_name": "casoon/knowledge-core",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 5
+        }
+      ]
+    },
+    "datadog/documentation": {
+      "full_name": "DataDog/documentation",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 624
+        }
+      ]
+    },
+    "gbdev/awesome-gbdev": {
+      "full_name": "gbdev/awesome-gbdev",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 4561
+        }
+      ]
+    },
+    "langchain-ai/docs": {
+      "full_name": "langchain-ai/docs",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 468
+        }
+      ]
+    },
+    "meta/docusaurus": {
+      "full_name": "meta/docusaurus",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 66891
+        }
+      ]
+    },
+    "rm-rf-prod/groundtruth-mcp": {
+      "full_name": "rm-rf-prod/GroundTruth-MCP",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 7
+        }
+      ]
+    },
+    "wasmcloud/wasmcloud.com": {
+      "full_name": "wasmCloud/wasmcloud.com",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 22
+        }
+      ]
+    },
+    "fallow-rs/docs": {
+      "full_name": "fallow-rs/docs",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 11
+        }
+      ]
+    },
+    "microsoftdocs/quantum-docs": {
+      "full_name": "MicrosoftDocs/quantum-docs",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 56
+        }
+      ]
+    },
+    "camunda/camunda-docs": {
+      "full_name": "camunda/camunda-docs",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 73
+        }
+      ]
+    },
+    "tldr-pages/tldr": {
+      "full_name": "tldr-pages/tldr",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 64399
+        }
+      ]
+    },
+    "vriteio/andesine": {
+      "full_name": "vriteio/andesine",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 2022
+        }
+      ]
+    },
+    "graphql-markdown/graphql-markdown": {
+      "full_name": "graphql-markdown/graphql-markdown",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 182
+        }
+      ]
+    },
+    "mautic/user-documentation": {
+      "full_name": "mautic/user-documentation",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 22
+        }
+      ]
+    },
+    "jenkins-infra/jenkins.io": {
+      "full_name": "jenkins-infra/jenkins.io",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 433
+        }
+      ]
+    },
+    "outflareai/website": {
+      "full_name": "outflareai/website",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 25
+        }
+      ]
+    },
+    "iola1999/hackios-redmi-k90-annibale": {
+      "full_name": "iola1999/hackios-redmi-k90-annibale",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 186
+        }
+      ]
+    },
+    "ton-blockchain/docs": {
+      "full_name": "ton-blockchain/docs",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 95
+        }
+      ]
+    },
+    "hanamichi77777/webdriver-bidi-for-seleniumvba": {
+      "full_name": "hanamichi77777/WebDriver-BiDi-for-SeleniumVBA",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 18
+        }
+      ]
+    },
+    "copilotkit/openbot": {
+      "full_name": "CopilotKit/OpenBot",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 15044
+        }
+      ]
+    },
+    "agentes-chat/agentes-chat": {
+      "full_name": "agentes-chat/agentes-chat",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 2288
+        }
+      ]
+    },
+    "browserbase/stagehand": {
+      "full_name": "browserbase/stagehand",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 26298
+        }
+      ]
+    },
+    "skyvern-ai/skyvern": {
+      "full_name": "Skyvern-AI/skyvern",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 23657
+        }
+      ]
+    },
+    "ardia-browser/ardia": {
+      "full_name": "ardia-browser/ardia",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 4000
+        }
+      ]
+    },
+    "vstorm-co/agenticos": {
+      "full_name": "vstorm-co/agenticos",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 1009
+        }
+      ]
+    },
+    "oliverhees/paibot": {
+      "full_name": "oliverhees/paibot",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 24
+        }
+      ]
+    },
+    "lexmount/moli": {
+      "full_name": "lexmount/moli",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 25067
+        }
+      ]
+    },
+    "oss-invisible/playwright": {
+      "full_name": "oss-invisible/playwright",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 2637
+        }
+      ]
+    },
+    "afterfault/openbase": {
+      "full_name": "afterfault/openbase",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 39
+        }
+      ]
+    },
+    "lexmount/lexbench-headless-browser": {
+      "full_name": "lexmount/Lexbench-Headless-Browser",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 38
+        }
+      ]
+    },
+    "n8n-io/nod": {
+      "full_name": "n8n-io/nod",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 7337
+        }
+      ]
+    },
+    "fitchmultz/pi-agent-browser-native": {
+      "full_name": "fitchmultz/pi-agent-browser-native",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 266
+        }
+      ]
+    },
+    "multiplex-ai/muggle-ai-works": {
+      "full_name": "multiplex-ai/muggle-ai-works",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 15
+        }
+      ]
+    },
+    "kevin-liu-01/local-search": {
+      "full_name": "Kevin-Liu-01/Local-Search",
+      "snapshots": [
+        {
+          "checked_at": "2026-12-10T19:51:27.066353+00:00",
+          "stars": 16
+        }
+      ]
+    }
+  }
 }
