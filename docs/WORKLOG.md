@@ -664,3 +664,10 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - Added `GITHUB_RUN_ATTEMPT` to both automated publisher branch names. A retry now uses a new branch instead of colliding with a partial publication from an earlier attempt.
 - Updated both CodeQL action steps (`init` and `analyze`) to the same immutable v4.39.6 commit, combining the separate Dependabot changes requested by PRs #29 and #30 in DEVKIT PR #31. The two original Dependabot PRs remain unmerged and should not be merged individually.
 - Verification for this follow-up commit is pending. The read-only registry token remains absent, so no live shared-resource sync was performed.
+
+
+### 2026-12-16 — Scope continuity diff checks to integration events
+
+- The repository-hygiene workflow now runs the continuity-diff check on pull-request events and direct pushes to `main`. Feature-branch pushes still run the checker unit tests and full hygiene scan, while the PR event evaluates the complete feature diff before it can merge.
+- This removes a duplicate feature-push check that evaluated an intermediate documentation-only commit separately from the PR's full changeset. Main pushes retain post-integration enforcement.
+- No continuity rules or required documentation were removed.

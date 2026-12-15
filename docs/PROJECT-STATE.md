@@ -340,3 +340,10 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - **Retry safety:** Resource Discovery and Shared Resource Registry now include both `GITHUB_RUN_ID` and `GITHUB_RUN_ATTEMPT` in generated branch names. A rerun therefore creates a new branch instead of colliding with a partially published previous attempt.
 - **CodeQL Dependabot:** Both `github/codeql-action/init` and `github/codeql-action/analyze` are now pinned to the same immutable v4.39.6 commit in this combined PR. Dependabot's separate PRs #29 and #30 remain open and should not be merged individually; they are superseded by the paired update in PR #31 once that PR is promoted.
 - **Not verified:** New workflow checks for this follow-up commit are pending. No registry sync was run because `DEVKIT_REGISTRY_TOKEN` remains unconfigured.
+
+
+### 2026-12-16 — Run continuity gate on integration paths
+
+- **Finding:** the continuity-diff checker passed for the PR event but a duplicate feature-branch push event failed on a documentation-only intermediate commit. Both push and pull-request events were running the same continuity check with different diff ranges.
+- **Change:** the workflow now runs the continuity check for pull requests and direct pushes to `main`. Feature-branch commits remain fully checked by the PR event before integration; main pushes retain the post-integration check.
+- **Verification:** pending on the updated PR head. This change does not disable continuity enforcement on pull requests or main.
