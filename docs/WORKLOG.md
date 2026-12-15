@@ -644,3 +644,16 @@ Record meaningful work sessions so a different person or AI agent can continue w
 
 
 - Follow-up: added a generic user-context retrieval boundary to the shared baseline. Agents should load relevant preferences only from an explicitly connected, user-authorized memory provider; direct instructions take precedence, and private context must not be copied into public project records.
+
+
+### 2026-12-16 — Workflow hardening and credential-aware resource sync
+
+- **Scope:** 0A/0B workflow hardening in DEVKIT only.
+- **Action pinning:** Audited all 16 workflow files. Pinned the two remaining shared-resource workflow action references to immutable commit SHAs with version comments. The other workflows already had immutable action references and explicit permission blocks.
+- **Dependabot:** Grouped `github/codeql-action/*` updates so the CodeQL init/analyze components are updated together. Existing PRs #29 and #30 remain distinct; they must be reconciled before either can be promoted.
+- **Resource discovery:** Changed the workflow from a fixed automation branch with force-with-lease to a unique per-run branch and draft PR. The workflow no longer attempts direct default-branch updates.
+- **Shared resource registry:** Changed the workflow to skip explicitly when `DEVKIT_REGISTRY_TOKEN` is missing; when configured, it performs a read-only inventory sync and publishes registry changes through a draft PR. The token is not present in the current Actions environment, so no live sync was performed.
+- **Verification:** On the current PR branch, Secret History Scan passed and Shared Resource Access Tests passed. The repository-hygiene checker tests passed 13/13 and trending-discovery unit tests passed 5/5. The continuity-diff gate initially failed because these two required continuity files were not updated; this entry and the corresponding Project State update address that specific failure. CodeQL was still running at the time of this record.
+- **Security boundary:** No write credential is passed to resource code. The shared registry token, when provisioned, is read-only. Draft PR publication uses the workflow token and does not update `main`.
+- **Not changed:** No SQLite coordination implementation was deleted or deprecated in this milestone. No production sandbox, agent process launcher, or GitHub App write path was added.
+- **Next:** Re-run repository hygiene and inspect all latest-head CI results. Owner must provision `DEVKIT_REGISTRY_TOKEN` before scheduled registry sync can complete.

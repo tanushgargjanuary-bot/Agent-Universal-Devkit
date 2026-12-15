@@ -209,8 +209,8 @@ The DEVKIT Hub is distinct from DEVKIT Core. Repository registration must not gr
 The automated Context Exporter is not available. Until it is implemented and passes a clean-room test, agents must maintain the canonical handoff files manually.
 
 ## 10. Handoff metadata
-- **Last reviewed:** 2026-11-26
-- **Reviewed code baseline:** `ef0d9f2369feff913be52cb7ab90425955ca99ee` (2026-11-11 code audit). Later commits in this documentation pass update handoff records only; re-check live HEAD and CI before acting.
+- **Last reviewed:** 2026-12-16
+- **Reviewed code baseline:** `853b142f5035f239780ae380d1684f3811a38d83` (current `main` at the start of the 2026-12-16 workflow-hardening review). The current changes are on an unmerged branch for PR #31; verify live refs and checks before promotion.
 - **Updated by:** ChatGPT GitHub integration; playbook bootstrap integration on 2026-11-26
 - **Working tree:** GitHub commit-based editing; no local working tree was available for inspection.
 - **External state:** CI, branch protection, GitHub App deployment, and external service state require direct verification.
@@ -323,3 +323,13 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - ULTRON PR #52 (Antigravity CLI handoff) merged. ULTRON AES adoption PR #53 remains open; Linux full verification passed and Windows was still running at the time of the rollout snapshot.
 - Do not mass-modify all 46 repositories. Paused, archived, empty, planning-only, dormant, and higher-risk projects retain their own status and need individual assessment.
 - Six harnesses have configuration guidance only; no local runtime connectivity or native lifecycle conformance is claimed. The central Hub bridge remains blocked on canonical task/security store consolidation.
+
+
+## 2026-12-16 update — CI workflow hardening and credential-dependent sync
+
+- **Action pinning:** Audited all 16 GitHub Actions workflow files. Two shared-resource workflows had mutable action tags; both now pin checkout and setup-node to immutable commit SHAs with version comments. The remaining workflows already use 40-character action SHAs and explicit least-privilege permission blocks.
+- **CodeQL Dependabot:** Added a GitHub Actions dependency group for all `github/codeql-action/*` components so `init` and `analyze` update together. This controls future Dependabot pull requests; existing PRs #29 and #30 remain separate and must not be merged independently while their action versions differ.
+- **Resource Discovery:** Replaced the fixed automation branch and force-with-lease update with a unique run-scoped work branch and a draft PR. The workflow does not update `main`.
+- **Shared Resource Registry:** Replaced direct `main` pushes with a unique work branch and draft PR. If `DEVKIT_REGISTRY_TOKEN` is absent, the workflow now emits an explicit warning and skips the sync instead of failing with an empty credential. Actual registry sync remains unavailable until the owner provisions the fine-grained read-only secret (Metadata: read, Contents: read).
+- **Verification:** On branch `fdf710d990fbcf63e14ef50ce3019309036e2605`, secret-history scan passed and Shared Resource Access Tests passed. Repository-hygiene checker tests passed (13/13), trending-discovery tests passed (5/5), but continuity enforcement failed because this state and work log had not yet been updated. CodeQL was still running at the time of this handoff.
+- **Not verified:** No live registry sync was possible because the secret is absent. No default-branch write or agent execution was tested. These changes remain in PR #31 and are not yet part of `main`.
