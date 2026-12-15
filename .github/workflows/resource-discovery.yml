@@ -58,7 +58,7 @@ jobs:
             echo "No discovery changes."
             exit 0
           fi
-          branch="work/resource-discovery-${GITHUB_RUN_ID}"
+          branch="work/resource-discovery-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git switch -c "$branch"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
