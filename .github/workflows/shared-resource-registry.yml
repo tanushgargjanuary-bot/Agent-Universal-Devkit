@@ -7,29 +7,60 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
+
+concurrency:
+  group: shared-resource-registry
+  cancel-in-progress: true
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-      - name: Sync connected repository inventory
+      - name: Check read-only inventory token
+        id: auth
         env:
           DEVKIT_GITHUB_TOKEN: ${{ secrets.DEVKIT_REGISTRY_TOKEN }}
+        shell: bash
         run: |
-          test -n "$DEVKIT_GITHUB_TOKEN" || { echo "DEVKIT_REGISTRY_TOKEN secret is required"; exit 1; }
-          node scripts/shared-resource-access/registry.mjs sync
-      - name: Commit registry changes
+          if [ -z "$DEVKIT_GITHUB_TOKEN" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::DEVKIT_REGISTRY_TOKEN is not configured; inventory sync was skipped."
+            echo "### Shared registry sync skipped" >> "$GITHUB_STEP_SUMMARY"
+            echo "Configure a fine-grained read-only token with Metadata: read and Contents: read for the repositories intended for this registry." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Sync connected repository inventory
+        if: steps.auth.outputs.ready == 'true'
+        env:
+          DEVKIT_GITHUB_TOKEN: ${{ secrets.DEVKIT_REGISTRY_TOKEN }}
+        run: node scripts/shared-resource-access/registry.mjs sync
+      - name: Open registry update pull request
+        if: steps.auth.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
+          set -euo pipefail
           if git diff --quiet -- registry/repository-registry.json; then
             echo "Registry unchanged"
             exit 0
           fi
+          branch="work/shared-resource-registry-${GITHUB_RUN_ID}"
+          git switch -c "$branch"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add registry/repository-registry.json
-          git commit -m "chore(registry): sync connected repositories"
-          git push
+          git commit -m "chore(registry): refresh repository inventory"
+          gh auth setup-git
+          git push --set-upstream origin "$branch"
+          gh pr create --draft --base main --head "$branch" \
+            --title "chore(registry): refresh repository inventory" \
+            --body "Automated inventory snapshot produced from the configured read-only DEVKIT_REGISTRY_TOKEN. Draft PR only; no direct main update."
