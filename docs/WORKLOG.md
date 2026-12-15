@@ -657,3 +657,10 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - **Security boundary:** No write credential is passed to resource code. The shared registry token, when provisioned, is read-only. Draft PR publication uses the workflow token and does not update `main`.
 - **Not changed:** No SQLite coordination implementation was deleted or deprecated in this milestone. No production sandbox, agent process launcher, or GitHub App write path was added.
 - **Next:** Re-run repository hygiene and inspect all latest-head CI results. Owner must provision `DEVKIT_REGISTRY_TOKEN` before scheduled registry sync can complete.
+
+
+### 2026-12-16 follow-up — Retry-safe publishers and paired CodeQL update
+
+- Added `GITHUB_RUN_ATTEMPT` to both automated publisher branch names. A retry now uses a new branch instead of colliding with a partial publication from an earlier attempt.
+- Updated both CodeQL action steps (`init` and `analyze`) to the same immutable v4.39.6 commit, combining the separate Dependabot changes requested by PRs #29 and #30 in DEVKIT PR #31. The two original Dependabot PRs remain unmerged and should not be merged individually.
+- Verification for this follow-up commit is pending. The read-only registry token remains absent, so no live shared-resource sync was performed.

@@ -333,3 +333,10 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - **Shared Resource Registry:** Replaced direct `main` pushes with a unique work branch and draft PR. If `DEVKIT_REGISTRY_TOKEN` is absent, the workflow now emits an explicit warning and skips the sync instead of failing with an empty credential. Actual registry sync remains unavailable until the owner provisions the fine-grained read-only secret (Metadata: read, Contents: read).
 - **Verification:** On branch `fdf710d990fbcf63e14ef50ce3019309036e2605`, secret-history scan passed and Shared Resource Access Tests passed. Repository-hygiene checker tests passed (13/13), trending-discovery tests passed (5/5), but continuity enforcement failed because this state and work log had not yet been updated. CodeQL was still running at the time of this handoff.
 - **Not verified:** No live registry sync was possible because the secret is absent. No default-branch write or agent execution was tested. These changes remain in PR #31 and are not yet part of `main`.
+
+
+### 2026-12-16 follow-up — Retry-safe publishers and unified CodeQL pin
+
+- **Retry safety:** Resource Discovery and Shared Resource Registry now include both `GITHUB_RUN_ID` and `GITHUB_RUN_ATTEMPT` in generated branch names. A rerun therefore creates a new branch instead of colliding with a partially published previous attempt.
+- **CodeQL Dependabot:** Both `github/codeql-action/init` and `github/codeql-action/analyze` are now pinned to the same immutable v4.39.6 commit in this combined PR. Dependabot's separate PRs #29 and #30 remain open and should not be merged individually; they are superseded by the paired update in PR #31 once that PR is promoted.
+- **Not verified:** New workflow checks for this follow-up commit are pending. No registry sync was run because `DEVKIT_REGISTRY_TOKEN` remains unconfigured.
