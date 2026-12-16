@@ -671,3 +671,10 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - The repository-hygiene workflow now runs the continuity-diff check on pull-request events and direct pushes to `main`. Feature-branch pushes still run the checker unit tests and full hygiene scan, while the PR event evaluates the complete feature diff before it can merge.
 - This removes a duplicate feature-push check that evaluated an intermediate documentation-only commit separately from the PR's full changeset. Main pushes retain post-integration enforcement.
 - No continuity rules or required documentation were removed.
+
+
+### 2026-12-16 — Align continuity PR path coverage
+
+- Added the implementation paths missing from the repository-hygiene pull-request filter so its coverage is a superset of the push filter.
+- Verified from the branch file that every push path appears in the pull-request path set.
+- The GitHub connector-created commit did not produce an observable Actions run. Full workflow execution remains unverified.
