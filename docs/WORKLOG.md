@@ -678,3 +678,10 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - Added the implementation paths missing from the repository-hygiene pull-request filter so its coverage is a superset of the push filter.
 - Verified from the branch file that every push path appears in the pull-request path set.
 - The GitHub connector-created commit did not produce an observable Actions run. Full workflow execution remains unverified.
+
+
+### 2026-12-16 — Upgrade paired CodeQL actions to v4.39.7
+
+- Replaced the v4.39.6 pins in both CodeQL steps with the immutable v4.39.7 commit `536ab0cf61cdc964bbc218ac93b5274e7c297b2c`.
+- Verified the official v4.39.7 tag resolves to that commit. The annotated tag is unsigned; the workflow uses the resolved commit SHA. The release notes describe fixes for GHSA-r4rr-x8p7-qv2x and GHSA-xxjw-29hm-5vc9.
+- No Actions run was observable for connector-created commits, so this update is not yet CI-verified on the current PR head.
