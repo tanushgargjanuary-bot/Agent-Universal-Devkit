@@ -354,3 +354,11 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - **Finding:** the pull-request trigger omitted implementation paths covered by the push trigger, allowing PRs that changed only those paths to bypass the continuity gate.
 - **Change:** added the missing core, integrations, agents, schemas, catalog, knowledge, rubrics, manifest, and `.github/**` paths to the pull-request trigger. Existing discovery-specific paths remain.
 - **Verification:** a content-level comparison confirmed every push path is also covered by the pull-request trigger. GitHub Actions did not expose a run for the connector-created commit; full workflow execution remains unverified.
+
+
+### 2026-12-16 security follow-up — CodeQL v4.39.7
+
+- **Finding:** the previously selected v4.39.6 pin was superseded by the official v4.39.7 security release.
+- **Change:** CodeQL `init` and `analyze` now use the same immutable commit `536ab0cf61cdc964bbc218ac93b5274e7c297b2c` (v4.39.7).
+- **Source verification:** the official `github/codeql-action` v4.39.7 annotated tag resolves to that commit. The tag object is unsigned; the workflow pins the resolved commit SHA rather than the tag name. Release notes identify fixes for GHSA-r4rr-x8p7-qv2x and GHSA-xxjw-29hm-5vc9.
+- **Verification limitation:** no Actions run was observable for connector-created commits; workflow execution on this head remains unverified.
