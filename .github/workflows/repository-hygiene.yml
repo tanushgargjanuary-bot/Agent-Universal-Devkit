@@ -63,9 +63,11 @@ jobs:
           python -m py_compile scripts/discover_trending_repositories.py
           cd scripts && python -m unittest -v test_discover_trending_repositories.py
       - name: Install pinned policy-bundle test parser
-        run: python -m pip install --disable-pip-version-check --only-binary=:all: "PyYAML==6.0.2"
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: "PyYAML==6.0.2"
       - name: Install pinned Semgrep validator
-        run: python -m pip install --disable-pip-version-check --only-binary=:all: "semgrep==1.189.0"
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: "semgrep==1.189.0"
       - name: Validate Semgrep rule syntax
         run: semgrep --validate --config policy-bundle/v1/.semgrep.yml
       - name: Validate the shared policy bundle
