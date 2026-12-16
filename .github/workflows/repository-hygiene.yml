@@ -24,6 +24,15 @@ on:
   pull_request:
     paths:
       - "scripts/repository-hygiene/**"
+      - "core/**"
+      - "integrations/**"
+      - "agents/**"
+      - "schemas/**"
+      - "catalog/**"
+      - "knowledge/**"
+      - "rubrics/**"
+      - "manifest.yaml"
+      - ".github/**"
       - "scripts/discover_trending_repositories.py"
       - "scripts/test_discover_trending_repositories.py"
       - "bootstrap/template/**"
@@ -58,7 +67,11 @@ jobs:
         run: |
           python -m py_compile scripts/discover_trending_repositories.py
           cd scripts && python -m unittest -v test_discover_trending_repositories.py
+      # Pull-request verification is authoritative for feature branches. A branch push
+      # is checked again after it reaches main; avoid a duplicate diff check against a
+      # documentation-only intermediate commit on a branch that is already under PR review.
       - name: Enforce continuity updates for changed files
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
         env:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_EVENT_PATH: ${{ github.event_path }}

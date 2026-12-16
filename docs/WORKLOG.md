@@ -644,3 +644,44 @@ Record meaningful work sessions so a different person or AI agent can continue w
 
 
 - Follow-up: added a generic user-context retrieval boundary to the shared baseline. Agents should load relevant preferences only from an explicitly connected, user-authorized memory provider; direct instructions take precedence, and private context must not be copied into public project records.
+
+
+### 2026-12-16 — Workflow hardening and credential-aware resource sync
+
+- **Scope:** 0A/0B workflow hardening in DEVKIT only.
+- **Action pinning:** Audited all 16 workflow files. Pinned the two remaining shared-resource workflow action references to immutable commit SHAs with version comments. The other workflows already had immutable action references and explicit permission blocks.
+- **Dependabot:** Grouped `github/codeql-action/*` updates so the CodeQL init/analyze components are updated together. Existing PRs #29 and #30 remain distinct; they must be reconciled before either can be promoted.
+- **Resource discovery:** Changed the workflow from a fixed automation branch with force-with-lease to a unique per-run branch and draft PR. The workflow no longer attempts direct default-branch updates.
+- **Shared resource registry:** Changed the workflow to skip explicitly when `DEVKIT_REGISTRY_TOKEN` is missing; when configured, it performs a read-only inventory sync and publishes registry changes through a draft PR. The token is not present in the current Actions environment, so no live sync was performed.
+- **Verification:** On the current PR branch, Secret History Scan passed and Shared Resource Access Tests passed. The repository-hygiene checker tests passed 13/13 and trending-discovery unit tests passed 5/5. The continuity-diff gate initially failed because these two required continuity files were not updated; this entry and the corresponding Project State update address that specific failure. CodeQL was still running at the time of this record.
+- **Security boundary:** No write credential is passed to resource code. The shared registry token, when provisioned, is read-only. Draft PR publication uses the workflow token and does not update `main`.
+- **Not changed:** No SQLite coordination implementation was deleted or deprecated in this milestone. No production sandbox, agent process launcher, or GitHub App write path was added.
+- **Next:** Re-run repository hygiene and inspect all latest-head CI results. Owner must provision `DEVKIT_REGISTRY_TOKEN` before scheduled registry sync can complete.
+
+
+### 2026-12-16 follow-up — Retry-safe publishers and paired CodeQL update
+
+- Added `GITHUB_RUN_ATTEMPT` to both automated publisher branch names. A retry now uses a new branch instead of colliding with a partial publication from an earlier attempt.
+- Updated both CodeQL action steps (`init` and `analyze`) to the same immutable v4.39.6 commit, combining the separate Dependabot changes requested by PRs #29 and #30 in DEVKIT PR #31. The two original Dependabot PRs remain unmerged and should not be merged individually.
+- Verification for this follow-up commit is pending. The read-only registry token remains absent, so no live shared-resource sync was performed.
+
+
+### 2026-12-16 — Scope continuity diff checks to integration events
+
+- The repository-hygiene workflow now runs the continuity-diff check on pull-request events and direct pushes to `main`. Feature-branch pushes still run the checker unit tests and full hygiene scan, while the PR event evaluates the complete feature diff before it can merge.
+- This removes a duplicate feature-push check that evaluated an intermediate documentation-only commit separately from the PR's full changeset. Main pushes retain post-integration enforcement.
+- No continuity rules or required documentation were removed.
+
+
+### 2026-12-16 — Align continuity PR path coverage
+
+- Added the implementation paths missing from the repository-hygiene pull-request filter so its coverage is a superset of the push filter.
+- Verified from the branch file that every push path appears in the pull-request path set.
+- The GitHub connector-created commit did not produce an observable Actions run. Full workflow execution remains unverified.
+
+
+### 2026-12-16 — Upgrade paired CodeQL actions to v4.39.7
+
+- Replaced the v4.39.6 pins in both CodeQL steps with the immutable v4.39.7 commit `536ab0cf61cdc964bbc218ac93b5274e7c297b2c`.
+- Verified the official v4.39.7 tag resolves to that commit. The annotated tag is unsigned; the workflow uses the resolved commit SHA. The release notes describe fixes for GHSA-r4rr-x8p7-qv2x and GHSA-xxjw-29hm-5vc9.
+- No Actions run was observable for connector-created commits, so this update is not yet CI-verified on the current PR head.
