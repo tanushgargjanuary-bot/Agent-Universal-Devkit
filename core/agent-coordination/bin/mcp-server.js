@@ -1,3 +1,8 @@
+/**
+ * @deprecated Local compatibility MCP facade over the experimental SQLite AOC store.
+ * Do not expose it to networks or use it as the global approval/task authority.
+ * See ../DEPRECATED.md; removal waits for Milestone 1 migration and acceptance tests.
+ */
 import readline from "node:readline";
 import { CoordinationStore } from "../src/store.js";
 

@@ -644,3 +644,12 @@ Record meaningful work sessions so a different person or AI agent can continue w
 
 
 - Follow-up: added a generic user-context retrieval boundary to the shared baseline. Agents should load relevant preferences only from an explicitly connected, user-authorized memory provider; direct instructions take precedence, and private context must not be copied into public project records.
+
+
+### 2026-12-16 — Extract provisional shared policy bundle and deprecate SQLite AOC
+
+- Added `policy-bundle/v1` with pinned pre-commit-hooks v5.0.0 commit, Semgrep 1.189.0 rules, cargo-deny 0.22.3 SPDX/source controls, and a repository-relative path-scope policy.
+- Added structural bundle tests and wired them into Repository Hygiene CI. Tests check bundle manifests, rule schema shape, license/source constraints, protected paths and immutable hook pin.
+- Added source-lineage notes tying the bundle to repository governance, security policy, hygiene checker, orchestrator policy catalogue and current path-reservation code.
+- Marked the local SQLite AOC store and MCP facade deprecated for new integrations pending Milestone 1. Existing code, tests and databases are retained; no data was migrated or deleted.
+- Limitations: Semgrep patterns are review signals, not taint-proof; path rules remain declarative until a trusted consumer gate enforces them; cargo-deny is Rust-workspace-only. Latest PR CI will determine verified syntax/test status.

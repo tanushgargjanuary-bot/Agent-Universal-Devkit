@@ -1,0 +1,46 @@
+rules:
+  - id: python-subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: "Avoid shell=True. Prefer an explicit executable and literal argument vector; any exception requires reviewed input validation and approval."
+    patterns:
+      - pattern: subprocess.$METHOD(..., shell=True, ...)
+      - metavariable-regex:
+          metavariable: $METHOD
+          regex: '^(run|Popen|call|check_call|check_output)$'
+
+  - id: python-os-system
+    languages: [python]
+    severity: ERROR
+    message: "os.system invokes a command shell. Use an allowlisted executable with literal arguments."
+    pattern: os.system($COMMAND)
+
+  - id: python-dynamic-eval
+    languages: [python]
+    severity: WARNING
+    message: "Review dynamic evaluation. Treat the evaluated expression as untrusted unless its provenance and validation are established."
+    pattern-either:
+      - pattern: eval($EXPRESSION)
+      - pattern: exec($EXPRESSION)
+
+  - id: javascript-child-process-exec
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "child_process.exec uses a command shell. Prefer spawn/execFile with an explicit executable and argument array."
+    pattern-either:
+      - pattern: child_process.exec($COMMAND, ...)
+      - pattern: child_process.execSync($COMMAND, ...)
+
+  - id: javascript-dynamic-eval
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Review dynamic evaluation and establish input provenance before use."
+    pattern: eval($EXPRESSION)
+
+  - id: rust-shell-command
+    languages: [rust]
+    severity: WARNING
+    message: "Review shell invocation. Prefer an allowlisted executable and literal arguments; do not pass untrusted data through -c."
+    pattern-either:
+      - pattern: Command::new("sh").arg("-c")
+      - pattern: Command::new("bash").arg("-c")

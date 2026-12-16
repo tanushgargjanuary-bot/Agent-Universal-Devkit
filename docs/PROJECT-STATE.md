@@ -323,3 +323,12 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - ULTRON PR #52 (Antigravity CLI handoff) merged. ULTRON AES adoption PR #53 remains open; Linux full verification passed and Windows was still running at the time of the rollout snapshot.
 - Do not mass-modify all 46 repositories. Paused, archived, empty, planning-only, dormant, and higher-risk projects retain their own status and need individual assessment.
 - Six harnesses have configuration guidance only; no local runtime connectivity or native lifecycle conformance is claimed. The central Hub bridge remains blocked on canonical task/security store consolidation.
+
+
+## 2026-12-16 — Shared policy bundle and legacy AOC deprecation
+
+- Added a provisional versioned shared policy bundle under `policy-bundle/v1` with immutable pre-commit hook reference, Semgrep rules, cargo-deny SPDX/source policy, and repository-relative path policy.
+- The rules are extracted from the existing governance/security guidance, canonical orchestrator action policy, and local path-reservation behavior. Semgrep rules are pattern-based and require project-specific validation; the path-policy file is declarative and is not a runtime authorization mechanism.
+- Marked `core/agent-coordination` (SQLite store and MCP facade) deprecated for new integrations pending Milestone 1. The code and existing data are retained; no migration or database deletion occurred.
+- Added bundle structure tests and a repository-hygiene workflow step to parse YAML/TOML and validate policy shape. PR-head results are pending.
+- No license exceptions, production sandbox, global task authority migration, or cross-host SQLite migration is claimed.
