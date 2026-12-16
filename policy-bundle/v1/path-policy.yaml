@@ -1,0 +1,84 @@
+schema_version: 1
+policy:
+  id: repository-relative-path-scope
+  status: provisional
+  source: core/agent-coordination/src/store.js
+
+normalization:
+  base: repository-root
+  stored_separator: /
+  normalize_backslash_to_slash: true
+  strip_one_leading_dot_slash: true
+  strip_trailing_slash: true
+  reject:
+    - empty_path
+    - absolute_posix_path
+    - windows_drive_path
+    - empty_path_segment
+    - dot_path_segment
+    - parent_path_segment
+    - symlink_escape_from_repository
+
+scope:
+  explicit_allowlist_required: true
+  empty_allowlist: deny
+  denied_paths_take_precedence: true
+  supported_patterns:
+    - "**"
+    - "<directory>/**"
+  unsupported_patterns:
+    - embedded_wildcards
+    - question_mark_globs
+    - brace_expansion
+    - character_classes
+  matching:
+    directory_pattern_includes_directory_itself: true
+    directory_pattern_includes_descendants: true
+    no_implicit_shell_globbing: true
+
+reservations:
+  repository_scoped: true
+  fencing_token_required: true
+  active_lease_required: true
+  overlap_policy: conservative-prefix
+  wildcard_overlap: conflict-with-all
+  shared_read_shared_read_overlap: allowed
+  all_other_overlaps: conflict
+
+protected_paths:
+  approval_required:
+    - path: ".github/workflows/**"
+      reason: "Workflow code controls CI credentials and automation."
+    - path: ".github/actions/**"
+      reason: "Composite actions execute in workflow security contexts."
+    - path: ".devkit/**"
+      reason: "Governance and trust configuration."
+    - path: "policies/**"
+      reason: "Security and approval policy."
+    - path: "policy-bundle/**"
+      reason: "Shared security and quality controls."
+    - path: "core/orchestrator/policy.rules.json"
+      reason: "Canonical action authorization catalogue."
+    - path: "core/orchestrator/policy.yaml"
+      reason: "Canonical orchestration and verification policy."
+    - path: "Cargo.lock"
+      reason: "Dependency graph and supply-chain resolution."
+    - path: "deny.toml"
+      reason: "SPDX license and dependency-source policy."
+    - path: "CODEOWNERS"
+      reason: "Review and ownership authority."
+    - path: "SECURITY.md"
+      reason: "Security disclosure and reporting policy."
+
+enforcement_boundary:
+  required:
+    - evaluate_task_allowlist
+    - evaluate_task_denylist
+    - validate_path_before_read_or_write
+    - validate_fencing_token_before_mutating_effect
+    - require_review_for_protected_path_changes
+  implementation_status: "declarative-policy; consumer-enforced"
+  limitations:
+    - "The DEVKIT SQLite AOC store is a local experimental reference, not a production enforcement boundary."
+    - "A bundle file does not grant repository or filesystem permissions."
+    - "Consumers must enforce protected-path approval in a trusted gate before applying changes."

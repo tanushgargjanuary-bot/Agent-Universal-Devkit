@@ -1,0 +1,65 @@
+schema_version: 1
+bundle:
+  id: devkit-shared-engineering-policy
+  version: 1.0.0
+  status: provisional
+  owner: Agent-Universal-Devkit
+  source_repository: tanushgargjanuary-bot/Agent-Universal-Devkit
+  minimum_review: human
+  compatibility:
+    policy_schema: 1
+    consumers:
+      - python
+      - javascript
+      - typescript
+      - rust
+
+tools:
+  pre_commit_hooks:
+    repository: https://github.com/pre-commit/pre-commit-hooks
+    release: v5.0.0
+    commit: cef0300fd0fc4d2a87a85fa2093c6b283ea36f4b
+  semgrep:
+    version: 1.189.0
+  cargo_deny:
+    version: 0.22.3
+
+rulesets:
+  lint:
+    config: .pre-commit-config.yaml
+    checks:
+      - trailing-whitespace
+      - end-of-file
+      - yaml
+      - json
+      - toml
+      - private-key
+  semgrep:
+    config: .semgrep.yml
+    mode: pattern-based
+    limitations:
+      - no-runtime-taint-proof
+      - review-findings-before-exception
+  spdx:
+    config: deny.toml
+    applies_to: rust-workspaces
+    default_for_unlisted_licenses: review-required
+  path_policy:
+    config: path-policy.yaml
+    mode: declarative
+    runtime_enforcement: consumer-required
+
+source_lineage:
+  - docs/REPOSITORY-GOVERNANCE.md
+  - policies/SECURITY.md
+  - docs/REPOSITORY-HYGIENE-CHECKER.md
+  - core/orchestrator/policy.yaml
+  - core/orchestrator/policy.rules.json
+  - core/agent-coordination/src/store.js
+
+non_goals:
+  - human-authentication
+  - github-permission-management
+  - os-or-container-sandboxing
+  - production-authorization-without-consumer-gate
+  - automatic-license-exception-approval
