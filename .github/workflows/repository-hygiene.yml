@@ -9,6 +9,8 @@ on:
       - "agents/**"
       - "schemas/**"
       - "catalog/**"
+      - "policy-bundle/**"
+      - "tests/policy_bundle/**"
       - "knowledge/**"
       - "rubrics/**"
       - "manifest.yaml"
@@ -26,6 +28,8 @@ on:
       - "scripts/repository-hygiene/**"
       - "scripts/discover_trending_repositories.py"
       - "scripts/test_discover_trending_repositories.py"
+      - "policy-bundle/**"
+      - "tests/policy_bundle/**"
       - "bootstrap/template/**"
       - ".devkit/**"
       - "README.md"
@@ -58,6 +62,16 @@ jobs:
         run: |
           python -m py_compile scripts/discover_trending_repositories.py
           cd scripts && python -m unittest -v test_discover_trending_repositories.py
+      - name: Install pinned policy-bundle test parser
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: "PyYAML==6.0.2"
+      - name: Install pinned Semgrep validator
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: "semgrep==1.189.0"
+      - name: Validate Semgrep rule syntax
+        run: semgrep --validate --config policy-bundle/v1/.semgrep.yml
+      - name: Validate the shared policy bundle
+        run: python -m unittest discover -s tests/policy_bundle -p "test_*.py" -v
       # Pull-request verification is authoritative for feature branches. A branch push
       # is checked again after it reaches main; avoid a duplicate diff check against a
       # documentation-only intermediate commit on a branch that is already under PR review.

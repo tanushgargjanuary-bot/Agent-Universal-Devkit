@@ -671,3 +671,12 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - The repository-hygiene workflow now runs the continuity-diff check on pull-request events and direct pushes to `main`. Feature-branch pushes still run the checker unit tests and full hygiene scan, while the PR event evaluates the complete feature diff before it can merge.
 - This removes a duplicate feature-push check that evaluated an intermediate documentation-only commit separately from the PR's full changeset. Main pushes retain post-integration enforcement.
 - No continuity rules or required documentation were removed.
+
+
+### 2026-12-16 — Extract provisional shared policy bundle and deprecate SQLite AOC
+
+- Added `policy-bundle/v1` with pinned pre-commit-hooks v5.0.0 commit, Semgrep 1.189.0 rules, cargo-deny 0.22.3 SPDX/source controls, and a repository-relative path-scope policy.
+- Added structural bundle tests and Semgrep CLI config validation to Repository Hygiene CI. Tests cover manifest/tool pins, rule shape, license/source restrictions, protected paths and immutable hook pin.
+- Added source lineage to repository governance, security guidance, hygiene checker, orchestrator policy catalogue and the existing local path-reservation implementation.
+- Marked the local SQLite AOC store and MCP facade deprecated for new integrations pending Milestone 1. Existing code, tests and databases are retained; no data was migrated or deleted.
+- Limitations: Semgrep rules are pattern-based signals, not taint proof; path rules remain declarative until a trusted consumer gate enforces them; cargo-deny applies to Rust workspaces only.

@@ -347,3 +347,12 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - **Finding:** the continuity-diff checker passed for the PR event but a duplicate feature-branch push event failed on a documentation-only intermediate commit. Both push and pull-request events were running the same continuity check with different diff ranges.
 - **Change:** the workflow now runs the continuity check for pull requests and direct pushes to `main`. Feature-branch commits remain fully checked by the PR event before integration; main pushes retain the post-integration check.
 - **Verification:** pending on the updated PR head. This change does not disable continuity enforcement on pull requests or main.
+
+
+## 2026-12-16 — Shared policy bundle and legacy AOC deprecation
+
+- Added a provisional versioned shared policy bundle under `policy-bundle/v1` with immutable pre-commit hook reference, Semgrep rules, cargo-deny SPDX/source policy, and repository-relative path policy.
+- The rules are extracted from existing governance/security guidance, the canonical orchestrator action policy, and local path-reservation code. Semgrep is pattern-based; path policy is declarative and is not itself a runtime authorization mechanism.
+- Marked `core/agent-coordination` (SQLite store and MCP facade) deprecated for new integrations pending Milestone 1. The code, tests and existing databases are retained; no migration or deletion occurred.
+- Added bundle structure tests plus Semgrep CLI config validation in Repository Hygiene CI. PR checks are pending.
+- No license exceptions, production sandbox, global task authority migration or cross-host SQLite migration is claimed.
