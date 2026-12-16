@@ -19,8 +19,8 @@ class SharedPolicyBundleTests(unittest.TestCase):
     def test_manifest_pins_tool_versions_and_sources(self):
         manifest = self.load_yaml("manifest.yaml")
         self.assertEqual(manifest["bundle"]["version"], "1.0.0")
-        self.assertEqual(manifest["tools"]["semgrep"]["version"], 1.189)
-        self.assertEqual(manifest["tools"]["cargo_deny"]["version"], 0.22)
+        self.assertEqual(manifest["tools"]["semgrep"]["version"], "1.189.0")
+        self.assertEqual(manifest["tools"]["cargo_deny"]["version"], "0.22.3")
         hook = manifest["tools"]["pre_commit_hooks"]
         self.assertEqual(hook["release"], "v5.0.0")
         self.assertRegex(hook["commit"], r"^[0-9a-f]{40}$")
