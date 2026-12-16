@@ -347,3 +347,10 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - **Finding:** the continuity-diff checker passed for the PR event but a duplicate feature-branch push event failed on a documentation-only intermediate commit. Both push and pull-request events were running the same continuity check with different diff ranges.
 - **Change:** the workflow now runs the continuity check for pull requests and direct pushes to `main`. Feature-branch commits remain fully checked by the PR event before integration; main pushes retain the post-integration check.
 - **Verification:** pending on the updated PR head. This change does not disable continuity enforcement on pull requests or main.
+
+
+### 2026-12-16 — Align continuity PR path coverage
+
+- **Finding:** the pull-request trigger omitted implementation paths covered by the push trigger, allowing PRs that changed only those paths to bypass the continuity gate.
+- **Change:** added the missing core, integrations, agents, schemas, catalog, knowledge, rubrics, manifest, and `.github/**` paths to the pull-request trigger. Existing discovery-specific paths remain.
+- **Verification:** a content-level comparison confirmed every push path is also covered by the pull-request trigger. GitHub Actions did not expose a run for the connector-created commit; full workflow execution remains unverified.
