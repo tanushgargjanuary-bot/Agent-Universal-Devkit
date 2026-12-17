@@ -4,6 +4,13 @@ Record meaningful work sessions so a different person or AI agent can continue w
 
 ## History
 
+### 2026-12-17 — Record human-first README header
+
+- **Scope:** Documentation-only update on PR #28; no runtime or API behaviour changed.
+- **Change:** Added a concise README header stating the project's purpose, intended audience, and active-preview status. The existing README content remains in place.
+- **Verification boundary:** This entry records the README change only. The prior exact-head Repository hygiene run failed because the work log had no corresponding dated entry. The continuity checker must be rerun on the new PR head; no test result is claimed here.
+- **Next:** Inspect the exact-head Repository hygiene workflow and confirm its continuity check passes. No unrelated files are in scope.
+
 ### 2026-11-11 — Final handoff consistency pass
 
 - **Goal:** Remove the remaining startup-order and current-state inconsistencies after the documentation completeness audit.
