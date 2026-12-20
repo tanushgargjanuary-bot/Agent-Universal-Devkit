@@ -112,7 +112,8 @@ test("new repositories receive the shared vibe coding playbook pointer", async (
 
   assert.match(templateInstructions, /VIBE-CODING-PLAYBOOK\.md/);
   assert.match(copilotInstructions, /VIBE-CODING-PLAYBOOK\.md/);
-  assert.match(pointer, /playbooks\/VIBE-CODING-PLAYBOOK\.md/);
+  assert.match(pointer, /playbooks\/vibe-coding-100x\/PLAYBOOK_ROUTER\.md/);
+  assert.match(pointer, /playbooks\/VIBE-CODING-AGENT-MASTER-PLAYBOOK\.md/);
   assert.match(pointer, /long-term maintainability/i);
   assert.match(pointer, /Ask before destructive/i);
 });
