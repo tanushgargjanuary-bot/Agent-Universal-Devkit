@@ -26,6 +26,15 @@ on:
   pull_request:
     paths:
       - "scripts/repository-hygiene/**"
+      - "core/**"
+      - "integrations/**"
+      - "agents/**"
+      - "schemas/**"
+      - "catalog/**"
+      - "knowledge/**"
+      - "rubrics/**"
+      - "manifest.yaml"
+      - ".github/**"
       - "scripts/discover_trending_repositories.py"
       - "scripts/test_discover_trending_repositories.py"
       - "policy-bundle/**"
