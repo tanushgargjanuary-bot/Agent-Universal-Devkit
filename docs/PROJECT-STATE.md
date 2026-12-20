@@ -323,3 +323,11 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - ULTRON PR #52 (Antigravity CLI handoff) merged. ULTRON AES adoption PR #53 remains open; Linux full verification passed and Windows was still running at the time of the rollout snapshot.
 - Do not mass-modify all 46 repositories. Paused, archived, empty, planning-only, dormant, and higher-risk projects retain their own status and need individual assessment.
 - Six harnesses have configuration guidance only; no local runtime connectivity or native lifecycle conformance is claimed. The central Hub bridge remains blocked on canonical task/security store consolidation.
+
+## 2026-12-20 — Unified Devkit CLI, Synapse v1 consumer & CI consolidation
+
+- Added shared `schemas/synapse-context-packet.schema.json` (`synapse.context_packet.v1`, byte-for-byte identical to producer `all-my-repositories`).
+- Added zero-dependency `core/synapse-context/` fail-closed validator and prompt-injection-fenced renderer (`untrusted_evidence` trust boundary, refuses unredacted/secret-leaking packets, neutralizes closing `</synapse_evidence>` tags, enforces token budget) with `node:test` coverage.
+- Added unified zero-dependency CLI `scripts/devkit.mjs` (`doctor`, `synapse-validate`, `synapse-render`) with end-to-end tests (`scripts/devkit.test.mjs`).
+- Consolidated 11 redundant single-package test/quality workflows (`agent-coordination-tests.yml`, `github-app-tests.yml`, `knowledge-engine-tests.yml`, `knowledge-quality.yml`, `orchestration-quality.yml`, `orchestrator-tests.yml`, `problem-engine-tests.yml`, `resource-engine-tests.yml`, `resource-quality.yml`, `resource-registry-tests.yml`, `shared-resource-access-tests.yml`) into one SHA-pinned, least-privilege `.github/workflows/ci.yml` (`16 → 6` workflows, eliminating 3× duplicate `knowledge-engine` and 2× duplicate `orchestrator`/`resource-engine` runs while preserving every check and fixing unpinned `shared-resource-access-tests.yml`).
+- Fixed the stale `integrations/github-app/test/bootstrap.test.js` pointer assertion (exposed by `ci.yml`) and replaced the regex in `escapeFenceTags` with linear-time `<`/`>` escaping to eliminate the CodeQL polynomial-regex alert and block all XML tag-breakout attempts.
