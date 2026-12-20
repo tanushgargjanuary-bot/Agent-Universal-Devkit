@@ -685,3 +685,11 @@ Record meaningful work sessions so a different person or AI agent can continue w
 - Replaced the v4.39.6 pins in both CodeQL steps with the immutable v4.39.7 commit `536ab0cf61cdc964bbc218ac93b5274e7c297b2c`.
 - Verified the official v4.39.7 tag resolves to that commit. The annotated tag is unsigned; the workflow uses the resolved commit SHA. The release notes describe fixes for GHSA-r4rr-x8p7-qv2x and GHSA-xxjw-29hm-5vc9.
 - No Actions run was observable for connector-created commits, so this update is not yet CI-verified on the current PR head.
+
+### 2026-12-16 — Extract provisional shared policy bundle and deprecate SQLite AOC
+
+- Added `policy-bundle/v1` with pinned pre-commit-hooks v5.0.0 commit, Semgrep 1.189.0 rules, cargo-deny 0.22.3 SPDX/source controls, and a repository-relative path-scope policy.
+- Added structural bundle tests and Semgrep CLI config validation to Repository Hygiene CI. Tests cover manifest/tool pins, rule shape, license/source restrictions, protected paths and immutable hook pin.
+- Added source lineage to repository governance, security guidance, hygiene checker, orchestrator policy catalogue and the existing local path-reservation implementation.
+- Marked the local SQLite AOC store and MCP facade deprecated for new integrations pending Milestone 1. Existing code, tests and databases are retained; no data was migrated or deleted.
+- Limitations: Semgrep rules are pattern-based signals, not taint proof; path rules remain declarative until a trusted consumer gate enforces them; cargo-deny applies to Rust workspaces only.

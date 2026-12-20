@@ -1,0 +1,32 @@
+# cargo-deny 0.22.3 configuration.
+# Unlisted license expressions require an explicit review and exception.
+# Keep this allowlist narrow; do not add blanket copyleft permission.
+
+[licenses]
+confidence-threshold = 0.95
+allow = [
+  "Apache-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "CC0-1.0",
+  "ISC",
+  "MIT",
+  "MPL-2.0",
+  "Unicode-3.0",
+  "Zlib",
+]
+exceptions = []
+unused-allowed-license = "warn"
+
+[licenses.private]
+ignore = false
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

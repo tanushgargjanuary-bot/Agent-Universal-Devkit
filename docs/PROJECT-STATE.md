@@ -362,3 +362,11 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - **Change:** CodeQL `init` and `analyze` now use the same immutable commit `536ab0cf61cdc964bbc218ac93b5274e7c297b2c` (v4.39.7).
 - **Source verification:** the official `github/codeql-action` v4.39.7 annotated tag resolves to that commit. The tag object is unsigned; the workflow pins the resolved commit SHA rather than the tag name. Release notes identify fixes for GHSA-r4rr-x8p7-qv2x and GHSA-xxjw-29hm-5vc9.
 - **Verification limitation:** no Actions run was observable for connector-created commits; workflow execution on this head remains unverified.
+
+## 2026-12-16 — Shared policy bundle and legacy AOC deprecation
+
+- Added a provisional versioned shared policy bundle under `policy-bundle/v1` with immutable pre-commit hook reference, Semgrep rules, cargo-deny SPDX/source policy, and repository-relative path policy.
+- The rules are extracted from existing governance/security guidance, the canonical orchestrator action policy, and local path-reservation code. Semgrep is pattern-based; path policy is declarative and is not itself a runtime authorization mechanism.
+- Marked `core/agent-coordination` (SQLite store and MCP facade) deprecated for new integrations pending Milestone 1. The code, tests and existing databases are retained; no migration or deletion occurred.
+- Added bundle structure tests plus Semgrep CLI config validation in Repository Hygiene CI. PR checks are pending.
+- No license exceptions, production sandbox, global task authority migration or cross-host SQLite migration is claimed.

@@ -1,6 +1,10 @@
-# Agent Coordination Core
+# Agent Coordination Core — Deprecated
 
 This package is the first local, single-host AOC coordination core. It provides durable agent/task records, atomic task claims, renewable leases, fencing tokens, conservative path reservations, checkpoints, and an at-least-once event log using Node's built-in SQLite API.
+
+## Deprecation status
+
+This experimental SQLite store and its MCP stdio facade are deprecated for new integrations. They are retained for compatibility and migration testing only until the Milestone 1 replacement passes the removal gates in [DEPRECATED.md](DEPRECATED.md). Do not create new production workflows or databases on this package. Do not delete existing database files automatically.
 
 ## Status and limits
 
