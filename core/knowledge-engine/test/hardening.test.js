@@ -142,7 +142,7 @@ test("rejects tampered approved content and invalid content readers", () => {
   const content = "# Exact bytes\nLine 2\n";
   const item = makeApproved("approved.digest", content);
   assert.throws(
-    () => validateKnowledgeContent({ items: [item] }, () => content.replace("\n", "\r\n")),
+    () => validateKnowledgeContent({ items: [item] }, () => "# Exact bytes\r\nLine 2\r\n"),
     /digest mismatch/
   );
   assert.throws(
