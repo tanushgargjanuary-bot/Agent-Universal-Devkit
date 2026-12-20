@@ -1,3 +1,9 @@
+> **What this is:** A modular resource-intelligence library, knowledge base, and policy-gated planning kit for AI coding agents.
+> **Who it's for:** Developers and AI-agent maintainers building repeatable, schema-checked workflows across repositories.
+> **Status:** Active preview — 2026-12-15 (foundations implemented; full workbench target is in progress)
+
+---
+
 # Agent-Universal-Devkit
 
 A modular, vendor-neutral engineering ecosystem for AI agents and the people who direct them. It combines Resource Intelligence, native engineering knowledge, task planning, policy decisions, and independent verification.
