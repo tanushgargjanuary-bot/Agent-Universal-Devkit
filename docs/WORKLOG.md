@@ -644,3 +644,22 @@ Record meaningful work sessions so a different person or AI agent can continue w
 
 
 - Follow-up: added a generic user-context retrieval boundary to the shared baseline. Agents should load relevant preferences only from an explicitly connected, user-authorized memory provider; direct instructions take precedence, and private context must not be copied into public project records.
+
+
+### 2026-12-20 — Core package audit CLI and security/boundary hardening
+
+- **Goal:** Add a deterministic zero-dependency `core/*` audit scorecard tool and deepen negative/security/boundary test coverage across `core/knowledge-engine`, `core/orchestrator`, and `core/agent-coordination`, fixing any real defects uncovered.
+- **Changes:**
+  - Added `scripts/devkit-audit.mjs` and `scripts/devkit-audit.test.mjs` (Node ESM >= 22.13, zero dependencies, `--root`, `--format json|markdown`, `--run-tests`, `--strict`). Fixed nested `node --test` exit-code masking by stripping inherited `NODE_TEST_CONTEXT` and forcing `--test-reporter=tap`.
+  - Added `core/knowledge-engine/test/hardening.test.js` (8 tests), `core/orchestrator/test/hardening.test.js` (7 test suites), and `core/agent-coordination/test/hardening.test.js` (6 test suites including MCP stdio subprocess checks).
+  - Fixed 6 real bugs reproduced RED before patching:
+    - `core/orchestrator/src/policy-engine.js`: `Object.prototype` action-name bypass (`toString`, `constructor`, `valueOf`, `hasOwnProperty`, `__proto__`) and array-coercion bypass (`["read_repository"]`) in `evaluatePolicy`; switched `RISK_ORDER.hasOwnProperty` to `Object.hasOwn`.
+    - `core/knowledge-engine/src/index.js`: backslash/NUL/dot/empty-segment path traversal rejection without regex lookahead backtracking; `review.sources` type/blank validation preventing raw `TypeError`.
+    - `core/knowledge-engine/src/approval.js`: rejected `review.user.type === "Bot"` in `validateApprovalAttestation`.
+    - `core/agent-coordination/src/store.js`: rejected NUL bytes in `normalizePath`.
+- **Verification (local Node `v26.12.1` on Windows):**
+  - `node --test scripts/devkit-audit.test.mjs`: 5/5 passed; two JSON runs matched byte-for-byte.
+  - `node scripts/devkit-audit.mjs --format markdown`: 93/100 across 9 packages, 19/19 schemas valid, flagged missing `engines.node` in `knowledge-engine`/`orchestrator`, missing `README.md` and `>=20` engine in `resource-engine`, and external `yaml` dependency in `resource-registry` (`node_modules` absent).
+  - `core/knowledge-engine`: 38/38 passed; `core/orchestrator`: 70/70 passed; `core/agent-coordination`: `npm run lint` + 18/18 passed.
+- **Unmodified boundaries:** Left PR #28, #31, #33, #34 branches, `.github/workflows/ci.yml`, and `scripts/devkit.mjs` untouched.
+- **Next:** Run repository hygiene and continuity diff checks, open PR on `feat/devkit-audit-and-hardening-tests`, and verify live CI (`hygiene`, `CodeQL`, `Scan repository history`, and core package test workflows).

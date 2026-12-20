@@ -51,7 +51,9 @@ export function validateKnowledgeRegistry(registry) {
     if (!/^[a-z0-9][a-z0-9._-]*$/.test(item.id)) throw new Error("Invalid knowledge ID: " + item.id);
     if (ids.has(item.id)) throw new Error("Duplicate knowledge item id: " + item.id);
     if (!STATUSES.has(item.status)) throw new Error("Invalid status for " + item.id + ": " + item.status);
-    if (!/^knowledge\/(?!.*(?:^|\/)\.\.(?:\/|$)).+\.md$/.test(item.path)) {
+    if (typeof item.path !== "string" || !item.path.startsWith("knowledge/") || !item.path.endsWith(".md") ||
+        item.path.includes("\\") || item.path.includes("\0") ||
+        item.path.split("/").some((segment) => segment === "" || segment === "." || segment === "..")) {
       throw new Error("Unsafe or invalid knowledge path for " + item.id);
     }
     if (paths.has(item.path)) throw new Error("Duplicate knowledge path: " + item.path);
@@ -82,7 +84,10 @@ export function validateKnowledgeRegistry(registry) {
       if (!review || typeof review.approved_by !== "string" || !review.approved_by.trim() || !review.approved_at ||
           review.reviewed_version !== item.version || !/^[a-f0-9]{64}$/.test(review.content_sha256 ?? "") || !Number.isSafeInteger(review.approval_pr) || review.approval_pr < 1 || !Number.isSafeInteger(review.approval_review_id) || review.approval_review_id < 1 || !/^[a-f0-9]{40}$/i.test(review.approval_commit ?? "") || !Array.isArray(review.sources) ||
           review.sources.length === 0 ||
-          review.sources.some((source) => !source.title || !source.url || !source.purpose)) {
+          review.sources.some((source) => !source || typeof source !== "object" ||
+            typeof source.title !== "string" || !source.title.trim() ||
+            typeof source.url !== "string" || !source.url.trim() ||
+            typeof source.purpose !== "string" || !source.purpose.trim())) {
         throw new Error("Approved item " + item.id +
           " needs reviewer, approval date, matching reviewed version, a GitHub PR/review/commit attestation, and complete verification sources");
       }

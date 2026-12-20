@@ -209,7 +209,7 @@ The DEVKIT Hub is distinct from DEVKIT Core. Repository registration must not gr
 The automated Context Exporter is not available. Until it is implemented and passes a clean-room test, agents must maintain the canonical handoff files manually.
 
 ## 10. Handoff metadata
-- **Last reviewed:** 2026-11-26
+- **Last reviewed:** 2026-12-20
 - **Reviewed code baseline:** `ef0d9f2369feff913be52cb7ab90425955ca99ee` (2026-11-11 code audit). Later commits in this documentation pass update handoff records only; re-check live HEAD and CI before acting.
 - **Updated by:** ChatGPT GitHub integration; playbook bootstrap integration on 2026-11-26
 - **Working tree:** GitHub commit-based editing; no local working tree was available for inspection.
@@ -323,3 +323,18 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - ULTRON PR #52 (Antigravity CLI handoff) merged. ULTRON AES adoption PR #53 remains open; Linux full verification passed and Windows was still running at the time of the rollout snapshot.
 - Do not mass-modify all 46 repositories. Paused, archived, empty, planning-only, dormant, and higher-risk projects retain their own status and need individual assessment.
 - Six harnesses have configuration guidance only; no local runtime connectivity or native lifecycle conformance is claimed. The central Hub bridge remains blocked on canonical task/security store consolidation.
+
+
+## 2026-12-20 — Core audit scorecard CLI and security/boundary hardening
+
+- **Added `scripts/devkit-audit.mjs` and `scripts/devkit-audit.test.mjs`** (zero-dependency Node ESM >= 22.13): audits every `core/*` package (`package.json`, `engines.node >= 22`, `scripts.test`, `README.md`, test file presence, and JSON schema/contract parse validity across `core/*/schemas` and `schemas/`/`rubrics/`), optionally executes package `node --test` suites via `--run-tests` (stripping inherited `NODE_TEST_CONTEXT` and forcing `--test-reporter=tap`), and outputs deterministic JSON or Markdown health scorecards.
+- **Current audit snapshot (`node scripts/devkit-audit.mjs --format markdown`):** Health score `93/100` across 9 core packages (`README`: 8/9, `engines.node >= 22`: 6/9, `scripts.test`: 9/9, schemas: 19/19 valid). Real gaps flagged: missing `engines.node` in `core/knowledge-engine` and `core/orchestrator`; missing `README.md` and `engines.node` below baseline (`>=20`) in `core/resource-engine`; external dependency `yaml` declared in `core/resource-registry` (`node_modules` absent in clean clone).
+- **Fixed real security/boundary bugs:** Six defects reproduced RED before patching:
+  - `core/orchestrator/src/policy-engine.js`: `evaluatePolicy` previously allowed inherited `Object.prototype` action names (`toString`, `constructor`, `valueOf`, `hasOwnProperty`, `__proto__`) and array-coerced action types (`["read_repository"]`) to bypass default-deny. Hardened with `typeof rawType === "string"` and `Object.hasOwn(ACTION_RULES, action.type)` / `Object.hasOwn(RISK_ORDER, risk)`.
+  - `core/knowledge-engine/src/index.js`: hardened knowledge path validation to reject backslashes, NUL bytes, dot segments, and empty segments without regex lookahead backtracking; validated `review.sources` elements are objects with non-empty string `title`, `url`, and `purpose` instead of throwing raw `TypeError` on `null`/primitives.
+  - `core/knowledge-engine/src/approval.js`: rejected `review.user.type === "Bot"` in `validateApprovalAttestation` to match `validatePullRequestApproval`.
+  - `core/agent-coordination/src/store.js`: rejected NUL bytes (`\0`) in `normalizePath`.
+- **Verification (local Node `v26.12.1` on Windows):** `core/knowledge-engine` 38/38 passed, `core/orchestrator` 70/70 passed, `core/agent-coordination` lint + 18/18 passed, `scripts/devkit-audit.test.mjs` 5/5 passed, JSON determinism verified. Clean-clone Windows baseline note: `core/project-intelligence` hits `EPERM` on symlink test without elevated symlink privileges; `core/resource-registry` requires `npm install` for `yaml`.
+- **Scope untouched:** Existing open PRs (#28, #31, #33, #34), `.github/workflows/ci.yml`, and `scripts/devkit.mjs` were not modified.
+- **Next:** Review and merge the hardening PR after CI passes; address the flagged `core/*` `engines.node` and `core/resource-engine/README.md` gaps in a follow-up maintenance change.
+

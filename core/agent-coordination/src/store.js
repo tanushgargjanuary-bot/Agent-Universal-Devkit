@@ -92,7 +92,7 @@ function parseJson(value, fallback = []) {
 function normalizePath(value) {
   if (typeof value !== "string" || !value.trim()) throw new Error("Reservation paths must be non-empty strings");
   const normalized = value.trim().replaceAll("\\", "/").replace(/^\.\//, "").replace(/\/+$/, "");
-  if (!normalized || normalized.startsWith("/") || /^[A-Za-z]:/.test(normalized) ||
+  if (!normalized || normalized.includes("\0") || normalized.startsWith("/") || /^[A-Za-z]:/.test(normalized) ||
       normalized.split("/").some(part => part === ".." || part === "." || part === "")) {
     throw new Error("Reservation path must be a normalized repository-relative path");
   }

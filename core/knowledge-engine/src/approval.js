@@ -19,6 +19,7 @@ export function validateApprovalAttestation(item, { pullRequest, review, changed
   if (review?.id !== record.approval_review_id) errors.push("GitHub review ID does not match the recorded approval");
   if (review?.state !== "APPROVED") errors.push("Recorded GitHub review is not currently approved");
   if (review?.user?.login?.toLowerCase() !== reviewer) errors.push("GitHub reviewer identity does not match approved_by");
+  if (review?.user?.type === "Bot") errors.push("Bot accounts cannot approve knowledge content");
   if (review?.commit_id?.toLowerCase() !== record.approval_commit.toLowerCase()) errors.push("GitHub review is not anchored to the approved commit");
   if (!["OWNER", "MEMBER", "COLLABORATOR"].includes(review?.author_association)) errors.push("Reviewer is not a repository owner, member, or collaborator");
   if (Date.parse(record.approved_at) !== Date.parse(review?.submitted_at ?? "")) errors.push("approved_at must match the GitHub review submission timestamp");

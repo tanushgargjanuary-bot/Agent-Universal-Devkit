@@ -44,8 +44,9 @@ function normaliseAction(action) {
   if (!action || typeof action !== "object" || Array.isArray(action)) {
     return { type: null, target: null };
   }
+  const rawType = action.type ?? action.action;
   return {
-    type: action.type ?? action.action ?? null,
+    type: typeof rawType === "string" && rawType.trim() ? rawType : null,
     target: typeof action.target === "string" && action.target.trim()
       ? action.target.trim()
       : null
@@ -83,7 +84,7 @@ export function evaluatePolicy({
   approvals = [],
   verifyApproval = null
 } = {}) {
-  if (!RISK_ORDER.hasOwnProperty(risk)) {
+  if (typeof risk !== "string" || !Object.hasOwn(RISK_ORDER, risk)) {
     return {
       policy_version: POLICY_VERSION,
       allowed: false,
@@ -115,7 +116,9 @@ export function evaluatePolicy({
 
   for (const rawAction of actions) {
     const action = normaliseAction(rawAction);
-    const rule = ACTION_RULES[action.type];
+    const rule = typeof action.type === "string" && Object.hasOwn(ACTION_RULES, action.type)
+      ? ACTION_RULES[action.type]
+      : null;
     if (!rule) {
       const reason = `Unknown action '${action.type ?? "(missing)"}' is denied.`;
       reasons.push(reason);
