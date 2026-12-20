@@ -663,3 +663,10 @@ Record meaningful work sessions so a different person or AI agent can continue w
   - `core/knowledge-engine`: 38/38 passed; `core/orchestrator`: 70/70 passed; `core/agent-coordination`: `npm run lint` + 18/18 passed.
 - **Unmodified boundaries:** Left PR #28, #31, #33, #34 branches, `.github/workflows/ci.yml`, and `scripts/devkit.mjs` untouched.
 - **Next:** Run repository hygiene and continuity diff checks, open PR on `feat/devkit-audit-and-hardening-tests`, and verify live CI (`hygiene`, `CodeQL`, `Scan repository history`, and core package test workflows).
+
+
+### 2026-12-20 — Clear CodeQL alert in knowledge-engine hardening test
+
+- **Issue found:** On PR #35 (`b685b02`), CodeQL flagged `core/knowledge-engine/test/hardening.test.js:145` (`Incomplete string escaping or encoding`) for using single-occurrence `content.replace("\n", "\r\n")`.
+- **Correction:** Commit `3d0c558` replaced that call with the explicit CRLF literal `"# Exact bytes\r\nLine 2\r\n"` and re-ran `core/knowledge-engine` (`38/38` passed).
+- **CI confirmation:** CodeQL annotations dropped to `0` (`Analyze JavaScript and Python` passed in `1m9s`; `CodeQL` check-run returned `neutral` due to pre-existing `/language:` baseline configuration note). This entry and the `docs/PROJECT-STATE.md` update satisfy the push-event continuity gate after `3d0c558`.
