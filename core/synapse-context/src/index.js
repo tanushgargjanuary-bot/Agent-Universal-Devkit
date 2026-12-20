@@ -159,9 +159,7 @@ export function validateContextPacket(packet, { allowUnredacted = false } = {}) 
 }
 
 function escapeFenceTags(text) {
-  return String(text ?? "").replaceAll(/<\s*\/?\s*synapse_evidence\b[^>]*>/gi, (tag) =>
-    tag.replaceAll("<", "&lt;").replaceAll(">", "&gt;"),
-  );
+  return String(text ?? "").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
 /**
