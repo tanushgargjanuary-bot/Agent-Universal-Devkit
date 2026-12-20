@@ -1,0 +1,15 @@
+{
+  "name": "@agent-universal-devkit/synapse-context",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Fail-closed validator and prompt-injection-fenced renderer for synapse.context_packet.v1 packets.",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check src/index.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

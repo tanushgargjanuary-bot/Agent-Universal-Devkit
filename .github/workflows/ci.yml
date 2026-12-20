@@ -1,0 +1,142 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "core/**"
+      - "integrations/**"
+      - "schemas/**"
+      - "rubrics/**"
+      - "knowledge/**"
+      - "scripts/devkit.mjs"
+      - "scripts/devkit.test.mjs"
+      - "scripts/shared-resource-access/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "core/**"
+      - "integrations/**"
+      - "schemas/**"
+      - "rubrics/**"
+      - "knowledge/**"
+      - "scripts/devkit.mjs"
+      - "scripts/devkit.test.mjs"
+      - "scripts/shared-resource-access/**"
+      - ".github/workflows/ci.yml"
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devkit-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  coordination-and-contracts:
+    name: Coordination & contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22.13.0"
+      - name: Agent coordination lint & tests
+        working-directory: core/agent-coordination
+        run: |
+          npm run lint
+          npm test
+      - name: Parse AES JSON contracts and rubric catalogue
+        run: |
+          node --input-type=module -e "import { readdir, readFile } from 'node:fs/promises'; import path from 'node:path'; for (const dir of ['schemas/aes','rubrics/aes']) for (const name of await readdir(dir)) if (name.endsWith('.json')) JSON.parse(await readFile(path.join(dir,name),'utf8'));"
+      - name: Parse shared Synapse context packet schema
+        run: node --input-type=module -e "import { readFile } from 'node:fs/promises'; JSON.parse(await readFile('schemas/synapse-context-packet.schema.json','utf8'));"
+
+  engines-and-cli:
+    name: Core engines & unified CLI
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22.13.0"
+      - name: Schema, problem, project-intelligence, capability engines
+        run: |
+          npm test --prefix core/schema-engine
+          npm test --prefix core/problem-engine
+          npm test --prefix core/project-intelligence
+          npm test --prefix core/capability-engine
+      - name: Orchestrator & resource engine
+        run: |
+          npm test --prefix core/orchestrator
+          npm test --prefix core/resource-engine
+      - name: Resource registry lint & tests
+        working-directory: core/resource-registry
+        run: |
+          npm run lint
+          npm test
+      - name: Synapse context consumer lint & tests
+        working-directory: core/synapse-context
+        run: |
+          npm run lint
+          npm test
+      - name: Unified Devkit CLI tests & doctor
+        run: |
+          node --check scripts/devkit.mjs
+          node --test scripts/devkit.test.mjs
+          node scripts/devkit.mjs doctor
+
+  knowledge-quality:
+    name: Knowledge registry, approvals & benchmarks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22.13.0"
+      - name: Validate knowledge registry and approval attestations
+        run: node core/knowledge-engine/scripts/validate-registry.js
+      - name: Verify GitHub review identity and approval commit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node core/knowledge-engine/scripts/verify-approvals.js
+      - name: Knowledge engine tests & benchmark
+        working-directory: core/knowledge-engine
+        run: |
+          npm test
+          npm run benchmark
+
+  integrations-and-shared-access:
+    name: GitHub app & shared resource access
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22.13.0"
+      - name: GitHub bootstrap app tests
+        run: npm test --prefix integrations/github-app
+      - name: Shared resource access syntax & tests
+        run: |
+          node --check scripts/shared-resource-access/registry.mjs
+          node --test scripts/shared-resource-access/registry.test.mjs
