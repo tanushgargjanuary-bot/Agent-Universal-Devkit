@@ -209,8 +209,8 @@ The DEVKIT Hub is distinct from DEVKIT Core. Repository registration must not gr
 The automated Context Exporter is not available. Until it is implemented and passes a clean-room test, agents must maintain the canonical handoff files manually.
 
 ## 10. Handoff metadata
-- **Last reviewed:** 2026-11-26
-- **Reviewed code baseline:** `ef0d9f2369feff913be52cb7ab90425955ca99ee` (2026-11-11 code audit). Later commits in this documentation pass update handoff records only; re-check live HEAD and CI before acting.
+- **Last reviewed:** 2026-12-16
+- **Reviewed code baseline:** `853b142f5035f239780ae380d1684f3811a38d83` (current `main` at the start of the 2026-12-16 workflow-hardening review). The current changes are on an unmerged branch for PR #31; verify live refs and checks before promotion.
 - **Updated by:** ChatGPT GitHub integration; playbook bootstrap integration on 2026-11-26
 - **Working tree:** GitHub commit-based editing; no local working tree was available for inspection.
 - **External state:** CI, branch protection, GitHub App deployment, and external service state require direct verification.
@@ -323,3 +323,50 @@ The automated Context Exporter is not available. Until it is implemented and pas
 - ULTRON PR #52 (Antigravity CLI handoff) merged. ULTRON AES adoption PR #53 remains open; Linux full verification passed and Windows was still running at the time of the rollout snapshot.
 - Do not mass-modify all 46 repositories. Paused, archived, empty, planning-only, dormant, and higher-risk projects retain their own status and need individual assessment.
 - Six harnesses have configuration guidance only; no local runtime connectivity or native lifecycle conformance is claimed. The central Hub bridge remains blocked on canonical task/security store consolidation.
+
+
+## 2026-12-16 update — CI workflow hardening and credential-dependent sync
+
+- **Action pinning:** Audited all 16 GitHub Actions workflow files. Two shared-resource workflows had mutable action tags; both now pin checkout and setup-node to immutable commit SHAs with version comments. The remaining workflows already use 40-character action SHAs and explicit least-privilege permission blocks.
+- **CodeQL Dependabot:** Added a GitHub Actions dependency group for all `github/codeql-action/*` components so `init` and `analyze` update together. This controls future Dependabot pull requests; existing PRs #29 and #30 remain separate and must not be merged independently while their action versions differ.
+- **Resource Discovery:** Replaced the fixed automation branch and force-with-lease update with a unique run-scoped work branch and a draft PR. The workflow does not update `main`.
+- **Shared Resource Registry:** Replaced direct `main` pushes with a unique work branch and draft PR. If `DEVKIT_REGISTRY_TOKEN` is absent, the workflow now emits an explicit warning and skips the sync instead of failing with an empty credential. Actual registry sync remains unavailable until the owner provisions the fine-grained read-only secret (Metadata: read, Contents: read).
+- **Verification:** On branch `fdf710d990fbcf63e14ef50ce3019309036e2605`, secret-history scan passed and Shared Resource Access Tests passed. Repository-hygiene checker tests passed (13/13), trending-discovery tests passed (5/5), but continuity enforcement failed because this state and work log had not yet been updated. CodeQL was still running at the time of this handoff.
+- **Not verified:** No live registry sync was possible because the secret is absent. No default-branch write or agent execution was tested. These changes remain in PR #31 and are not yet part of `main`.
+
+
+### 2026-12-16 follow-up — Retry-safe publishers and unified CodeQL pin
+
+- **Retry safety:** Resource Discovery and Shared Resource Registry now include both `GITHUB_RUN_ID` and `GITHUB_RUN_ATTEMPT` in generated branch names. A rerun therefore creates a new branch instead of colliding with a partially published previous attempt.
+- **CodeQL Dependabot:** Both `github/codeql-action/init` and `github/codeql-action/analyze` are now pinned to the same immutable v4.39.6 commit in this combined PR. Dependabot's separate PRs #29 and #30 remain open and should not be merged individually; they are superseded by the paired update in PR #31 once that PR is promoted.
+- **Not verified:** New workflow checks for this follow-up commit are pending. No registry sync was run because `DEVKIT_REGISTRY_TOKEN` remains unconfigured.
+
+
+### 2026-12-16 — Run continuity gate on integration paths
+
+- **Finding:** the continuity-diff checker passed for the PR event but a duplicate feature-branch push event failed on a documentation-only intermediate commit. Both push and pull-request events were running the same continuity check with different diff ranges.
+- **Change:** the workflow now runs the continuity check for pull requests and direct pushes to `main`. Feature-branch commits remain fully checked by the PR event before integration; main pushes retain the post-integration check.
+- **Verification:** pending on the updated PR head. This change does not disable continuity enforcement on pull requests or main.
+
+
+### 2026-12-16 — Align continuity PR path coverage
+
+- **Finding:** the pull-request trigger omitted implementation paths covered by the push trigger, allowing PRs that changed only those paths to bypass the continuity gate.
+- **Change:** added the missing core, integrations, agents, schemas, catalog, knowledge, rubrics, manifest, and `.github/**` paths to the pull-request trigger. Existing discovery-specific paths remain.
+- **Verification:** a content-level comparison confirmed every push path is also covered by the pull-request trigger. GitHub Actions did not expose a run for the connector-created commit; full workflow execution remains unverified.
+
+
+### 2026-12-16 security follow-up — CodeQL v4.39.7
+
+- **Finding:** the previously selected v4.39.6 pin was superseded by the official v4.39.7 security release.
+- **Change:** CodeQL `init` and `analyze` now use the same immutable commit `536ab0cf61cdc964bbc218ac93b5274e7c297b2c` (v4.39.7).
+- **Source verification:** the official `github/codeql-action` v4.39.7 annotated tag resolves to that commit. The tag object is unsigned; the workflow pins the resolved commit SHA rather than the tag name. Release notes identify fixes for GHSA-r4rr-x8p7-qv2x and GHSA-xxjw-29hm-5vc9.
+- **Verification limitation:** no Actions run was observable for connector-created commits; workflow execution on this head remains unverified.
+
+## 2026-12-16 — Shared policy bundle and legacy AOC deprecation
+
+- Added a provisional versioned shared policy bundle under `policy-bundle/v1` with immutable pre-commit hook reference, Semgrep rules, cargo-deny SPDX/source policy, and repository-relative path policy.
+- The rules are extracted from existing governance/security guidance, the canonical orchestrator action policy, and local path-reservation code. Semgrep is pattern-based; path policy is declarative and is not itself a runtime authorization mechanism.
+- Marked `core/agent-coordination` (SQLite store and MCP facade) deprecated for new integrations pending Milestone 1. The code, tests and existing databases are retained; no migration or deletion occurred.
+- Added bundle structure tests plus Semgrep CLI config validation in Repository Hygiene CI. PR checks are pending.
+- No license exceptions, production sandbox, global task authority migration or cross-host SQLite migration is claimed.

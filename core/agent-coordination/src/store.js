@@ -1,3 +1,9 @@
+/**
+ * @deprecated Experimental local SQLite AOC store. Do not add new integrations.
+ * Retained for existing pilot compatibility and migration tests until Milestone 1
+ * proves an authoritative replacement with equivalent lease/fencing/recovery gates.
+ * See core/agent-coordination/DEPRECATED.md. No existing data is automatically removed.
+ */
 import { randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";

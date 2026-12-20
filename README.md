@@ -28,7 +28,7 @@ The native **Engineering Knowledge & Methods Library** supports both priorities.
 - Versioned Policy Engine with a deny-by-default action catalogue and plan-bound approval records.
 - SQLite Approval Store with Ed25519 signatures, expiry, revocation, and one-time approval consumption.
 - Policy-enforcing Execution Gate with plan/dependency validation, adapter capability routing, and mandatory audit callback.
-- Repository governance, project-type rubrics, bootstrap guidance, and a read-only hygiene checker.
+- Repository governance, project-type rubrics, bootstrap guidance, a read-only hygiene checker, and a provisional versioned shared policy bundle (`policy-bundle/v1`).
 - GitHub workflows for tests, quality checks, CodeQL, and secret-history scanning.
 - Project intelligence and continuity protocol with durable project-state and work-log templates for agent handoffs.
 - Modular Vibe Coding 100X playbook integrated as a 12-file package; bootstrap distributes a lightweight pointer, not a copy of the shared resource library.
@@ -70,7 +70,7 @@ This CLI-first example is the current reproducible demonstration. A terminal GIF
 | `core/resource-engine/` | Requirement-based resource evaluation |
 | `core/resource-registry/` | SQLite resource identity, metadata, and review history |\n| `registry/` + `scripts/shared-resource-access/` | Cross-repository inventory, read-only code search, exact-path fetch, and provenance |
 | `core/orchestrator/` | Planning, technology assessment, policy evaluation, and safety gates |
-| `core/agent-coordination/` | Experimental local agent/task coordination, leases, reservations, checkpoints, events, and MCP interface |
+| `core/agent-coordination/` | Deprecated experimental SQLite local coordination and MCP compatibility path; migration pending Milestone 1 |
 | `agents/` | Shared guidance and harness adapter entry points |
 | `integrations/` | External system integrations |
 | `bootstrap/template/` | Small entry-point files and continuity templates for connected repositories |
@@ -87,7 +87,7 @@ The Policy Engine evaluates known actions and denies unknown actions. It can req
 
 ## Start here
 
-For multi-agent coordination, first read the [AES + AOC Specification](docs/AES-AOC-SPECIFICATION.md), [Adapter Contract](docs/AES-AOC-ADAPTER-CONTRACT.md), [Threat Model](docs/AES-AOC-THREAT-MODEL.md), [Pilot Plan](docs/AES-AOC-PILOT-PLAN.md), and `core/agent-coordination/README.md`.
+For multi-agent coordination, first read the [AES + AOC Specification](docs/AES-AOC-SPECIFICATION.md), [Adapter Contract](docs/AES-AOC-ADAPTER-CONTRACT.md), [Threat Model](docs/AES-AOC-THREAT-MODEL.md), [Pilot Plan](docs/AES-AOC-PILOT-PLAN.md), and [SQLite AOC deprecation/migration note](core/agent-coordination/DEPRECATED.md).
 
 1. Read the [Vibe Coding 100X router](playbooks/vibe-coding-100x/PLAYBOOK_ROUTER.md), its [universal core](playbooks/vibe-coding-100x/CORE_UNIVERSAL.md), and the [integration contract](docs/PLAYBOOK-INTEGRATION.md).
 2. Read [Agent Handoff](HANDOFF.md) when taking over this repository without prior chat context.
@@ -146,6 +146,6 @@ The proposed [DEVKIT Hub](docs/CROSS-REPOSITORY-OPERATIONS.md) will coordinate e
 
 ## Security and licensing
 
-See [SECURITY.md](SECURITY.md), [policies/SECURITY.md](policies/SECURITY.md), and [Security Audit](docs/SECURITY-AUDIT.md). Report vulnerabilities through GitHub's private reporting path when available.
+See [SECURITY.md](SECURITY.md), [policies/SECURITY.md](policies/SECURITY.md), and [Security Audit](docs/SECURITY-AUDIT.md). The provisional [Shared Policy Bundle v1](policy-bundle/v1/README.md) packages lint, Semgrep, SPDX license, and path-scope rules. Report vulnerabilities through GitHub's private reporting path when available.
 
 The Devkit's original code and documentation use the MIT License. Third-party resources retain their own licenses and terms.
